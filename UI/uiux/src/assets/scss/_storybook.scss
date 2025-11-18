@@ -1,0 +1,19 @@
+@charset "utf-8";
+
+// ======================================================================== //
+// file		: Storybook Overwrite Css
+// writer	: Ryu
+// date		: 20240612
+// ======================================================================== //
+
+/* control s */
+div.sbdocs-content {
+  .docblock-argstable {
+    [type='checkbox']:checked {
+      background-color: unset;
+      background-image: unset;
+    }
+  }
+}
+
+/* control e */

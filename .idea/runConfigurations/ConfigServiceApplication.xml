@@ -1,0 +1,14 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="ConfigServiceApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+    <envs>
+      <env name="CONFIG_LOCAL_PATH" value="C:\Users\gcgn\IdeaProjects\ailis\ailis\app-config" />
+    </envs>
+    <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+    <module name="config-service.main" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="com.idrsys.ailis.configservice.ConfigServiceApplication" />
+    <option name="VM_PARAMETERS" value="-Dspring.profiles.active=native" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

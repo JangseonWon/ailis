@@ -1,0 +1,21 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="BaseServiceApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+    <envs>
+      <env name="CONFIG_SERVER" value="127.0.0.1" />
+      <env name="DB_NAME" value="ailis" />
+      <env name="DB_PASSWORD" value="ailis!2025" />
+      <env name="DB_USERNAME" value="ailis_user" />
+      <env name="JWT_SECRET_KEY" value="E3uVuMFpeMmqZwj9ztdeXse6c6TQ8jfJXj24m0apFn57kSiQ6D" />
+      <env name="MASTER_DB_ENDPOINT" value="localhost:30432" />
+      <env name="REDIS_PORT" value="31379" />
+      <env name="SLAVE_DB_ENDPOINT" value="localhost:30432" />
+    </envs>
+    <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+    <module name="base-service.main" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="com.idrsys.ailis.base.BaseServiceApplication" />
+    <option name="VM_PARAMETERS" value="-Dspring.profiles.active=local" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

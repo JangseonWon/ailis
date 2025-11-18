@@ -1,0 +1,79 @@
+### 관리자 Login 요청
+POST {{api-service}}/api/auth/adminLogin
+Content-Type: application/json
+Accept: application/json
+
+{
+  "adminId": "TEST003",
+  "passwd": "test1234"
+}
+
+> {%
+    client.global.set("accessToken", response.headers.valuesOf("Set-Cookie")
+        .find(function(cookie) { return (cookie.split(";")[0].split("=")[0] === "accessToken"); } ).split(";")[0].split("=")[1]
+    );
+    client.global.set("refreshToken", response.headers.valuesOf("Set-Cookie")
+        .find(cookie => cookie.split(";")[0].split("=")[0] === "refreshToken").split(";")[0].split("=")[1]
+    );
+    client.log("global 쿠키: accessToken="+client.global.get("accessToken") + "\n          refreshToken="+ client.global.get("refreshToken"));
+%}
+
+### 회사 목록 조회
+GET {{api-service}}/api/base/companys?useYn=true
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+### 회사 등록
+POST {{api-service}}/api/base/companys
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+{
+  "compNm": "Test Company2",
+  "engCompNm": "Test Company English Name2",
+  "rprsNm": "Test CEO2",
+  "compDivCd": "DIV012",
+  "compTypeCd": "TYPE012",
+  "bzseNm": "Software2",
+  "bztpNm": "IT2",
+  "telNo": "02-1234-5678",
+  "faxNo": "02-1234-5679",
+  "zipcd": "12345",
+  "addr1": "Test Address 1",
+  "addr2": "Test Address 2",
+  "engAddr1": "Test English Address 1",
+  "engAddr2": "Test English Address 2",
+  "bizrno": "123-45-67890",
+  "compLogoImgPath": "/images/logo.png",
+  "hpUrl": "https://test.com",
+  "useYn": true
+}
+
+### 회사 수정
+PUT {{api-service}}/api/base/companys/2
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+{
+  "compNm": "Updated Test Company",
+  "engCompNm": "Updated Test Company English Name",
+  "rprsNm": "Updated Test CEO",
+  "compDivCd": "DIV02",
+  "compTypeCd": "TYPE02",
+  "bzseNm": "Updated Software",
+  "bztpNm": "Updated IT",
+  "telNo": "02-9876-5432",
+  "faxNo": "02-9876-5431",
+  "zipcd": "54321",
+  "addr1": "Updated Test Address 1",
+  "addr2": "Updated Test Address 2",
+  "engAddr1": "Updated Test English Address 1",
+  "engAddr2": "Updated Test English Address 2",
+  "bizrno": "098-76-54321",
+  "compLogoImgPath": "/images/updated_logo.png",
+  "hpUrl": "https://updated-test.com",
+  "useYn": true
+}

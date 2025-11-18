@@ -1,0 +1,79 @@
+### 관리자 Login 요청
+POST {{api-service}}/api/auth/adminLogin
+Content-Type: application/json
+Accept: application/json
+
+{
+  "adminId": "TEST003",
+  "passwd": "test1234"
+}
+
+> {%
+    client.global.set("accessToken", response.headers.valuesOf("Set-Cookie")
+        .find(function(cookie) { return (cookie.split(";")[0].split("=")[0] === "accessToken"); } ).split(";")[0].split("=")[1]
+    );
+    client.global.set("refreshToken", response.headers.valuesOf("Set-Cookie")
+        .find(cookie => cookie.split(";")[0].split("=")[0] === "refreshToken").split(";")[0].split("=")[1]
+    );
+    client.log("global 쿠키: accessToken="+client.global.get("accessToken") + "\n          refreshToken="+ client.global.get("refreshToken"));
+%}
+
+
+### 1. File upload
+POST {{base-service}}/api/attachements/upload/CUST_CONTRACT
+Content-Type: multipart/form-data; boundary=boundary
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+--boundary
+Content-Disposition: form-data; name="file"; filename="upload-test-notice.txt"
+
+< ./upload-test-notice.txt
+
+> {%
+    client.test("1. File upload 결과", function() {
+        client.log("응답코드= "+response.status);
+        client.assert(response.status == 200 || response.status == 302,"응답 실패");
+    });
+%}
+
+
+
+
+### 2. AttachedFile DB insert
+POST {{base-service}}/api/attachements
+Content-Type: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+[
+  {
+    "uploadType": "CUST_CONTRACT",
+    "filePath": "/sales/cust_contract",
+    "orgFileName": "upload-test-notice.txt",
+    "realFileName": "9e429247-a8e4-41c0-8b14-12b2a9c95880.txt",
+    "fileExtension": "txt",
+    "fileSize": 50,
+    "mimeType": "*/*",
+    "useYn": true
+  },
+  {
+    "uploadType": "CUST_CONTRACT",
+    "filePath": "/sales/cust_contract",
+    "orgFileName": "upload-test-notice.txt",
+    "realFileName": "42b61071-4abb-453c-8a05-56c795adfa44.txt",
+    "fileExtension": "txt",
+    "fileSize": 50,
+    "mimeType": "*/*",
+    "useYn": true
+  },
+  {
+    "uploadType": "CUST_CONTRACT",
+    "filePath": "/sales/cust_contract",
+    "orgFileName": "upload-test-notice.txt",
+    "realFileName": "05e983e1-098b-47ed-a80f-e4d3f9390a80.txt",
+    "fileExtension": "txt",
+    "fileSize": 50,
+    "mimeType": "*/*",
+    "useYn": true
+  }
+]
+###

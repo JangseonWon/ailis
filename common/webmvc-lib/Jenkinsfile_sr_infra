@@ -1,0 +1,23 @@
+pipeline {
+  agent any
+
+  stages {
+    stage ('init') {
+      steps {
+        sh 'git config --global http.sslVerify false'
+      }
+    }
+    stage ('clone') {
+      steps {
+        echo 'Git clone!!'
+        checkout scm
+      }
+    }
+    stage('build') {
+      steps {
+        echo 'Build step!'
+        sh 'mvn clean install'
+      }
+    }
+  }
+}

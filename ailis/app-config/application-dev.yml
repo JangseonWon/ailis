@@ -1,0 +1,13 @@
+jwt:
+  access-token:
+    timeout: 3600
+  refresh-token:
+    timeout: 7200
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /api-docs
+  swagger-ui:
+    enabled: true
+    path: /doc/swagger-ui-custom.html

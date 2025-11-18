@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="base-service" options="-parameters -proc:none" />
+      <module name="base-service.main" options="-parameters -proc:none" />
+      <module name="base-service.test" options="-parameters -proc:none" />
+      <module name="bo-gateway" options="-parameters" />
+      <module name="bo-gateway.main" options="-parameters" />
+      <module name="bo-gateway.test" options="-parameters" />
+      <module name="config-service" options="-parameters" />
+      <module name="config-service.main" options="-parameters" />
+      <module name="config-service.test" options="-parameters" />
+      <module name="data-coll-service" options="-parameters" />
+      <module name="data-coll-service.main" options="-parameters" />
+      <module name="data-coll-service.test" options="-parameters" />
+      <module name="sales-service" options="-parameters -proc:none" />
+      <module name="sales-service.main" options="-parameters -proc:none" />
+      <module name="sales-service.test" options="-parameters -proc:none" />
+    </option>
+  </component>
+</project>

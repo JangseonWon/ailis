@@ -1,0 +1,63 @@
+### 관리자 Login 요청
+POST {{api-service}}/api/auth/adminLogin
+Content-Type: application/json
+Accept: application/json
+
+{
+  "adminId": "TEST002",
+  "passwd": "test1234"
+}
+
+> {%
+    client.global.set("accessToken", response.headers.valuesOf("Set-Cookie")
+        .find(function(cookie) { return (cookie.split(";")[0].split("=")[0] === "accessToken"); } ).split(";")[0].split("=")[1]
+    );
+    client.global.set("refreshToken", response.headers.valuesOf("Set-Cookie")
+        .find(cookie => cookie.split(";")[0].split("=")[0] === "refreshToken").split(";")[0].split("=")[1]
+    );
+    client.log("global 쿠키: accessToken="+client.global.get("accessToken") + "\n          refreshToken="+ client.global.get("refreshToken"));
+%}
+
+### SMS/Email 템플릿 목록 조회
+GET {{api-service}}/api/base/templates
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+### SMS/Email 템플릿 상세 조회
+GET {{api-service}}/api/base/templates/1
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+### 새 SMS/Email 템플릿 생성
+POST {{api-service}}/api/base/templates
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+{
+    "tmplDivCd": "TT_SS",
+    "tmplTitle": "테스트",
+    "tmplCont": "테스트테스트테스트테스트",
+    "useYn": true
+}
+
+### SMS/Email 템플릿 수정
+PUT {{api-service}}/api/base/templates/1
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+{
+  "tmplDivCd": "TT_SS",
+  "tmplTitle": "테스트(수정)",
+  "tmplCont": "테스트테스트테스트테스트(수정)",
+  "useYn": true
+}
+
+### SMS/Email 템플릿 하드삭제
+DELETE {{api-service}}/api/base/templates/1
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}

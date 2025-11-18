@@ -1,0 +1,19 @@
+@charset "utf-8";
+
+// ======================================================================== //
+// file		: Plugin Time-Picker Overwrite Css
+// writer	: Sim
+// date		: 20240626
+// ======================================================================== //
+
+.rc-time-picker {
+  .rc-time-picker-input {
+    border-color: var(--color-gray-250)
+  }
+}
+
+.rc-time-picker-panel {
+  .rc-time-picker-panel-select::-webkit-scrollbar{
+    display: none;
+  }
+}

@@ -1,0 +1,65 @@
+@charset "utf-8";
+
+// ======================================================================== //
+// file		: ThemeColor
+// writer	: sim
+// date		: 20250915
+// ======================================================================== //
+
+/* themeColor s */
+:root {
+  --color-primary: #002B49;
+  --color-secondary: #2478B3;
+  --color-tertiary: #5492BD;
+
+  /* common gray */
+  --color-gray-100: #F1F1F1;
+  --color-gray-200: #E2E2E2;
+  --color-gray-250: #CECECE;
+  --color-gray-300: #BBBBBB;
+  --color-gray-400: #ACACAC;
+  --color-gray-50: #FAFAFA;
+  --color-gray-500: #9E9E9E;
+  --color-gray-550: #888888;
+  --color-gray-600: #666666;
+  --color-gray-700: #555555;
+  --color-gray-750: #444444;
+  --color-gray-800: #333333;
+  --color-gray-900: #222222;
+  --color-gray-950: #111111;
+
+  /* common grid */
+  --color-grid-brd: #DEDEDE;
+  --color-grid-brd-stroke: #7c7c7c;
+  --color-grid-cell-bg: #FFFFFF;
+  --color-grid-cell-bg-primary: #FFEFEB;
+  --color-grid-cell-bg-secondary: #EFFDD0;
+  --color-grid-cell-bg-tertiary: #FFF9E1;
+  --color-grid-cell-select: #F6663E;
+  --color-grid-header-bg: #F7F8FA;
+  --color-grid-header-bg-2: #EBEDF1;
+  --color-grid-header-bg-3: #F5F5F5;
+  --color-grid-span-bg-1: #F6F5FF;
+  --color-grid-span-bg-2: #f5fcff;
+
+  /* common layout */
+  --color-layout-bg: #F7F8FA;
+  --color-layout-brd: #D0D0D0;
+  --color-layout-divider: #ECECEC;
+
+  /* status */
+  --color-status-success-100: #E7F9F9;
+  --color-status-success-200: #33CCCC;
+  --color-status-success-300: #29A3A3;
+  --color-status-error-100: #FFF2F5;
+  --color-status-error-200: #FF2751;
+  --color-status-error-300: #CD0027;
+  --color-status-warning-100: #FFFAE8;
+  --color-status-warning-200: #EEB600;
+  --color-status-warning-300: #B08D1A;
+  --color-status-info-100: #ECF2FE;
+  --color-status-info-200: #4C79D4;
+  --color-status-info-300: #0448D1;
+  --color-status-noti-100: #FCEBE7;
+  --color-status-noti-200: #E03606;
+}

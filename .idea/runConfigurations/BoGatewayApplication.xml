@@ -1,0 +1,21 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="BoGatewayApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+    <envs>
+      <env name="CONFIG_SERVER" value="127.0.0.1" />
+      <env name="JWT_SECRET_KEY" value="E3uVuMFpeMmqZwj9ztdeXse6c6TQ8jfJXj24m0apFn57kSiQ6D" />
+      <env name="REDIS_PORT" value="31379" />
+      <env name="REDIS_PWD" value="comm-on-2024" />
+      <env name="REDIS_SERVER" value="localhost" />
+      <env name="REDIS_SLAVE_PORT" value="31378" />
+      <env name="REDIS_SLAVE_SERVER" value="localhost" />
+      <env name="KAFKA_ENDPOINT" value="127.0.0.1:10000,127.0.0.1:10001,127.0.0.1:10002" />
+    </envs>
+    <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+    <module name="bo-gateway.main" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="com.idrsys.ailis.bogateway.BoGatewayApplication" />
+    <option name="VM_PARAMETERS" value="-Dspring.profiles.active=local" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

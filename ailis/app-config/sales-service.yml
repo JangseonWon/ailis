@@ -1,0 +1,45 @@
+server:
+  port: 8300
+
+spring:
+  # R2DBC Configuration for Master/Slave setup
+  r2dbc:
+    master:
+      url: r2dbc:postgresql://${MASTER_DB_ENDPOINT:localhost}/${DB_NAME:ailis_sales}?currentSchema=sales_scm
+      username: ${DB_USERNAME}
+      password: ${DB_PASSWORD}
+      pool:
+        initial-size: 5
+        max-size: 20
+        max-idle-time: 30m
+        validation-query: SELECT 1
+    slave:
+      url: r2dbc:postgresql://${SLAVE_DB_ENDPOINT:localhost}/${DB_NAME:ailis_sales}?currentSchema=sales_scm
+      username: ${DB_USERNAME}
+      password: ${DB_PASSWORD}
+      pool:
+        initial-size: 3
+        max-size: 15
+        max-idle-time: 30m
+        validation-query: SELECT 1
+
+  # jOOQ Configuration
+  jooq:
+    sql-dialect: postgres
+
+# Custom Database Configuration
+database:
+  master:
+    enabled: true
+  slave:
+    enabled: true
+  read-only-routing: true
+
+comm-on:
+  reactive:
+    excel:
+      enabled: true
+    webflux-config:
+      enabled: true
+    exception-handler:
+      enabled: true

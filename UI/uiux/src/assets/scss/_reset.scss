@@ -1,0 +1,69 @@
+// ======================================================================== //
+// file		: Reset Css
+// writer	: Sim
+// date		: 20250924
+// ======================================================================== //
+
+/* cssLayer s */
+@layer tailwind-base, primereact, tailwind-utilities, reset;
+/* cssLayer e */
+
+/* tailwind s */
+@layer tailwind-base {
+  @tailwind base;
+}
+@layer tailwind-utilities {
+  @tailwind components;
+  @tailwind utilities;
+}
+/* tailwind e */
+
+/* font s */
+@layer reset {
+  :root,
+  html {
+    font-size: 62.5%;
+    --font-size: 62.5%;
+    font-family: 'NanumSquareNeo', tahoma, dotum, Apple-Gothic, sans-serif;
+    --font-family: 'NanumSquareNeo', tahoma, dotum, Apple-Gothic, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply text-base font-bold;
+  }
+
+  button {
+    //font-family: dotum
+  }
+
+  code {
+    font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+  }
+
+  button {
+    @apply focus:outline-gray-200 focus:outline-1 focus:outline-offset-0
+  }
+
+  [type='text'],
+  [type='email'],
+  [type='url'],
+  [type='password'],
+  [type='number'],
+  [type='date'],
+  [type='datetime-local'],
+  [type='month'],
+  [type='search'],
+  [type='tel'],
+  [type='time'],
+  [type='week'],
+  [multiple],
+  textarea,
+  select {
+    &:focus {
+      @apply ring-gray-550 outline-none
+    }
+  }
+}
+/* font e */

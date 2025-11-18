@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="VcsDirectoryMappings">
+    <mapping directory="$PROJECT_DIR$/UI/bo-ui" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/UI/uiux" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/ailis/app-config" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/ailis/base-service" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/ailis/bo-gateway" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/ailis/config-service" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/ailis/data-coll-service" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/ailis/sales-service" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/common/event-lib" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/common/ko-r2dbc-lib" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/common/kowebflux-lib" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/common/security-lib" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/common/webmvc-lib" vcs="Git" />
+  </component>
+</project>

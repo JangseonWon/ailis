@@ -1,0 +1,39 @@
+server:
+  port: 8001
+
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: base-service
+              uri: ${uri.services[0].end-point}
+              predicates:
+                - Path=/api/base/**
+              filters:
+                - RewritePath=/api/base/(?<segment>.*),/api/$\{segment}
+            - id: sales-service
+              uri: ${uri.services[1].end-point}
+              predicates:
+                - Path=/api/sals/**
+              filters:
+                - RewritePath=/api/sals/(?<segment>.*),/api/$\{segment}
+  kafka:
+    producer:
+      bootstrap-servers: ''#'${KAFKA_ENDPOINT}
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      properties:
+        enabled: true
+        type: reactive
+        topic: ailis.event
+
+redis:
+  passwd: ${REDIS_PWD}
+  master:
+    host: ${REDIS_SERVER}
+    port: ${REDIS_PORT}
+  slaves:
+    - host: ${REDIS_SLAVE_SERVER}
+      port: ${REDIS_SLAVE_PORT}

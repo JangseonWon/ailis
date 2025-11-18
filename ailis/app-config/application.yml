@@ -1,0 +1,57 @@
+server:
+  max-http-request-header-size: 8192
+  shutdown: graceful
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 100MB # 파일 하나의 최대 크기
+      max-request-size: 100MB  # 한 번에 최대 업로드 가능 용량
+  threads:
+    virtual:
+      enabled: true
+
+uri:
+  services:
+    - name: base-service
+      end-point: http://base-svc.ailis.svc.cluster.local:8200
+    - name: sales-service
+      end-point: http://sales-svc.ailis.svc.cluster.local:8300
+    - name: datacoll-service
+      end-point: http://data-coll-svc.lifecheck.svc.cluster.local:8400
+
+jwt:
+  secretkey: ${JWT_SECRET_KEY}
+  access-token:
+    timeout: 300
+  refresh-token:
+    timeout: 1800
+
+management:
+  endpoint:
+    health:
+      livenessstate:
+        enabled: true
+      readinessstate:
+        enabled: true
+      probes:
+        enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+logging:
+  level:
+    root: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"

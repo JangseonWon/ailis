@@ -1,0 +1,36 @@
+# Logging Configuration
+#logging:
+#  level:
+#    org.springframework.r2dbc: DEBUG
+#    io.r2dbc.postgresql: DEBUG
+#    org.jooq: DEBUG
+#    com.idrsys.ailis.base: DEBUG
+#  pattern:
+#    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+#comm-on:
+#  reactive:
+#    upload:
+#      enabled: true
+#      upload-root: upload/  # or /uploads
+#      sub-paths:
+#        NOTICE: comm/notice/
+#        CUST_CONTRACT: sales/cust_contract/
+#      uploader-type: s3
+#      s3:
+#        region: ap-northeast-2
+#        access-key: ${AWS_ACCESS_KEY:}
+#        secret-key: ${AWS_SECRET_KEY:}
+#        endpoint-url: ${AWS_S3_ENDPOINT:}
+#        bucket: ${AWS_BUCKET_NAME:}
+#        secure-bucket: ${AWS_SECURE_BUCKET_NAME:}
+
+comm-on:
+  reactive:
+    upload:
+      enabled: true
+      upload-root: /mnt/uploads
+      sub-paths:
+        NOTICE: /comm/notice
+        CUST_CONTRACT: /sales/cust_contract
+      uploader-type: file

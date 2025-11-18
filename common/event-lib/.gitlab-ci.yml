@@ -1,0 +1,4 @@
+include:
+  - project: 'deploy/runners'
+    file: '/common-ci-lib.yml'
+    

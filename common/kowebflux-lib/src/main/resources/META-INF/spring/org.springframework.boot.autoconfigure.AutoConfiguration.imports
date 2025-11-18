@@ -1,0 +1,4 @@
+com.idrsys.reactive.config.ReactiveExcelAutoConfiguration
+com.idrsys.reactive.config.ReactiveUploadAutoConfiguration
+com.idrsys.reactive.config.ReactiveExceptionAutoConfiguration
+com.idrsys.reactive.config.WebfluxAutoConfiguration

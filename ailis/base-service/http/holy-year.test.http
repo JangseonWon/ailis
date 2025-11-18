@@ -1,0 +1,43 @@
+### 관리자 Login 요청
+POST {{api-service}}/api/auth/adminLogin
+Content-Type: application/json
+Accept: application/json
+
+{
+  "adminId": "TEST002",
+  "passwd": "test1234"
+}
+
+> {%
+    client.global.set("accessToken", response.headers.valuesOf("Set-Cookie")
+        .find(function(cookie) { return (cookie.split(";")[0].split("=")[0] === "accessToken"); } ).split(";")[0].split("=")[1]
+    );
+    client.global.set("refreshToken", response.headers.valuesOf("Set-Cookie")
+        .find(cookie => cookie.split(";")[0].split("=")[0] === "refreshToken").split(";")[0].split("=")[1]
+    );
+    client.log("global 쿠키: accessToken="+client.global.get("accessToken") + "\n          refreshToken="+ client.global.get("refreshToken"));
+%}
+
+
+###
+# Get all HolyYear (without applyYear and useYn)
+GET {{api-service}}/api/base/holy-year
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+###
+# Get all HolyYear (with applyYear = 2024)
+GET {{api-service}}/api/base/holy-year?applyYear=2024
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+###
+# Get all HolyYear (with useYn = true)
+GET {{api-service}}/api/base/holy-year?useYn=true
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+###
+# Get all HolyYear (with applyYear = 2024 and useYn = true)
+GET {{api-service}}/api/base/holy-year?applyYear=2024&useYn=true
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}

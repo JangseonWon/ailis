@@ -1,0 +1,50 @@
+
+### 관리자 Login 요청
+POST {{api-service}}/api/auth/adminLogin
+Content-Type: application/json
+Accept: application/json
+
+{
+  "adminId": "TEST002",
+  "passwd": "test1234"
+}
+
+> {%
+    client.global.set("accessToken", response.headers.valuesOf("Set-Cookie")
+        .find(function(cookie) { return (cookie.split(";")[0].split("=")[0] === "accessToken"); } ).split(";")[0].split("=")[1]
+    );
+    client.global.set("refreshToken", response.headers.valuesOf("Set-Cookie")
+        .find(cookie => cookie.split(";")[0].split("=")[0] === "refreshToken").split(";")[0].split("=")[1]
+    );
+    client.log("global 쿠키: accessToken="+client.global.get("accessToken") + "\n          refreshToken="+ client.global.get("refreshToken"));
+%}
+
+### Get UserNotifications
+GET {{api-service}}/api/base/users/ntcn?page=0&size=10&readYn=false
+Content-Type: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+### Create UserNotification
+POST {{api-service}}/api/base/users/ntcn
+Content-Type: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+{
+  "userId": "TEST002",
+  "ntcnType": "",
+  "ntcnTitle": "General Notification",
+  "ntcnCont": "This is a test notification.",
+  "ntcn_link": "",
+  "readYn": false,
+  "useYn": true
+}
+
+### Mark as Read
+PUT {{api-service}}/api/base/users/ntcn/9
+Content-Type: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+### Get Unread Count
+GET {{api-service}}/api/base/users/ntcn/unread-count
+Content-Type: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
