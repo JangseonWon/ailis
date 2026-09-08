@@ -1,0 +1,469 @@
+---
+
+$ kubectl -n superset-prod describe po superset-worker-699668d465-mhnlk
+Name:             superset-worker-699668d465-mhnlk
+Namespace:        superset-prod
+Priority:         0
+Service Account:  default
+Node:             k3s-w3/172.19.207.215
+Start Time:       Mon, 16 Mar 2026 06:09:06 +0000
+Labels:           app=superset-worker
+                  pod-template-hash=699668d465
+                  release=superset
+Annotations:      checksum/configOverrides: db1697c419f645cd461eb29b281e1d0109e9472f74c9811ec7a632219b4317b3
+                  checksum/configOverridesFiles: 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a
+                  checksum/connections: 59d1e7af8b6fe76dff4eb605c09e2c6ae79a6987c8bf1108fbaf12ca2e1f61ce
+                  checksum/extraConfigs: 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a
+                  checksum/extraSecretEnv: d35654bd8b2bff71a44d8959dda76361b09f0f1eeebf9396f9976df852e6c48b
+                  checksum/extraSecrets: 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a
+                  checksum/superset_bootstrap.sh: ba66e3b3089861e2d7331a935bae55d47616d96b4059a5c1190189387fd4d1e9
+                  checksum/superset_config.py: 71ca285a284ce544b86af7e79b51a3cba538ea7d17c1292af94d71a8d2d83055
+Status:           Pending
+IP:               10.42.3.84
+IPs:
+  IP:           10.42.3.84
+Controlled By:  ReplicaSet/superset-worker-699668d465
+Init Containers:
+  wait-for-postgres-redis:
+    Container ID:  containerd://27b4b94fe58e986508ebe3dd4f17f6a54ba5588550a54c41910f293004ca3c67
+    Image:         apache/superset:dockerize
+    Image ID:      docker.io/apache/superset@sha256:afe59523a6c8774c3b16d0f44146b2e52f327a7d26a47b4cc63b904fcdedf057
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      /bin/sh
+      -c
+      dockerize -wait "tcp://$DB_HOST:$DB_PORT" -wait "tcp://$REDIS_HOST:$REDIS_PORT" -timeout 120s
+    State:          Terminated
+      Reason:       Error
+      Exit Code:    1
+      Started:      Mon, 16 Mar 2026 06:11:07 +0000
+      Finished:     Mon, 16 Mar 2026 06:13:07 +0000
+    Last State:     Terminated
+      Reason:       Error
+      Exit Code:    1
+      Started:      Mon, 16 Mar 2026 06:09:06 +0000
+      Finished:     Mon, 16 Mar 2026 06:11:06 +0000
+    Ready:          False
+    Restart Count:  1
+    Environment Variables from:
+      superset-env  Secret  Optional: false
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-fvg4q (ro)
+Containers:
+  superset:
+    Container ID:
+    Image:         apachesuperset.docker.scarf.sh/apache/superset:5.0.0
+    Image ID:
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      /bin/sh
+      -c
+      . /app/pythonpath/superset_bootstrap.sh; celery --app=superset.tasks.celery_app:app worker
+    State:          Waiting
+      Reason:       PodInitializing
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      cpu:     1
+      memory:  2Gi
+    Requests:
+      cpu:     250m
+      memory:  512Mi
+    Liveness:  exec [sh -c celery -A superset.tasks.celery_app:app inspect ping -d celery@$HOSTNAME] delay=120s timeout=60s period=60s #success=1 #failure=3
+    Environment Variables from:
+      superset-env  Secret  Optional: false
+    Environment:
+      SUPERSET_PORT:  8088
+    Mounts:
+      /app/pythonpath from superset-config (ro)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-fvg4q (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True
+  Initialized                 False
+  Ready                       False
+  ContainersReady             False
+  PodScheduled                True
+Volumes:
+  superset-config:
+    Type:        Secret (a volume populated by a Secret)
+    SecretName:  superset-config
+    Optional:    false
+  kube-api-access-fvg4q:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                    From               Message
+  ----     ------     ----                   ----               -------
+  Normal   Scheduled  4m10s                  default-scheduler  Successfully assigned superset-prod/superset-worker-699668d465-mhnlk to k3s-w3
+  Normal   Pulled     2m10s (x2 over 4m11s)  kubelet            Container image "apache/superset:dockerize" already present on machine
+  Normal   Created    2m10s (x2 over 4m11s)  kubelet            Created container: wait-for-postgres-redis
+  Normal   Started    2m10s (x2 over 4m11s)  kubelet            Started container wait-for-postgres-redis
+  Warning  BackOff    10s                    kubelet            Back-off restarting failed container wait-for-postgres-redis in pod superset-worker-699668d465-mhnlk_superset-prod(b189c3f3-b433-4392-8e7f-9ba7db2b5515)
+
+
+---
+req-service
+
+> Task :compileKotlin
+e: file:///home/jenkins/agent/workspace/req-service-deploy/src/main/kotlin/com/idrsys/ailis/req/adapter/repository/amtChg/AmtChgCustomRepositoryImpl.kt:67:25 Unresolved reference: APPR_INFO_NO
+e: file:///home/jenkins/agent/workspace/req-service-deploy/src/main/kotlin/com/idrsys/ailis/req/adapter/repository/amtChg/AmtChgCustomRepositoryImpl.kt:155:53 Unresolved reference: APPR_INFO_NO
+e: file:///home/jenkins/agent/workspace/req-service-deploy/src/main/kotlin/com/idrsys/ailis/req/adapter/repository/amtChg/AmtChgCustomRepositoryImpl.kt:252:30 Unresolved reference: APPR_INFO_NO
+e: file:///home/jenkins/agent/workspace/req-service-deploy/src/main/kotlin/com/idrsys/ailis/req/adapter/repository/tstReport/TstReportInnerRepositoryImpl.kt:143:33 Unresolved reference: TRANSMISSION_ID
+
+
+---
+data-coll-service
+https://419958373528.dkr.ecr.ap-northeast-2.amazonaws.com/v2/ailis-prod/data-coll-service/blobs/uploads/: NAME_UNKNOWN: The repository with name 'ailis-prod/data-coll-service' does not exist in the registry with id '419958373528'
+
+---
+/bin/sh: 1: /home/k8s/workspace/ailis-deploy/secret/create-ecr-secret.sh: Permission denied
+/bin/sh: 1: /home/k8s/workspace/ailis-deploy/secret/create-ecr-secret.sh: Permission denied
+/bin/sh: 1: /home/k8s/workspace/ailis-deploy/secret/create-ecr-secret.sh: Permission denied
+/bin/sh: 1: /home/k8s/workspace/ailis-deploy/secret/create-ecr-secret.sh: Permission denied
+/bin/sh: 1: /home/k8s/workspace/ailis-deploy/secret/create-ecr-secret.sh: Permission denied
+/bin/sh: 1: /home/k8s/workspace/ailis-deploy/secret/create-ecr-secret.sh: Permission denied
+
+--- pod 내의 /usr/share/nginx/html/index.html
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <link href="/favicon.ico" rel="icon" type="image/x-icon" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>GC 지놈</title>
+  <script type="module" crossorigin src="/assets/index-04b987a0.js"></script>
+  <link rel="stylesheet" href="/assets/index-7bb15c11.css">
+</head>
+<body>
+<div id="root"></div>
+
+</body>
+</html>
+---
+--- 웹브라우저에 https://<bo-ui domain>/login page 요청에 대한 response
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <link href="/favicon.ico" rel="icon" type="image/x-icon" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>GC 지놈</title>
+  <script type="module" crossorigin src="/assets/index-731b9b15.js"></script>
+  <link rel="stylesheet" href="/assets/index-7bb15c11.css">
+</head>
+<body>
+<div id="root"></div>
+
+</body>
+</html>
+---
+--- 재배포 후 pod 내의 /usr/share/nginx/html/index.html
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <link href="/favicon.ico" rel="icon" type="image/x-icon" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>GC 지놈</title>
+  <script type="module" crossorigin src="/assets/index-04b987a0.js"></script>
+  <link rel="stylesheet" href="/assets/index-7bb15c11.css">
+</head>
+<body>
+<div id="root"></div>
+
+</body>
+</html>
+---
+
+  1. Nginx Ingress Controller — annotation에 캐시 설정이 있는지
+  kubectl get ingress <ingress-name> -o yaml
+  1. nginx.ingress.kubernetes.io/proxy-buffering, server-snippet 등에 캐시 관련 설정이 있는지 확인
+  2. 앞단에 CDN이나 L7 로드밸런서가 있는지 (AWS ALB, CloudFront, Cloudflare 등)
+  3. Ingress Controller의 전역 ConfigMap
+  kubectl get configmap -n ingress-nginx nginx-configuration -o yaml
+
+---
+  확인해보실 사항:
+  # 현재 서비스가 어떤 Pod을 가리키는지
+  kubectl get endpoints bo-ui-service -n <namespace>
+
+  # 실행 중인 Pod 목록과 이미지 태그 확인
+  kubectl get pods -n <namespace> -l app=bo-ui -o wide
+  kubectl describe pods -n <namespace> -l app=bo-ui | grep Image:
+
+  아마 이전 버전 Pod이 아직 트래픽을 받고 있는 것이 원인일 가능성이 높습니다. Cache-Control 추가는 좋은 관행이긴 하지만, 근본 원인은 배포/LB 전환 타이밍 문제일 수 있습니다.
+
+---
+y$ kubectl top nodes
+NAME       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+helpdesk   88m          2%       17575Mi         54%
+k3s-w2     50m          0%       6270Mi          9%
+k3s-w3     42m          0%       4191Mi          6%
+pmc        793m         9%       9590Mi          60%
+k8s@k8s-manager:~/workspace/ailis-deploy$ kubectl get nodes
+NAME       STATUS   ROLES           AGE   VERSION
+helpdesk   Ready    control-plane   34d   v1.34.3+k3s3
+k3s-w2     Ready    <none>          34d   v1.34.3+k3s3
+k3s-w3     Ready    <none>          34d   v1.34.3+k3s3
+pmc        Ready    <none>          34d   v1.34.3+k3s3
+k8s@k8s-manager:~/workspace/ailis-deploy$ kubectl -n ailis-prod get po -o wide
+NAME                                          READY   STATUS    RESTARTS   AGE     IP            NODE       NOMINATED NODE   READINESS GATES
+base-green-deployment-7f976dc645-wnn79        1/1     Running   0          2d19h   10.42.1.27    pmc        <none>           <none>
+bo-gateway-blue-deployment-7c6c5c5588-tp5zm   1/1     Running   0          19h     10.42.1.38    pmc        <none>           <none>
+bo-gateway-blue-deployment-7c6c5c5588-wzb5t   1/1     Running   0          19h     10.42.2.107   k3s-w2     <none>           <none>
+bo-ui-green-deployment-559ffdd646-s2sgj       1/1     Running   0          18h     10.42.3.138   k3s-w3     <none>           <none>
+config-green-deployment-6d5567b4c5-56vfx      1/1     Running   0          2d18h   10.42.2.93    k3s-w2     <none>           <none>
+config-green-deployment-6d5567b4c5-c2l7l      1/1     Running   0          2d18h   10.42.0.14    helpdesk   <none>           <none>
+data-coll-green-deployment-59984575-h4fbw     1/1     Running   0          2d17h   10.42.3.115   k3s-w3     <none>           <none>
+data-coll-green-deployment-59984575-tj8fk     1/1     Running   0          2d17h   10.42.2.95    k3s-w2     <none>           <none>
+data-coll-green-deployment-59984575-vrb8h     1/1     Running   0          2d17h   10.42.1.29    pmc        <none>           <none>
+ex-gateway-blue-deployment-5b95bb8dcf-kmhfj   1/1     Running   0          41h     10.42.1.34    pmc        <none>           <none>
+fo-base-green-deployment-9b4d564cf-jsgxf      1/1     Running   0          41h     10.42.0.19    helpdesk   <none>           <none>
+fo-gateway-blue-deployment-658979bfd4-t5k8l   1/1     Running   0          40h     10.42.2.105   k3s-w2     <none>           <none>
+fo-sales-blue-deployment-5d78d7c49-w6xd8      1/1     Running   0          41h     10.42.1.35    pmc        <none>           <none>
+fo-tst-blue-deployment-9cff659dd-2dbzt        1/1     Running   0          41h     10.42.3.128   k3s-w3     <none>           <none>
+fo-ui-green-deployment-656cb69dd4-xmnpx       1/1     Running   0          41h     10.42.3.130   k3s-w3     <none>           <none>
+req-blue-deployment-dcd5d7cd8-xhhqc           1/1     Running   0          2d19h   10.42.3.108   k3s-w3     <none>           <none>
+sales-blue-deployment-6bdc5865cd-858xc        1/1     Running   0          2d17h   10.42.2.96    k3s-w2     <none>           <none>
+tst-green-deployment-7fd745cf89-9stw4         1/1     Running   0          2d17h   10.42.0.17    helpdesk   <none>           <none>
+k8s@k8s-manager:~/workspace/ailis-deploy$ kubectl -n ailis-prod top po
+NAME                                          CPU(cores)   MEMORY(bytes)
+base-green-deployment-7f976dc645-wnn79        2m           616Mi
+bo-gateway-blue-deployment-7c6c5c5588-tp5zm   6m           710Mi
+bo-gateway-blue-deployment-7c6c5c5588-wzb5t   2m           730Mi
+bo-ui-green-deployment-559ffdd646-s2sgj       0m           7Mi
+config-green-deployment-6d5567b4c5-56vfx      1m           825Mi
+config-green-deployment-6d5567b4c5-c2l7l      1m           580Mi
+data-coll-green-deployment-59984575-h4fbw     2m           830Mi
+data-coll-green-deployment-59984575-tj8fk     2m           819Mi
+data-coll-green-deployment-59984575-vrb8h     5m           754Mi
+ex-gateway-blue-deployment-5b95bb8dcf-kmhfj   2m           513Mi
+fo-base-green-deployment-9b4d564cf-jsgxf      1m           540Mi
+fo-gateway-blue-deployment-658979bfd4-t5k8l   2m           881Mi
+fo-sales-blue-deployment-5d78d7c49-w6xd8      2m           581Mi
+fo-tst-blue-deployment-9cff659dd-2dbzt        1m           611Mi
+fo-ui-green-deployment-656cb69dd4-xmnpx       0m           7Mi
+req-blue-deployment-dcd5d7cd8-xhhqc           1m           709Mi
+sales-blue-deployment-6bdc5865cd-858xc        1m           829Mi
+tst-green-deployment-7fd745cf89-9stw4         1m           651Mi
+
+---
+Release "strimzi-kafka-operator" does not exist. Installing it now.
+Error: Unable to continue with install: ClusterRole "strimzi-cluster-operator-namespaced" in namespace "" exists and cannot be imported into the current release: invalid ownership metadata; annotation validation error: key "meta.helm.sh/release-namespace" must equal "kafka-dev": current value is "kafka-strimzi"
+
+---
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET / HTTP/1.1" 302 223 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+2026-03-24 05:49:45,663:WARNING:root:Failed to add user to db session: Class 'werkzeug.local.LocalProxy' is not mapped
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /superset/welcome/ HTTP/1.1" 302 201 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /login/ HTTP/1.1" 200 4283 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/appbuilder/css/fontawesome/regular.min.css HTTP/1.1" 200 334 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/appbuilder/css/fontawesome/solid.min.css HTTP/1.1" 200 334 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/appbuilder/js/ab_filters.js HTTP/1.1" 200 1508 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/appbuilder/css/bootstrap-datepicker/bootstrap-datepicker3.min.css HTTP/1.1" 200 2651 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/appbuilder/css/select2/select2.min.css HTTP/1.1" 200 2305 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/appbuilder/css/fontawesome/brands.min.css HTTP/1.1" 200 4896 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/appbuilder/css/fontawesome/fontawesome.min.css HTTP/1.1" 200 19079 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/appbuilder/css/bootstrap.min.css HTTP/1.1" 200 21510 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/appbuilder/css/ab.css HTTP/1.1" 200 343 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/appbuilder/css/fontawesome/v4-shims.min.css HTTP/1.1" 200 4490 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/appbuilder/css/flags/flags16.css HTTP/1.1" 200 1378 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/appbuilder/css/select2/select2-bootstrap.min.css HTTP/1.1" 200 2659 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/appbuilder/js/bootstrap.min.js HTTP/1.1" 200 11843 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/appbuilder/js/bootstrap-datepicker/bootstrap-datepicker.min.js HTTP/1.1" 200 10922 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/appbuilder/js/jquery-latest.js HTTP/1.1" 200 32903 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/appbuilder/js/ab.js HTTP/1.1" 200 1001 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/appbuilder/js/ab_actions.js HTTP/1.1" 200 1195 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/appbuilder/js/select2/select2.min.js HTTP/1.1" 200 21534 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/assets/theme.4db50a5129907903f819.entry.css HTTP/1.1" 200 94726 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/assets/theme.4db50a5129907903f819.entry.js HTTP/1.1" 200 0 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/assets/387.bf4935cac0d30509c165.entry.js HTTP/1.1" 200 29145 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/assets/preamble.0f60ff0c1e5d9c1dc06b.entry.js HTTP/1.1" 200 1076 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/assets/menu.760021a5fa239712e6c3.entry.js HTTP/1.1" 200 4971 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/assets/9285.e0b3812ffa96395c8d65.entry.js HTTP/1.1" 200 7683 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/assets/6550.f2dfe131e2f51729e4b7.entry.js HTTP/1.1" 200 25883 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/assets/9897.70098354ead69d024f28.entry.js HTTP/1.1" 200 13575 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/assets/2320.a35e7d5ed77a2bc52d9e.entry.js HTTP/1.1" 200 16179 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/assets/2741.67ec86c376f3df9f9ee4.entry.js HTTP/1.1" 200 31833 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/assets/689.d52698772846ac06112a.entry.js HTTP/1.1" 200 98696 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/assets/9601.50a1fa9bff1b3b70dcbe.entry.js HTTP/1.1" 200 19613 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/assets/5151.1ac384ac65a6bd6212c7.entry.js HTTP/1.1" 200 87794 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/assets/7065.36e3d8975a5ae63c997d.entry.js HTTP/1.1" 200 200843 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/assets/9698cc7dbf147ed363b6.woff2 HTTP/1.1" 200 0 "https://superset-aris.gcgenome.com/static/assets/theme.4db50a5129907903f819.entry.css" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/appbuilder/css/webfonts/fa-solid-900.woff2 HTTP/1.1" 200 0 "https://superset-aris.gcgenome.com/static/appbuilder/css/fontawesome/solid.min.css" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:45 +0000] "GET /static/assets/vendors.550cd2480f8c70dc73c1.entry.js HTTP/1.1" 200 328767 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:46 +0000] "GET /static/assets/images/superset-logo-horiz.png HTTP/1.1" 200 0 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:46 +0000] "GET /static/assets/2864e632c6ca8e085c7d.chunk.js HTTP/1.1" 200 468 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:49:46 +0000] "GET /static/assets/images/favicon.png HTTP/1.1" 200 0 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.2.1 - - [24/Mar/2026:05:49:55 +0000] "GET /health HTTP/1.1" 200 2 "-" "kube-probe/1.34"
+10.42.2.1 - - [24/Mar/2026:05:50:00 +0000] "GET /health HTTP/1.1" 200 2 "-" "kube-probe/1.34"
+10.42.2.1 - - [24/Mar/2026:05:50:10 +0000] "GET /health HTTP/1.1" 200 2 "-" "kube-probe/1.34"
+10.42.0.0 - - [24/Mar/2026:05:50:13 +0000] "POST /login/ HTTP/1.1" 302 189 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:13 +0000] "GET / HTTP/1.1" 302 223 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:13 +0000] "GET /superset/welcome/ HTTP/1.1" 200 5662 "https://superset-aris.gcgenome.com/login/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:13 +0000] "GET /static/assets/spa.9d0a97dde68d249f967d.entry.css HTTP/1.1" 200 1681 "https://superset-aris.gcgenome.com/superset/welcome/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:13 +0000] "GET /static/assets/images/loading.gif HTTP/1.1" 200 0 "https://superset-aris.gcgenome.com/superset/welcome/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:13 +0000] "GET /static/assets/1541.71a554e4285b86d5b7ff.entry.js HTTP/1.1" 200 7853 "https://superset-aris.gcgenome.com/superset/welcome/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:13 +0000] "GET /static/assets/thumbnail.055edb7d08b75c7c9bc9.entry.js HTTP/1.1" 200 10569 "https://superset-aris.gcgenome.com/superset/welcome/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:13 +0000] "GET /static/assets/952.bf7e486ca0f989f931ae.entry.js HTTP/1.1" 200 126885 "https://superset-aris.gcgenome.com/superset/welcome/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:13 +0000] "GET /static/assets/492.f8ebdffcf3a2d4e2ae7d.entry.js HTTP/1.1" 200 66121 "https://superset-aris.gcgenome.com/superset/welcome/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:13 +0000] "GET /static/assets/9134.b070426d126e413edaf0.entry.js HTTP/1.1" 200 30783 "https://superset-aris.gcgenome.com/superset/welcome/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:13 +0000] "GET /static/assets/1327.30107cd59092f59dcdee.entry.js HTTP/1.1" 200 21432 "https://superset-aris.gcgenome.com/superset/welcome/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:13 +0000] "GET /static/assets/spa.9d0a97dde68d249f967d.entry.js HTTP/1.1" 200 97384 "https://superset-aris.gcgenome.com/superset/welcome/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:13 +0000] "GET /static/assets/3652.a19e1c60fb7500d5478f.entry.js HTTP/1.1" 200 103656 "https://superset-aris.gcgenome.com/superset/welcome/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:13 +0000] "GET /static/assets/9d111139a583baef3053.woff2 HTTP/1.1" 200 0 "https://superset-aris.gcgenome.com/static/assets/theme.4db50a5129907903f819.entry.css" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:13 +0000] "GET /static/assets/5b7156f802c053798d95.woff2 HTTP/1.1" 200 0 "https://superset-aris.gcgenome.com/static/assets/theme.4db50a5129907903f819.entry.css" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:13 +0000] "GET /api/v1/log/recent_activity/?q=(distinct:!f,page_size:24) HTTP/1.1" 200 14 "https://superset-aris.gcgenome.com/superset/welcome/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:13 +0000] "GET /api/v1/database/?q=(filters:!((col:allow_file_upload,opr:upload_is_enabled,value:!t))) HTTP/1.1" 200 614 "https://superset-aris.gcgenome.com/superset/welcome/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:13 +0000] "GET /api/v1/database/?q=(filters:!((col:database_name,opr:neq,value:examples))) HTTP/1.1" 200 614 "https://superset-aris.gcgenome.com/superset/welcome/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:14 +0000] "GET /api/v1/dashboard/?q=(filters:!((col:owners,opr:rel_m_m,value:%271%27)),order_column:changed_on_delta_humanized,order_direction:desc,page:0,page_size:5) HTTP/1.1" 200 547 "https://superset-aris.gcgenome.com/superset/welcome/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:14 +0000] "GET /api/v1/chart/?q=(filters:!((col:owners,opr:rel_m_m,value:%271%27)),order_column:changed_on_delta_humanized,order_direction:desc,page:0,page_size:5) HTTP/1.1" 200 796 "https://superset-aris.gcgenome.com/superset/welcome/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:14 +0000] "GET /api/v1/chart/?q=(filters:!(),order_column:changed_on_delta_humanized,order_direction:desc,page:0,page_size:5) HTTP/1.1" 200 796 "https://superset-aris.gcgenome.com/superset/welcome/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:14 +0000] "GET /api/v1/saved_query/?q=(filters:!((col:created_by,opr:rel_o_m,value:%271%27)),order_column:changed_on_delta_humanized,order_direction:desc,page:0,page_size:5) HTTP/1.1" 200 492 "https://superset-aris.gcgenome.com/superset/welcome/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:14 +0000] "GET /api/v1/dashboard/?q=(filters:!(),order_column:changed_on_delta_humanized,order_direction:desc,page:0,page_size:5) HTTP/1.1" 200 547 "https://superset-aris.gcgenome.com/superset/welcome/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:14 +0000] "GET /api/v1/chart/_info?q=(keys:!(permissions)) HTTP/1.1" 200 74 "https://superset-aris.gcgenome.com/superset/welcome/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:14 +0000] "GET /api/v1/dashboard/_info?q=(keys:!(permissions)) HTTP/1.1" 200 147 "https://superset-aris.gcgenome.com/superset/welcome/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:14 +0000] "POST /superset/log/?explode=events HTTP/1.1" 200 9 "https://superset-aris.gcgenome.com/superset/welcome/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.2.1 - - [24/Mar/2026:05:50:15 +0000] "GET /health HTTP/1.1" 200 2 "-" "kube-probe/1.34"
+10.42.0.0 - - [24/Mar/2026:05:50:21 +0000] "GET /static/assets/d48db7b4d6974ac5a1cc.chunk.js HTTP/1.1" 200 9241 "https://superset-aris.gcgenome.com/dashboard/list/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:21 +0000] "GET /static/assets/loading.cff8a5da.gif HTTP/1.1" 200 0 "https://superset-aris.gcgenome.com/dashboard/list/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:21 +0000] "GET /static/assets/382bb5e9f6c9f0e8e7a3.chunk.js HTTP/1.1" 200 7258 "https://superset-aris.gcgenome.com/dashboard/list/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:21 +0000] "GET /static/assets/4dc9738e1329c044ac33.chunk.js HTTP/1.1" 200 39160 "https://superset-aris.gcgenome.com/dashboard/list/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:22 +0000] "GET /static/assets/2bf1037bf98f29f3c31f.chunk.js HTTP/1.1" 200 482 "https://superset-aris.gcgenome.com/dashboard/list/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:22 +0000] "GET /static/assets/941ad13843204aa563a6.chunk.js HTTP/1.1" 200 520 "https://superset-aris.gcgenome.com/dashboard/list/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:22 +0000] "GET /static/assets/6f677f3b0068b7b7d517.chunk.js HTTP/1.1" 200 608 "https://superset-aris.gcgenome.com/dashboard/list/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:22 +0000] "GET /static/assets/06c069cf169f4ba98443.chunk.js HTTP/1.1" 200 490 "https://superset-aris.gcgenome.com/dashboard/list/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:22 +0000] "GET /static/assets/b3d8336c24b73a05c8cf.chunk.js HTTP/1.1" 200 504 "https://superset-aris.gcgenome.com/dashboard/list/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:22 +0000] "GET /api/v1/dashboard/?q=(order_column:changed_on_delta_humanized,order_direction:desc,page:0,page_size:25,select_columns:!(id,dashboard_title,published,url,slug,changed_by,changed_by.id,changed_by.first_name,changed_by.last_name,changed_on_delta_humanized,owners,owners.id,owners.first_name,owners.last_name,tags.id,tags.name,tags.type,status,certified_by,certification_details,changed_on)) HTTP/1.1" 200 390 "https://superset-aris.gcgenome.com/dashboard/list/?pageIndex=0&sortColumn=changed_on_delta_humanized&sortOrder=desc&viewMode=table" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:22 +0000] "GET /api/v1/dashboard/_info?q=(keys:!(permissions)) HTTP/1.1" 200 147 "https://superset-aris.gcgenome.com/dashboard/list/?pageIndex=0&sortColumn=changed_on_delta_humanized&sortOrder=desc&viewMode=table" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:22 +0000] "GET /static/assets/a6c7656ce1338eaf1391.chunk.js HTTP/1.1" 200 560 "https://superset-aris.gcgenome.com/dashboard/list/?pageIndex=0&sortColumn=changed_on_delta_humanized&sortOrder=desc&viewMode=table" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:22 +0000] "POST /superset/log/?explode=events HTTP/1.1" 200 9 "https://superset-aris.gcgenome.com/dashboard/list/?pageIndex=0&sortColumn=changed_on_delta_humanized&sortOrder=desc&viewMode=table" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:24 +0000] "GET /api/v1/database/?q=(filters:!((col:database_name,opr:neq,value:examples))) HTTP/1.1" 200 614 "https://superset-aris.gcgenome.com/dashboard/list/?pageIndex=0&sortColumn=changed_on_delta_humanized&sortOrder=desc&viewMode=table" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:24 +0000] "GET /api/v1/database/?q=(filters:!((col:allow_file_upload,opr:upload_is_enabled,value:!t))) HTTP/1.1" 200 614 "https://superset-aris.gcgenome.com/dashboard/list/?pageIndex=0&sortColumn=changed_on_delta_humanized&sortOrder=desc&viewMode=table" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.2.1 - - [24/Mar/2026:05:50:25 +0000] "GET /health HTTP/1.1" 200 2 "-" "kube-probe/1.34"
+10.42.0.0 - - [24/Mar/2026:05:50:27 +0000] "GET /api/v1/database/?q=(filters:!((col:database_name,opr:neq,value:examples))) HTTP/1.1" 200 614 "https://superset-aris.gcgenome.com/dashboard/list/?pageIndex=0&sortColumn=changed_on_delta_humanized&sortOrder=desc&viewMode=table" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.0.0 - - [24/Mar/2026:05:50:27 +0000] "GET /api/v1/database/?q=(filters:!((col:allow_file_upload,opr:upload_is_enabled,value:!t))) HTTP/1.1" 200 614 "https://superset-aris.gcgenome.com/dashboard/list/?pageIndex=0&sortColumn=changed_on_delta_humanized&sortOrder=desc&viewMode=table" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.2.1 - - [24/Mar/2026:05:50:30 +0000] "GET /health HTTP/1.1" 200 2 "-" "kube-probe/1.34"
+10.42.0.0 - - [24/Mar/2026:05:50:31 +0000] "GET /static/assets/160726b3623504089db9.woff2 HTTP/1.1" 200 0 "https://superset-aris.gcgenome.com/static/assets/theme.4db50a5129907903f819.entry.css" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+10.42.2.1 - - [24/Mar/2026:05:50:40 +0000] "GET /health HTTP/1.1" 200 2 "-" "kube-probe/1.34"
+2026-03-24 05:50:43,732:WARNING:superset.commands.importers.v1:Import Error: {'_schema': ['Must provide a password for the database']}
+2026-03-24 05:50:43,732:WARNING:superset.commands.importers.v1:Import Error: {'template_params': ['Not a valid mapping type.']}
+2026-03-24 05:50:43,732:WARNING:superset.commands.importers.v1:Import Error: {'template_params': ['Not a valid mapping type.']}
+2026-03-24 05:50:43,732:INFO:superset.commands.dashboard.importers.dispatcher:Command failed validation
+2026-03-24 05:50:43,733:WARNING:superset.views.error_handling:CommandException
+Traceback (most recent call last):
+  File "/app/.venv/lib/python3.10/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/app/.venv/lib/python3.10/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "/app/.venv/lib/python3.10/site-packages/flask_appbuilder/security/decorators.py", line 109, in wraps
+    return f(self, *args, **kwargs)
+  File "/app/superset/views/base_api.py", line 120, in wraps
+    duration, response = time_function(f, self, *args, **kwargs)
+  File "/app/superset/utils/core.py", line 1369, in time_function
+    response = func(*args, **kwargs)
+  File "/app/superset/utils/log.py", line 304, in wrapper
+    value = f(*args, **kwargs)
+  File "/app/superset/views/base_api.py", line 107, in wraps
+    return f(self, *args, **kwargs)
+  File "/app/superset/dashboards/api.py", line 1587, in import_
+    command.run()
+  File "/app/superset/commands/dashboard/importers/dispatcher.py", line 57, in run
+    command.run()
+  File "/app/superset/utils/decorators.py", line 266, in wrapped
+    return on_error(ex)
+  File "/app/superset/utils/decorators.py", line 236, in on_error
+    raise ex
+  File "/app/superset/utils/decorators.py", line 259, in wrapped
+    result = func(*args, **kwargs)
+  File "/app/superset/commands/importers/v1/__init__.py", line 76, in run
+    self.validate()
+  File "/app/superset/commands/importers/v1/__init__.py", line 112, in validate
+    raise CommandInvalidError(
+superset.commands.exceptions.CommandInvalidError: Error importing dashboard
+10.42.0.0 - - [24/Mar/2026:05:50:43 +0000] "POST /api/v1/dashboard/import/ HTTP/1.1" 422 523 "https://superset-aris.gcgenome.com/dashboard/list/?pageIndex=0&sortColumn=changed_on_delta_humanized&sortOrder=desc&viewMode=table" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36"
+
+---
+Exception in thread "JCoPoolFinalizerThread" java.lang.NoClassDefFoundError: Could not initialize class com.sap.conn.jco.rt.JCoRuntimeFactory
+        at com.sap.conn.jco.rt.ConnectionManager.clearAllFactories(ConnectionManager.java:106)
+        at com.sap.conn.jco.rt.ConnectionManager$PoolFinalizer.run(ConnectionManager.java:56)
+        at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: java.lang.ExceptionInInitializerError: Exception java.lang.ExceptionInInitializerError: JCo initialization failed with java.lang.ExceptionInInitializerError: Illegal JCo archive "sapjco3-3.1.6.jar". It is not allowed to rename or repackage the original archive "sapjco3.jar". [in thread "main"]
+        at com.sap.conn.jco.rt.Middleware.<clinit>(Middleware.java:87)
+        at com.sap.conn.jco.rt.JCoRuntime.setMiddlewarePropertyValue(JCoRuntime.java:1726)
+        at com.sap.conn.jco.rt.DefaultJCoRuntime.initialize(DefaultJCoRuntime.java:93)
+        at com.sap.conn.jco.rt.JCoRuntimeFactory.<clinit>(JCoRuntimeFactory.java:23)
+        at com.sap.conn.jco.rt.RuntimeEnvironment.<init>(RuntimeEnvironment.java:44)
+        at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+        at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+        at java.base/java.lang.reflect.ReflectAccess.newInstance(ReflectAccess.java:128)
+        at java.base/jdk.internal.reflect.ReflectionFactory.newInstance(ReflectionFactory.java:304)
+        at java.base/java.lang.Class.newInstance(Class.java:727)
+        at com.sap.conn.jco.ext.Environment.getInstance(Environment.java:166)
+        at com.sap.conn.jco.ext.Environment.isDestinationDataProviderRegistered(Environment.java:334)
+        at com.idrsys.ailis.sales.adapter.external.sap.SapRfcClient.registerDestination(SapRfcClient.kt:40)
+
+---
+k8s@k8s-manager:~/workspace/ailis-deploy/secret$ kubectl get nodes
+NAME       STATUS   ROLES           AGE   VERSION
+helpdesk   Ready    control-plane   42d   v1.34.3+k3s3
+k3s-w2     Ready    <none>          42d   v1.34.3+k3s3
+k3s-w3     Ready    <none>          42d   v1.34.3+k3s3
+pmc        Ready    <none>          42d   v1.34.3+k3s3
+k8s@k8s-manager:~/workspace/ailis-deploy/secret$ kubectl -n ailis-prod get po -o wide
+NAME                                           READY   STATUS    RESTARTS       AGE     IP            NODE       NOMINATED NODE   READINESS GATES
+base-green-deployment-55c676c8b8-srjpv         1/1     Running   0              20h     10.42.0.50    helpdesk   <none>           <none>
+bo-gateway-green-deployment-79bdcfdb6-5wgst    1/1     Running   0              169m    10.42.1.71    pmc        <none>           <none>
+bo-gateway-green-deployment-79bdcfdb6-hjsgx    1/1     Running   0              169m    10.42.2.150   k3s-w2     <none>           <none>
+bo-ui-green-deployment-85df9bfcf4-vqt9m        1/1     Running   0              45h     10.42.2.128   k3s-w2     <none>           <none>
+config-green-deployment-564847fdbf-bdzfs       1/1     Running   0              2d3h    10.42.0.41    helpdesk   <none>           <none>
+config-green-deployment-564847fdbf-g5fvg       1/1     Running   0              2d3h    10.42.1.57    pmc        <none>           <none>
+data-coll-blue-deployment-674767dc6f-6glpk     1/1     Running   0              6d19h   10.42.1.49    pmc        <none>           <none>
+data-coll-blue-deployment-674767dc6f-sn5ck     1/1     Running   0              6d19h   10.42.3.144   k3s-w3     <none>           <none>
+data-coll-blue-deployment-674767dc6f-vn6sn     1/1     Running   0              6d19h   10.42.2.116   k3s-w2     <none>           <none>
+ex-gateway-green-deployment-86b7d8d94c-8ps8l   1/1     Running   0              2d3h    10.42.1.59    pmc        <none>           <none>
+fo-base-blue-deployment-564d886c5f-wfjb7       1/1     Running   0              6d23h   10.42.3.141   k3s-w3     <none>           <none>
+fo-gateway-green-deployment-b9777df8-wv77t     1/1     Running   2 (3d3h ago)   6d19h   10.42.0.31    helpdesk   <none>           <none>
+fo-sales-blue-deployment-5d78d7c49-w6xd8       1/1     Running   0              8d      10.42.1.35    pmc        <none>           <none>
+fo-tst-blue-deployment-9cff659dd-2dbzt         1/1     Running   0              8d      10.42.3.128   k3s-w3     <none>           <none>
+fo-ui-green-deployment-656cb69dd4-xmnpx        1/1     Running   0              8d      10.42.3.130   k3s-w3     <none>           <none>
+req-blue-deployment-dcd5d7cd8-xhhqc            1/1     Running   0              9d      10.42.3.108   k3s-w3     <none>           <none>
+sales-blue-deployment-f4f75df9c-8h67f          1/1     Running   0              8m23s   10.42.2.156   k3s-w2     <none>           <none>
+tst-green-deployment-7fd745cf89-9stw4          1/1     Running   1 (3d3h ago)   9d      10.42.0.36    helpdesk   <none>           <none>
+k8s@k8s-manager:~/workspace/ailis-deploy/secret$ kubectl -n ailis-dev get po -o wide
+NAME                                           READY   STATUS    RESTARTS   AGE    IP            NODE       NOMINATED NODE   READINESS GATES
+base-blue-deployment-8578db5f88-vfdss          1/1     Running   0          42h    10.42.2.133   k3s-w2     <none>           <none>
+bo-gateway-blue-deployment-8555759997-852zq    1/1     Running   0          151m   10.42.2.154   k3s-w2     <none>           <none>
+bo-gateway-blue-deployment-8555759997-965ds    1/1     Running   0          151m   10.42.3.164   k3s-w3     <none>           <none>
+bo-ui-blue-deployment-b76676c9-5blbk           1/1     Running   0          165m   10.42.3.163   k3s-w3     <none>           <none>
+config-blue-deployment-58b878994-7d45p         1/1     Running   0          42h    10.42.0.44    helpdesk   <none>           <none>
+config-blue-deployment-58b878994-btnvr         1/1     Running   0          42h    10.42.3.153   k3s-w3     <none>           <none>
+data-coll-green-deployment-d498ffc95-d5gpz     1/1     Running   0          42h    10.42.2.140   k3s-w2     <none>           <none>
+data-coll-green-deployment-d498ffc95-jqk8r     1/1     Running   0          42h    10.42.3.159   k3s-w3     <none>           <none>
+data-coll-green-deployment-d498ffc95-lkkqs     1/1     Running   0          42h    10.42.0.48    helpdesk   <none>           <none>
+ex-gateway-blue-deployment-5977b5867f-r7bn5    1/1     Running   0          42h    10.42.1.66    pmc        <none>           <none>
+fo-base-blue-deployment-67677f9f77-2vh6c       1/1     Running   0          42h    10.42.1.67    pmc        <none>           <none>
+fo-gateway-green-deployment-6448666968-4glbs   1/1     Running   0          177m   10.42.1.69    pmc        <none>           <none>
+fo-sales-blue-deployment-847f54d68f-8z828      1/1     Running   0          42h    10.42.3.160   k3s-w3     <none>           <none>
+fo-tst-blue-deployment-74df5858c6-ctp4q        1/1     Running   0          41h    10.42.2.143   k3s-w2     <none>           <none>
+fo-ui-blue-deployment-8666d8bcf6-dqztj         1/1     Running   0          41h    10.42.3.161   k3s-w3     <none>           <none>
+req-blue-deployment-798b94f5fb-n6n4n           1/1     Running   0          42h    10.42.1.65    pmc        <none>           <none>
+sales-green-deployment-b5f4ccd9-scsfj          1/1     Running   0          19m    10.42.1.73    pmc        <none>           <none>
+tst-blue-deployment-7d97cc869f-xsfnw           1/1     Running   0          42h    10.42.3.157   k3s-w3     <none>           <none>
+
+k8s@k8s-manager:~/workspace/ailis-deploy/secret$ kubectl top nodes
+NAME       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+helpdesk   79m          1%       18756Mi         58%
+k3s-w2     82m          1%       8924Mi          13%
+k3s-w3     56m          0%       7925Mi          12%
+pmc        728m         9%       11341Mi         71%

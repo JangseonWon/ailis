@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>고객상세 (고객관리 하위화면) · AILIS 화면 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:1000px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 4px; font-size:1.5rem; }
+.route { font-size:0.8rem; color:var(--muted); font-family:monospace; margin-bottom:18px; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; }
+.screenshot { max-width:100%; border:1px solid var(--border); border-radius:6px; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+.tab-title { font-size:1.05rem; margin:0 0 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">화면 목록</a> <span class="sep">›</span> 고객 <span class="sep">›</span> <a href="bo-101.html">고객관리</a> <span class="sep">›</span> <span>고객상세 (하위화면)</span></div>
+  <h1>고객상세 / 신규 고객정보 등록</h1>
+  <div class="route">/customer/CustomerDetail[/:custMstId]</div>
+
+  <div class="card">
+    <h2>화면 설명</h2>
+    <p class="desc">고객관리(bo-101) 목록의 "신규등록" 버튼 또는 행 클릭으로 진입하는 별도 페이지(모달 아님). 신규 등록 시에는 "기본정보" 1개 탭만 보이고, 기존 고객을 조회할 때는 8개 탭(기본정보/계약정보/영업정보/심평원병원정보/추가정보/수가정보/일괄의뢰(엑셀)/변경이력)이 모두 노출된다. "일괄의뢰(엑셀)" 탭은 별도 화면 전환 없이 실제로는 <a href="bo-202.html">일괄의뢰(엑셀)(bo-202)</a> 화면으로 이동하는 바로가기다.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="tab-title">① 신규등록 폼 — 기본정보 / 사업자등록정보 / 수금·정산·계산서정보 / 해외거래처정보</h2>
+    <p class="desc">신규 고객 등록 시 노출되는 단일 폼. 저장 전에는 다른 탭이 보이지 않는다.</p>
+    <img class="screenshot" src="../assets/bo-101-new-top.jpg" alt="신규등록 폼 상단">
+    <br><br>
+    <img class="screenshot" src="../assets/bo-101-new-bottom.jpg" alt="신규등록 폼 하단">
+    <table>
+      <tr><th>기본정보</th><td>고객코드(+중복확인), 고객명, 직접거래처여부, 직접거래처명/거래처코드, 대표자명, 결과지출력고객명, 심평원병원명(검색), 고객유형, 영업소, 영업소담당자, 고객상태, 의뢰구분코드, 연구과제여부/연구과제명, 종별코드, 요양기관번호, 전화번호, 팩스번호, 주소(우편번호찾기)</td></tr>
+      <tr><th>사업자등록정보</th><td>사업자등록번호(+NTS 코드확인), ERP고객코드, 법인번호, 사업자명, 업태, 업종, 사업자대표명, 개업일(개원일)</td></tr>
+      <tr><th>수금/정산/계산서정보</th><td>계산서발행대상여부, 부가세포함여부, 대표거래처여부/코드, 고객계산서담당자명, 계산서담당자 이메일/연락처, 계산서발행형, 결제회전일, 결제일, 결제수단, 계산서통합발행여부, Cell정산방식, 미수금표기여부, 검체수거주체</td></tr>
+      <tr><th>해외거래처정보</th><td>해외거래처 여부(국내/해외거래처), 국가, 언어, 통화</td></tr>
+      <tr><th>버튼</th><td>목록, 저장</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2 class="tab-title">② 계약정보 탭</h2>
+    <img class="screenshot" src="../assets/bo-101-detail-contract.jpg" alt="계약정보 탭">
+    <p class="desc">계약목록(상태/계약번호/계약시작·종료일자/계약일자/계약명/계약담당자/등록자/등록일자/수정자/수정일자) + 계약상세 입력폼(계약번호, 계약유형, 계약일자, 재계약월, 계약기간, 계약명, 계약담당자, 계약내용) + 첨부파일. 버튼: 신규등록, 삭제, 저장, 파일찾기.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="tab-title">③ 영업정보 탭</h2>
+    <img class="screenshot" src="../assets/bo-101-detail-sales.jpg" alt="영업정보 탭">
+    <p class="desc">3개 인라인 편집 그리드: 영업담당자(영업팀/담당자/적용시작·종료일자), 연락처(담당자명/직위직책/전화번호/휴대폰번호/이메일/비고), 영업활동(방문일자/방문목적/방문대상자/방문대상자 연락처/협의사항). 각 그리드마다 +추가/삭제/저장 버튼.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="tab-title">④ 심평원병원정보 탭 (읽기 전용)</h2>
+    <img class="screenshot" src="../assets/bo-101-detail-hira.jpg" alt="심평원병원정보 탭">
+    <p class="desc">심평원(HIRA) 배치로 동기화되는 요양기관 정보(요양기관명, 종별코드, 설립구분명, 시도명, 시구군명, 읍면동, 주소, 전화번호, 홈페이지 URL, 개원일자, 폐원일자, 의사수, 병상수, 지도좌표, 등록일시) + 장비정보 그리드 + 진료과목 그리드. 편집 버튼 없음.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="tab-title">⑤ 추가정보 탭</h2>
+    <img class="screenshot" src="../assets/bo-101-detail-additional.jpg" alt="추가정보 탭">
+    <p class="desc">특이사항 그리드, 첨부문서 그리드, 의뢰가능 검사코드(제한없음/제한있음 라디오 + 그리드 + 엑셀업로드), 연동정보(의뢰방식: 수기의뢰/연동의뢰 + 연동 유형), 홈페이지 로그인 사용자 그리드(fo-ui 사용자 설정과 연결되는 계정 목록). 각 영역별 +추가/수정/삭제/저장 버튼.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="tab-title">⑥ 수가정보 탭</h2>
+    <img class="screenshot" src="../assets/bo-101-detail-price.jpg" alt="수가정보 탭">
+    <p class="desc">해당 고객의 검사별 특별수가 이력 조회 (고객수가관리 bo-102와 연동). 필터: 검사코드/명, 조회기준일. 그리드: 적용시작·종료일자, 검사코드/명, 통화코드, 보험수가, 특별수가, 공급가액, 부가세, 결재상신자/일자, 결재상태, 결재완료일자, 등록자/일자.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="tab-title">⑦ 변경이력 탭 (읽기 전용)</h2>
+    <img class="screenshot" src="../assets/bo-101-detail-history.jpg" alt="변경이력 탭">
+    <p class="desc">고객정보 변경 감사 로그: 수정일시, 수정자, 수정사유, 수정항목 및 내용.</p>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>시스템 관리 · BO 관리자 매뉴얼</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/manual.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">사용자 매뉴얼</a> <span class="sep">›</span> <a href="index.html">BO 관리자 매뉴얼</a> <span class="sep">›</span> <span>8장 시스템 관리</span></div>
+  <h1>8장. 시스템 관리</h1>
+  <p class="subtitle">지금까지 다룬 업무 화면들이 쓰는 코드·메뉴·권한 같은 기준정보와, 시스템 자체의 로그·배치·공지 등을 관리하는 마지막 장입니다. 대부분 실무 담당자보다는 시스템 관리자가 쓰는 화면입니다. 왼쪽 메뉴 <b>시스템관리</b> 하위 8개 그룹, 총 18개 화면을 다룹니다.</p>
+
+  <div class="card">
+    <h2>코드관리</h2>
+    <p class="desc">시스템 곳곳의 드롭다운·상태값에 쓰이는 코드를 관리합니다. <b>시스템코드관리</b>는 일반 코드, <b>업무기준코드관리</b>·<b>업무기준코드데이터조회</b>는 6장에서 본 신용카드정보·은행계좌정보 같은 "업무기준데이터관리" 화면들의 뿌리입니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-sys-syscode.jpg" alt="시스템코드관리 화면">
+    <ol class="steps">
+      <li><b>시스템코드관리</b>: 좌측 <b>분류코드</b> 목록(업무구분·분류코드·분류코드명·사용여부)에서 하나를 선택하면 우측에 그 분류에 속한 개별 <b>시스템코드</b>(코드·코드명·정렬순서·상위코드·사용여부)가 나타납니다. 예를 들어 6장에서 본 "청구구분"(마감전/마감완료) 같은 드롭다운 옵션이 여기서 정의됩니다.</li>
+    </ol>
+    <img class="screenshot" src="../assets/bo/bo-sys-bizcodedata.jpg" alt="업무기준 데이터관리 화면">
+    <ol class="steps">
+      <li><b>업무기준코드관리</b>에서 CARDINFO(신용카드마스터), BANKINFO(은행계좌) 같은 "업무기준 코드 타입"과 그 타입이 가질 컬럼 구조를 정의합니다.</li>
+      <li><b>업무기준코드데이터조회</b>는 그 타입에 실제로 들어간 데이터를 보는 화면입니다 — 6장의 신용카드정보·은행계좌정보 화면이 각각 CARDINFO·BANKINFO 타입으로 이 화면을 재사용한 것입니다.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>메뉴관리</h2>
+    <p class="desc">왼쪽 사이드바에 나타나는 메뉴 트리 자체를 관리하는 화면입니다. 메뉴를 추가·이동하거나 아이콘·설명을 바꿀 때 씁니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-sys-menu.jpg" alt="메뉴관리 화면">
+    <ol class="steps">
+      <li>좌측 <b>메뉴구조</b> 트리에서 메뉴를 선택하면 우측에 메뉴번호·메뉴명·리소스(라우트 경로)·메뉴아이콘·사용권한·메뉴설명이 나타납니다.</li>
+      <li><b>상위메뉴 등록</b>·<b>하위메뉴 등록</b>으로 트리에 새 항목을 추가하고, <b>수정</b>으로 값을 바꾸거나 <b>삭제</b>합니다.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>권한설정</h2>
+    <p class="desc">"누가 무엇을 할 수 있는가"를 세 층위로 관리합니다: 역할(직군) 단위, 기능(API) 단위, 그리고 개별 사용자가 실제로 갖는 메뉴 권한 조회.</p>
+    <img class="screenshot" src="../assets/bo/bo-sys-roleauth.jpg" alt="역할별 권한 설정 화면">
+    <ol class="steps">
+      <li><b>역할별권한설정</b>: 영업님·마케팅·회계팀·시스템관리자 같은 역할별로 고객관리·수가관리·의뢰등록·시험승인·마감관리·매출조회 등 기능 단위 체크박스를 켜고 끈 뒤 <b>저장</b>합니다. <b>전체</b> 체크박스로 그 역할에 모든 권한을 한 번에 줄 수 있습니다.</li>
+      <li><b>기능별권한설정</b>은 한 단계 더 아래로 내려가, 실제 API 리소스(경로·HTTP 메서드) 단위로 권한 등급을 관리하는 개발자용 화면입니다. 리소스명·경로로 검색해서 특정 API가 어떤 권한 등급으로 보호되는지 확인합니다.</li>
+      <li><b>사용자메뉴권한조회</b>는 위 설정들이 결합된 결과로 특정 사용자가 실제로 어떤 메뉴·프로그램에 접근 권한을 갖는지 조회 전용으로 보여줍니다. 사용자가 "이 메뉴가 안 보인다"고 문의할 때 여기서 원인을 확인합니다.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>시스템로그</h2>
+    <p class="desc">SMS 발송·로그인·화면 조작 이력을 각각 다른 화면에서 조회합니다. 문제가 생겼을 때(문자가 안 갔다, 이상한 접속이 있었다 등) 원인을 추적하는 용도입니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-sys-smslog-empty.jpg" alt="SMS 발송로그 화면 (검색 결과 없음)">
+    <ol class="steps">
+      <li><b>SMS전송이력</b>: 수신자명·고객명·발송일자·전송성공여부로 조회합니다. 목록에 수신번호·SMS내용·의뢰정보·발송일시가 함께 나와, 특정 환자에게 어떤 문자가 언제 나갔는지 그대로 확인할 수 있습니다.</li>
+    </ol>
+    <img class="screenshot" src="../assets/bo/bo-sys-accesslog.jpg" alt="접속로그 화면">
+    <ol class="steps">
+      <li><b>접속로그</b>: 사용자명·접속일자로 조회합니다. 좌측에 사용자별 접속횟수, 우측에 그 사용자를 선택했을 때 접속 IP·MAC 주소·로그인일시가 나옵니다.</li>
+      <li><b>사용자활동로그</b>는 한 단계 더 상세해서, 어떤 사용자가 어느 화면(화면아이디)에서 어떤 API를 호출했는지 Request Paramater까지 기록됩니다. 특정 사용자의 조작 순서를 그대로 재구성할 수 있습니다.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>배치관리</h2>
+    <p class="desc">매일 자동으로 도는 배치 작업(환율정보 동기화, 심평원 데이터 동기화, LIMS 의뢰데이터 동기화, 은행 입금 내역 동기화 등)을 정의하고 실행 이력을 확인하는 화면입니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-sys-batchjob.jpg" alt="배치작업관리 화면">
+    <ol class="steps">
+      <li><b>배치작업관리</b>에서 등록된 작업의 작업종류·사용여부·중복실행여부·담당자를 확인합니다. <b>신규등록</b>으로 새 배치를 추가하거나 <b>수정</b>·<b>실행</b>(수동 실행)할 수 있습니다.</li>
+      <li><b>배치실행결과</b>에서 담당자·작업종류·실행기간으로 과거 실행 이력을 조회합니다. 시작일시·종료일시·총 소요시간·처리건수로 배치가 정상적으로 끝났는지, 얼마나 걸렸는지 확인합니다.</li>
+    </ol>
+    <div class="callout tip"><span class="callout-label">참고</span>7장 환율조회의 <code>BATCH_SYSTEM</code> 등록자, 6장 마감정산비교[Labs]의 동기화는 모두 여기서 관리하는 배치 작업들의 결과물입니다. 데이터가 안 갱신됐다 싶으면 이 화면에서 해당 배치의 최근 실행 결과부터 확인하세요.</div>
+  </div>
+
+  <div class="card">
+    <h2>커뮤니케이션관리</h2>
+    <p class="desc">공지사항, 문자·메일 발송에 쓰는 템플릿, 사용자에게 뜨는 알림을 관리하는 화면 그룹입니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-sys-notice-empty.jpg" alt="공지사항관리 화면 (검색 결과 없음)">
+    <ol class="steps">
+      <li><b>공지사항관리</b>: 공지유형·등록일자·제목으로 조회하고, <b>신규등록</b>으로 새 공지를 작성해 게시 여부를 설정합니다.</li>
+    </ol>
+    <img class="screenshot" src="../assets/bo/bo-sys-template.jpg" alt="메일/SMS 템플릿 관리 화면">
+    <ol class="steps">
+      <li><b>메일/SMS템플릿관리</b>: 좌측 목록에서 템플릿을 선택하면 우측에서 제목·본문을 편집합니다. 본문에는 <code>#TRC_TC#</code>(검사코드), <code>#TRC_PN#</code>(수진자명) 같은 <b>지원문자</b>를 넣어 발송 시점에 실제 값으로 치환되게 만듭니다. 4장에서 본 SMS 발송 기능이 여기서 만든 템플릿을 불러다 씁니다.</li>
+    </ol>
+    <ol class="steps">
+      <li><b>알림관리</b>는 이 시스템(BO) 자체에서 로그인한 사용자에게 뜨는 내부 알림 목록을 조회·읽음처리하는 화면입니다.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>조직관리</h2>
+    <p class="desc">회사 조직도와 로그인 계정을 관리합니다. 신규 직원 입사, 부서 이동, 계정 발급 시 씁니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-sys-department.jpg" alt="부서관리 화면">
+    <ol class="steps">
+      <li><b>부서관리</b>: 좌측 조직도에서 부서를 선택하면 우측에 그 부서 소속 사용자 목록(부서명·사용자아이디·사용자명·직급·이메일·휴대폰번호·직원구분·로그인 가능 여부)이 나타납니다. 행을 클릭하면 오른쪽에 상세정보(입사일·상태·퇴사일 등)가 뜹니다.</li>
+    </ol>
+    <img class="screenshot" src="../assets/bo/bo-sys-user.jpg" alt="사용자 관리 화면">
+    <ol class="steps">
+      <li><b>사용자관리</b>는 부서 구분 없이 전체 계정을 한 목록에서 검색·관리합니다. <b>신규등록</b>으로 계정을 만들고, 행을 선택해 이메일·휴대폰번호·직원구분·로그인 가능 여부 등을 수정합니다.</li>
+    </ol>
+    <div class="callout warn"><span class="callout-label">주의</span><b>로그인 가능 여부</b>를 "불가능"으로 바꾸면 그 계정은 즉시 로그인할 수 없게 됩니다 — 퇴사자 계정을 막을 때 삭제 대신 이 방법을 씁니다(이력 보존).</div>
+  </div>
+
+  <div class="card">
+    <h2>공휴일관리</h2>
+    <p class="desc">연간 공휴일 캘린더를 관리합니다. 검사 마감일·배치 실행일 계산 등 날짜 관련 로직이 이 공휴일 목록을 참조합니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-sys-holiday.jpg" alt="공휴일관리 화면">
+    <ol class="steps">
+      <li>좌측 달력에서 연도·월을 이동하며 등록된 공휴일을 확인합니다. 우측 <b>공휴일 목록</b>에서 공휴일명·공휴일일자·적용연도·사용여부를 관리하고, <b>공휴일 가져오기</b>로 특정 연도의 공휴일을 일괄 등록할 수 있습니다.</li>
+    </ol>
+  </div>
+
+  <div class="chapter-nav"><a href="ch07-sales.html">← 이전: 7장 매출 관리</a><span></span></div>
+</div>
+</body>
+</html>

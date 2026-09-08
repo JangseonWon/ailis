@@ -1,0 +1,102 @@
+# 1. 
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: config-REPLACE_TAG-deployment
+  namespace: ailis-REPLACE_PROFILE
+  labels:
+    app: config-dep
+    deploy: REPLACE_TAG
+
+# 2. Deployment Spec
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: config-app
+      deploy: REPLACE_TAG
+
+# 3. Pod Template
+  template:
+    metadata:
+      labels:
+        app: config-app
+        deploy: REPLACE_TAG
+    spec:
+      containers:
+      - name: config-service
+        image: image-registry.apps.gcgenome.com/aris/config-service:REPLACE_BUILD_VERSION_NUMBER
+        command: ["java"]
+        args: 
+          - "-Djava.security.egd=file:/dev/./urandom"
+          - "-Dspring.profiles.active=REPLACE_PROFILE"
+          - "-Dkotlinx.coroutines.debug"
+          - "-Duser.timezone=Asia/Seoul"
+          - "-XX:+UseContainerSupport"
+          - "-XX:+UseG1GC"
+          - "-XX:G1HeapRegionSize=8m"
+          - "-XX:MaxGCPauseMillis=200"
+          - "-XX:MetaspaceSize=128m"
+          - "-XX:MaxMetaspaceSize=256m"
+          - "-XX:MinRAMPercentage=50"
+          - "-XX:MaxRAMPercentage=60"
+          - "-XX:InitiatingHeapOccupancyPercent=40"
+          - "-XshowSettings:all"
+          - "-jar"
+          - "/app.jar"
+        ports:
+        - containerPort: 8888
+          name: http
+        env:       
+        - name: CONFIG_REPO_URL
+          valueFrom:
+            configMapKeyRef:
+              name: ailis-config
+              key: config-repo-url
+        - name: CONFIG_REPO_ID
+          valueFrom:
+            configMapKeyRef:
+              name: ailis-config
+              key: config-repo-id
+        - name: CONFIG_REPO_PASSWORD
+          valueFrom:
+            configMapKeyRef:
+              name: ailis-config
+              key: config-repo-pwd
+        - name: SPRING_CLOUD_CONFIG_SERVER_GIT_PRIVATEKEY
+          valueFrom:
+            secretKeyRef:
+              name: config-ssh-key
+              key: ssh-private-key
+
+        volumeMounts:
+        - name: tz-utc
+          mountPath: /etc/localtime
+          readOnly: true
+
+        imagePullPolicy: Always
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "50m"
+          limits:
+            cpu: "1500m"
+            memory: "1Gi"
+      imagePullSecrets:
+      - name: gaia-registry
+
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: role
+                    operator: In
+                    values:
+                      - primary
+                      - secondary
+
+      volumes:
+      - name: tz-utc
+        hostPath:
+          path: /usr/share/zoneinfo/UTC

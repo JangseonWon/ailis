@@ -1,0 +1,36 @@
+# dependency
+node_modules
+
+# build output
+dist
+build
+
+# git
+.git
+.gitignore
+
+# logs
+npm-debug.log
+yarn-error.log
+*.log
+
+# coverage
+coverage
+
+# IDE / editor
+.vscode
+.idea
+
+# OS
+.DS_Store
+Thumbs.db
+
+# env (필요한 건 Dockerfile에서 COPY로 넣으니까 제외)
+.env
+.env.*
+!.env.prod-gcgn
+!.env.dev-gcgn
+
+# docker / CI
+Dockerfile*
+docker-compose*

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>M/S조회 · AILIS 화면 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:900px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 18px; font-size:1.5rem; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; }
+.screenshot { max-width:100%; border:1px solid var(--border); border-radius:6px; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">화면 목록</a> <span class="sep">›</span> 고객 <span class="sep">›</span> <span>M/S조회</span></div>
+  <h1>M/S조회</h1>
+  <div class="card"><h2>화면 설명</h2><p class="desc">월배치로 갱신되는 심평원(HIRA) 데이터 기반 병원·진료과목·장비 시장현황(M/S)을 조회하는 Superset 화면.</p></div>
+  <div class="card"><h2>스크린샷</h2><img class="screenshot" src="../assets/bo-108.jpg" alt="M/S조회 화면"></div>
+  
+  
+  <div class="card"><h2>그리드 패널</h2><p class="desc">3개 검색 가능 그리드: 종별코드(시도/시군구/종별코드/병원수/거래처수), 진료과목(시도/진료과목/병원수/거래처수), 장비(시도/장비명/병원수/거래처수).</p></div>
+</div>
+</body>
+</html>

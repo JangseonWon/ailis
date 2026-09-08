@@ -1,0 +1,30 @@
+{
+  "title": "Hospital Registration",
+  "col": {
+    "hospitalName": "Hospital Name",
+    "contact": "Contact",
+    "address": "Address",
+    "regDate": "Reg. Date"
+  },
+  "form": {
+    "hospitalName": "Hospital Name",
+    "contact": "Contact",
+    "address": "Address",
+    "zipcode": "Zip Code",
+    "address1": "Address",
+    "address2": "Address Detail"
+  },
+  "msg": {
+    "selectRow": "Please select a hospital from the list.",
+    "nameRequired": "Please enter the hospital name.",
+    "telError": "Invalid contact format. (e.g. 02-1234-5678)",
+    "duplicate": "The hospital is already registered.",
+    "alert": "Notice"
+  },
+  "btn": {
+    "register": "Register",
+    "cancel": "Cancel",
+    "save": "Save",
+    "findPostal": "Find Postal Code"
+  }
+}

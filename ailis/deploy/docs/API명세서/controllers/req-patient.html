@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>PatientController · Backend API 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; --accent-soft:#e6f3f2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; --accent-soft:#16302d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 6px; font-size:1.5rem; }
+.route { font-family:ui-monospace,Consolas,monospace; font-size:0.95rem; color:var(--accent); margin-bottom:18px; }
+.badge { font-size:0.7rem; background:var(--accent-soft); color:var(--accent); padding:1px 6px; border-radius:4px; margin-left:8px; vertical-align:middle; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; margin:6px 0 0; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:4px; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+.m { display:inline-block; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:4px; color:#fff; margin-right:8px; vertical-align:middle; }
+.m-get{background:#2f855a} .m-post{background:#2b6cb0} .m-put{background:#b7791f} .m-delete{background:#c53030} .m-patch{background:#0f6e6e}
+.path{font-family:ui-monospace,Consolas,monospace; font-size:0.92rem; vertical-align:middle;}
+.opname{float:right; color:var(--muted); font-size:0.8rem;}
+.req{color:#c53030; font-weight:600;}
+.opt{color:var(--muted);}
+.sub{margin:14px 0 4px;font-weight:600;font-size:0.82rem;color:var(--muted);}
+.note{font-size:0.82rem; color:var(--muted); margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">API 목록</a> <span class="sep">›</span> req-service <span class="sep">›</span> <span>PatientController</span></div>
+  <h1>PatientController</h1>
+  <div class="route">/api/rbs/patients — 수진자 Controller</div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/rbs/patients</span><span class="opname">getPatientPage</span></div>
+    <p class="desc">접수 검사의뢰 수진자 페이징 목록</p>
+    <p class="sub">Query Parameters — PatientSearchParam (hidden) + Pageable (기본 page=0, size=15, + JWT 인증정보)</p>
+    <table>
+      <tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>startTstReqDt / endTstReqDt</td><td>String?</td><td class="opt">선택</td><td>의뢰일자 범위</td></tr>
+      <tr><td>startTstReqNo / endTstReqNo</td><td>Long?</td><td class="opt">선택</td><td>의뢰번호 범위</td></tr>
+      <tr><td>deptCd</td><td>String?</td><td class="opt">선택</td><td>영업소 코드</td></tr>
+      <tr><td>custCdNm / custCd</td><td>String?</td><td class="opt">선택</td><td>고객 검색어/코드</td></tr>
+      <tr><td>custCds</td><td>List&lt;String&gt;</td><td class="opt">선택</td><td>고객코드 목록</td></tr>
+      <tr><td>patNm</td><td>String?</td><td class="opt">선택</td><td>수진자명</td></tr>
+      <tr><td>directAcctCdNm / directAcctCd</td><td>String?</td><td class="opt">선택</td><td>직접거래처 검색어/코드</td></tr>
+      <tr><td>directAcctCds</td><td>List&lt;String?&gt;</td><td class="opt">선택</td><td>직접거래처 코드 목록</td></tr>
+      <tr><td>hospChartNo</td><td>String?</td><td class="opt">선택</td><td>차트번호</td></tr>
+      <tr><td>creatorNm / creator</td><td>String?</td><td class="opt">선택</td><td>등록자 검색어/ID</td></tr>
+      <tr><td>creators</td><td>List&lt;String&gt;</td><td class="opt">선택</td><td>등록자 목록</td></tr>
+      <tr><td>salsTeamCd / empUserId / empUserIdNm</td><td>String?</td><td class="opt">선택</td><td>영업팀/담당자 코드·검색어</td></tr>
+      <tr><td>empUserIds</td><td>List&lt;String&gt;</td><td class="opt">선택</td><td>담당자 ID 목록</td></tr>
+      <tr><td>useYn</td><td>Boolean?</td><td class="opt">선택</td><td>사용 여부</td></tr>
+    </table>
+    <p class="sub">Response — Page&lt;PatientListResponse&gt;</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>patientId</td><td>String</td><td>수진자 UUID</td></tr>
+      <tr><td>tstReqDt / tstReqNo</td><td>LocalDate / Long</td><td>접수일자/번호</td></tr>
+      <tr><td>patBday / patNm / hospChartNo</td><td>LocalDate? / String? / String?</td><td>생년월일/수진자명/차트번호</td></tr>
+      <tr><td>tstReqStatCd / tstReqStatNm</td><td>String?</td><td>의뢰상태 코드/명</td></tr>
+      <tr><td>directAcctCd / directAcctNm</td><td>String / String?</td><td>직접거래처코드/명</td></tr>
+      <tr><td>custCd / custNm</td><td>String / String?</td><td>고객코드/명</td></tr>
+      <tr><td>patAge / patGenderCd / memo / mediSbjtNm / drNm / sikRoom</td><td>-</td><td>수진자 상세 정보</td></tr>
+      <tr><td>creator / createDtime</td><td>String / LocalDateTime</td><td>등록 정보</td></tr>
+      <tr><td>bzoffiCd / bzoffiNm</td><td>String?</td><td>영업소 코드/명</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/rbs/patients/list</span><span class="opname">getPatientList</span></div>
+    <p class="desc">접수 검사의뢰 수진자 전체 목록 (페이징 없음)</p>
+    <p class="sub">Query Parameters — PatientSearchParam (hidden, 위와 동일, + JWT 인증정보)</p>
+    <p class="sub">Response — List&lt;PatientListResponse&gt;</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/rbs/patients/{patientId}</span><span class="opname">getPatientDetail</span></div>
+    <p class="desc">수진자 상세 조회</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>patientId</td><td>String</td><td class="req">필수</td><td>수진자 UUID</td></tr></table>
+    <p class="sub">Response — PatientDetailResponse</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>patientId / tstReqDt / tstReqNo</td><td>String / LocalDate / Long</td><td>수진자 UUID/의뢰일자/번호</td></tr>
+      <tr><td>tstReqPathCd / tstReqDivCd / tstReqStatCd</td><td>String?</td><td>접수경로/구분/상태</td></tr>
+      <tr><td>patNm, patRrn1, patRrn2, patGenderCd, patBday, patAge, patEmail</td><td>-</td><td>수진자 개인정보</td></tr>
+      <tr><td>directAcctCd / directAcctBar / custCd</td><td>String / String? / String</td><td>직접거래처/바코드/고객코드</td></tr>
+      <tr><td>hospChartNo, memo, reportLanCd, remark</td><td>-</td><td>차트번호/메모/결과지언어/비고</td></tr>
+      <tr><td>reqRegYn / agmtRegYn</td><td>Boolean</td><td>의뢰서/동의서 도착 여부</td></tr>
+      <tr><td>mediSbjtNm, drNm, sikRoom, spcmTakeDt, spcmCnt</td><td>-</td><td>진료과/담당의/병동/검체채취일/검체수</td></tr>
+      <tr><td>atchFileGrupId</td><td>String?</td><td>첨부파일 그룹 ID</td></tr>
+      <tr><td>creator / createDtime / updater / updateDtime</td><td>String / LocalDateTime</td><td>등록/수정 정보</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-put">PUT</span><span class="path">/api/rbs/patients/{patientId}</span><span class="opname">updatePatient</span></div>
+    <p class="desc">수진자 정보 수정</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>patientId</td><td>String</td><td class="req">필수</td><td>수진자 UUID</td></tr></table>
+    <p class="sub">Request Body — PatientUpdateCommand</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>directAcctCd / custCd</td><td>String</td><td class="req">필수</td><td>직접거래처코드/고객코드</td></tr>
+      <tr><td>reportLanCd</td><td>String</td><td class="req">필수</td><td>결과지 언어</td></tr>
+      <tr><td>reqRegYn / agmtRegYn</td><td>Boolean</td><td class="req">필수</td><td>의뢰서/동의서 등록 여부</td></tr>
+      <tr><td>tstReqPathCd, tstReqDivCd, tstReqStatCd, patNm, patRrn1, patGenderCd, patBday, patAge, patEmail, directAcctBar, hospChartNo, memo, remark, mediSbjtNm, drNm, sikRoom, spcmTakeDt, spcmCnt</td><td>-</td><td class="opt">선택</td><td>수진자 상세 수정 항목 (atchFileGrupId는 전용 PATCH로만 수정)</td></tr>
+    </table>
+    <p class="sub">Response — String (수진자 UUID)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-patch">PATCH</span><span class="path">/api/rbs/patients/file-group/{patientId}</span><span class="opname">updatePatientFileGroup</span></div>
+    <p class="desc">수진자 파일그룹 업데이트</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>patientId</td><td>String</td><td class="req">필수</td><td>수진자 UUID</td></tr></table>
+    <p class="sub">Request Body — PatientFileGroupUpdateCommand</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>fileGroupId</td><td>String?</td><td class="opt">선택</td><td>첨부파일 그룹 ID</td></tr>
+      <tr><td>reqRegYn / agmtRegYn</td><td>Boolean?</td><td class="opt">선택</td><td>의뢰서/동의서 도착 여부</td></tr>
+    </table>
+    <p class="sub">Response — PatientFileGroupUpdateResponse (patientId)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/rbs/patients/batch-lookup</span><span class="opname">batchLookupPatients</span></div>
+    <p class="desc">일괄 업로드용 수진자 조회</p>
+    <p class="sub">Request Body — List&lt;PatientBatchLookupKey&gt; (tstReqDt, tstReqNo)</p>
+    <p class="sub">Response — List&lt;PatientBatchLookupResult&gt; (tstReqDt, tstReqNo, patientId, atchFileGrupId?)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/rbs/patients/document-status</span><span class="opname">getPatientDocumentStatusPage</span></div>
+    <p class="desc">수진자 동의서/의뢰서 목록 조회</p>
+    <p class="sub">Query Parameters — PatientDocumentSearchParam (hidden) + Pageable (기본 page=0, size=15, + JWT 인증정보)</p>
+    <table>
+      <tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>startTstReqDt / endTstReqDt</td><td>String?</td><td class="opt">선택</td><td>의뢰일자 범위</td></tr>
+      <tr><td>startTstReqNo / endTstReqNo</td><td>Long?</td><td class="opt">선택</td><td>의뢰번호 범위</td></tr>
+      <tr><td>reqRegYn / agmtRegYn</td><td>Boolean?</td><td class="opt">선택</td><td>의뢰서/동의서 도착 여부</td></tr>
+      <tr><td>custCds</td><td>List&lt;String&gt;</td><td class="opt">선택 (RO_SLCP 역할 기반 필터링)</td><td>고객코드 목록</td></tr>
+    </table>
+    <p class="sub">Response — Page&lt;PatientDocumentStatusResponse&gt;</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>tstReqDivCd / tstReqStatCd / tstReqDt / tstReqNo</td><td>String?</td><td>의뢰구분/상태/일자/번호</td></tr>
+      <tr><td>patientId / patNm</td><td>String / String?</td><td>수진자 UUID/명</td></tr>
+      <tr><td>custCd, custNm, directAcctCd, directAcctNm, bzoffiCd, bzoffiNm</td><td>String?</td><td>고객/거래처/영업소 정보</td></tr>
+      <tr><td>atchFileGrupId</td><td>String?</td><td>첨부파일 그룹 ID</td></tr>
+      <tr><td>reqRegYn / agmtRegYn</td><td>Boolean?</td><td>의뢰서/동의서 유무</td></tr>
+      <tr><td>files</td><td>List&lt;PatientDocumentFileDto&gt;</td><td>첨부파일 목록 (atchFileId, addInfoCd)</td></tr>
+    </table>
+  </div>
+</div>
+</body>
+</html>

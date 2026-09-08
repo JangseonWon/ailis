@@ -1,0 +1,80 @@
+pipeline {
+  agent {
+    kubernetes {
+      yaml '''
+apiVersion: v1
+kind: Pod
+spec:
+  containers:
+  - name: kaniko
+    image: gcr.io/kaniko-project/executor:debug
+    command: ['sleep']
+    args: ['infinity']
+    volumeMounts:
+      - name: registry-credentials
+        mountPath: /kaniko/.docker
+  volumes:
+    - name: registry-credentials
+      secret:
+        secretName: ecr-secret
+        items:
+        - key: .dockerconfigjson
+          path: config.json
+'''
+    }
+  }
+
+  parameters {
+    string name: 'DEPLOY_REMOTE_NAME', defaultValue: 'k8s-manager'
+    string name: 'DEPLOY_REMOTE_HOST', defaultValue: '172.19.207.198'
+    string name: 'DEPLOY_CREDENTIALS_ID', defaultValue: 'k8s-manager-credential'
+  }
+
+  environment {
+    ACTIVE_PROFILE = "prod"
+    IMAGE_TAG = "${DOCKER_REGISTRY_URL}/ailis-prod/kafka-connect:${BUILD_NUMBER}"
+  }
+
+  stages {
+    stage('clone') {
+      steps {
+        checkout scm
+      }
+    }
+
+    stage('Docker image Build and push') {
+      steps {
+        container('kaniko') {
+          sh """
+            executor \
+              --dockerfile=${env.WORKSPACE}/kafka-connect/Dockerfile \
+              --context=dir://${env.WORKSPACE}/kafka-connect \
+              --destination=${env.IMAGE_TAG}
+          """
+        }
+      }
+    }
+
+    stage('deploy') {
+      steps {
+        script {
+          def remote = [:]
+          remote.name = "${DEPLOY_REMOTE_NAME}"
+          remote.host = "${DEPLOY_REMOTE_HOST}"
+          remote.port = 22
+          remote.allowAnyHosts = true
+
+          withCredentials([sshUserPrivateKey(credentialsId: "${DEPLOY_CREDENTIALS_ID}", keyFileVariable: 'identity', usernameVariable: 'userName')]) {
+            remote.user = userName
+            remote.identityFile = identity
+            sshCommand remote: remote, command: """
+              sed "s|REPLACE_IMAGE_TAG|${env.IMAGE_TAG}|g" \
+                ~/workspace/ailis-deploy/helm/kafka/kafka-connect-cluster.yaml | \
+              kubectl apply -f -
+            """
+          }
+        }
+      }
+    }
+  }
+}

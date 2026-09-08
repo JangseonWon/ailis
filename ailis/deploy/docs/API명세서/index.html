@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Backend API 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root {
+  --bg: #f7f8fa; --panel: #ffffff; --text: #1c2331; --muted: #6b7280;
+  --border: #e3e6ea; --accent: #0f6e6e; --accent-soft: #e6f3f2;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14171c; --panel: #1b1f27; --text: #e8eaed; --muted: #9aa3af; --border: #2a2f3a; --accent: #4fd1c5; --accent-soft: #16302d; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, "Segoe UI", "Malgun Gothic", sans-serif; line-height: 1.5; }
+header { padding: 32px 24px 16px; max-width: 980px; margin: 0 auto; }
+header h1 { margin: 0 0 4px; font-size: 1.6rem; }
+header p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+main { max-width: 980px; margin: 0 auto; padding: 8px 24px 64px; }
+.toc-category { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; margin-bottom: 16px; }
+.toc-category h2 { margin: 0 0 10px; font-size: 1.05rem; }
+.toc-category h2 a { color: var(--text); text-decoration: none; }
+.toc-category h2 a:hover { color: var(--accent); }
+ul.toc-tree { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 32px; }
+ul.toc-tree ul { list-style: none; margin: 2px 0 8px 14px; padding: 0; }
+li.toc-branch { break-inside: avoid; margin: 8px 0 2px; }
+.branch-label { font-weight: 600; font-size: 0.88rem; color: var(--muted); }
+li.toc-leaf { break-inside: avoid; font-size: 0.92rem; padding: 2px 0; }
+li.toc-leaf a { color: var(--text); text-decoration: none; }
+li.toc-leaf a:hover { color: var(--accent); text-decoration: underline; }
+.badge { font-size: 0.7rem; background: var(--accent-soft); color: var(--accent); padding: 1px 6px; border-radius: 4px; margin-left: 4px; }
+.disabled a { color: var(--muted); text-decoration: line-through; }
+.stat { color: var(--muted); font-size: 0.85rem; }
+.pending { color: var(--muted); font-style: italic; font-size: 0.88rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Backend API 명세서</h1>
+  <p>9개 서비스 · 147개 Controller · 실 소스코드(springdoc 애노테이션 + DTO) 기반 작성 · <span class="stat">작성 완료</span></p>
+</header>
+<main>
+
+<section class="toc-category">
+<h2>base-service <span class="stat">(33개 Controller)</span></h2>
+<ul class="toc-tree">
+<li class="toc-leaf"><a href="controllers/base-actionlog.html">ActionLogController — 활동로그</a></li>
+<li class="toc-leaf"><a href="controllers/base-attachedfile.html">AttachedFileController — 첨부파일</a></li>
+<li class="toc-leaf"><a href="controllers/base-batchjobinfo.html">BatchJobInfoController — 배치작업정보</a></li>
+<li class="toc-leaf"><a href="controllers/base-bzstndcode.html">BzStndCodeController — 업무 기준 코드</a></li>
+<li class="toc-leaf"><a href="controllers/base-bzval.html">BzValController — 업무기준데이터</a></li>
+<li class="toc-leaf"><a href="controllers/base-catecode.html">CateCodeController — 시스템 분류 코드</a></li>
+<li class="toc-leaf"><a href="controllers/base-company.html">CompanyController — 회사</a></li>
+<li class="toc-leaf"><a href="controllers/base-department.html">DepartmentController — 부서</a></li>
+<li class="toc-leaf"><a href="controllers/base-holyyear.html">HolyYearController — 연도별 공휴일</a></li>
+<li class="toc-leaf"><a href="controllers/base-loginlog.html">LoginLogController — 로그인 로그</a></li>
+<li class="toc-leaf"><a href="controllers/base-menu.html">MenuController — 메뉴</a></li>
+<li class="toc-leaf"><a href="controllers/base-notification.html">NotificationController — 공지사항</a></li>
+<li class="toc-leaf"><a href="controllers/base-resource.html">ResourceController — 리소스</a></li>
+<li class="toc-leaf"><a href="controllers/base-role.html">RoleController — 권한</a></li>
+<li class="toc-leaf"><a href="controllers/base-smsemailtmplmgmt.html">SmsEmailTmplMgmtController — SMS/이메일 템플릿</a></li>
+<li class="toc-leaf"><a href="controllers/base-smslog.html">SmsLogController — SMS 발송로그</a></li>
+<li class="toc-leaf"><a href="controllers/base-syscode.html">SysCodeController — 시스템 코드</a></li>
+<li class="toc-leaf"><a href="controllers/base-user.html">UserController — 사용자</a></li>
+<li class="toc-leaf"><a href="controllers/base-usermenuauth.html">UserMenuAuthController — 사용자 메뉴 권한</a></li>
+<li class="toc-leaf"><a href="controllers/base-usernotification.html">UserNotificationController — 알림</a></li>
+<li class="toc-branch"><span class="branch-label">내부 API (service-to-service)</span><ul>
+<li class="toc-leaf"><a href="controllers/base-actionlog-inner.html">ActionLogInnerController — 활동로그 내부</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/base-admin-inner.html">AdminInnerController — 관리자 내부</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/base-approvalline-inner.html">ApprovalLineInnerController — 결재라인 내부</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/base-attachedfile-inner.html">AttachedFileInnerController — 내부용 첨부파일</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/base-inner-attachedfile.html">InnerAttachedFileController — 내부용 첨부파일 등록/삭제</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/base-batchjobinfo-inner.html">BatchJobInfoInnerController — 내부용 배치작업정보</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/base-batchrunresult-inner.html">BatchRunResultInnerController — 배치실행결과 내부</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/base-bzval-inner.html">BzValInnerController — 업무기준데이터 내부</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/base-department-inner.html">DepartmentInnerController — 내부용 부서</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/base-resource-inner.html">ResourceInnerController — 리소스 내부</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/base-sms.html">SmsController — SMS 내부</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/base-syscode-inner.html">SysCodeInnerController — 시스템 코드</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/base-user-inner.html">UserInnerController — 내부용 사용자</a> <span class="badge">내부</span></li>
+</ul>
+</li>
+</ul>
+</section>
+
+<section class="toc-category">
+<h2>fo-base-service <span class="stat">(13개 Controller)</span></h2>
+<ul class="toc-tree">
+<li class="toc-leaf"><a href="controllers/fobase-aichat.html">AiChatController — AI 도우미</a></li>
+<li class="toc-leaf"><a href="controllers/fobase-attachedfile.html">AttachedFileController — 첨부파일 업로드</a></li>
+<li class="toc-leaf"><a href="controllers/fobase-catecode.html">CateCodeController — 시스템 분류 코드</a></li>
+<li class="toc-leaf"><a href="controllers/fobase-department.html">DepartmentController — 부서</a></li>
+<li class="toc-leaf"><a href="controllers/fobase-holyyear.html">HolyYearController — 연도별 공휴일</a></li>
+<li class="toc-leaf"><a href="controllers/fobase-notification.html">NotificationController — FO 공지사항</a></li>
+<li class="toc-leaf"><a href="controllers/fobase-syscode.html">SysCodeController — 시스템 코드</a></li>
+<li class="toc-leaf"><a href="controllers/fobase-user.html">UserController — 사용자</a></li>
+<li class="toc-leaf"><a href="controllers/fobase-usermenuauth.html">UserMenuAuthController — 사용자 메뉴 권한</a></li>
+<li class="toc-branch"><span class="branch-label">내부 API (service-to-service)</span>
+<ul>
+<li class="toc-leaf"><a href="controllers/fobase-attachedfile-inner.html">AttachedFileInnerController — 내부용 첨부파일</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/fobase-department-inner.html">DepartmentInnerController — 내부용 부서</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/fobase-syscode-inner.html">SysCodeInnerController — 시스템 코드</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/fobase-user-inner.html">UserInnerController — 내부용 사용자</a> <span class="badge">내부</span></li>
+</ul>
+</li>
+</ul>
+</section>
+
+<section class="toc-category">
+<h2>sales-service <span class="stat">(33개 Controller)</span></h2>
+<ul class="toc-tree">
+<li class="toc-leaf"><a href="controllers/sales-billing.html">BillingController — 청구 관리</a></li>
+<li class="toc-leaf"><a href="controllers/sales-charge.html">ChargeController — 고객 수가 관리</a></li>
+<li class="toc-leaf"><a href="controllers/sales-chargeapprove.html">ChargeApproveController — 고객수가 승인</a></li>
+<li class="toc-leaf"><a href="controllers/sales-collection.html">CollectionController — 수금 관리</a></li>
+<li class="toc-leaf"><a href="controllers/sales-contract.html">ContractController — 고객 계약</a></li>
+<li class="toc-leaf"><a href="controllers/sales-cust.html">CustController — 고객</a></li>
+<li class="toc-leaf"><a href="controllers/sales-custaddinfo.html">CustAddInfoController — 고객 추가정보(특이사항)</a></li>
+<li class="toc-leaf"><a href="controllers/sales-custatchfile.html">CustAtchFileController — 고객 추가정보(첨부문서)</a></li>
+<li class="toc-leaf"><a href="controllers/sales-custcontact.html">CustContactController — 고객 연락처</a></li>
+<li class="toc-leaf"><a href="controllers/sales-custlogs.html">CustLogsController — 고객 변경이력</a></li>
+<li class="toc-leaf"><a href="controllers/sales-custreqposststitem.html">CustReqPossTstItemController — 의뢰가능검사</a></li>
+<li class="toc-leaf"><a href="controllers/sales-estimate.html">EstimateController — 견적서 관리</a></li>
+<li class="toc-leaf"><a href="controllers/sales-exrt.html">ExrtController — 환율</a></li>
+<li class="toc-leaf"><a href="controllers/sales-gcgnsalspicinfo.html">GcgnSalsPicInfoController — 고객 영업담당자</a></li>
+<li class="toc-leaf"><a href="controllers/sales-hospitaldata.html">HospitalDataController — 고객 병원 정보</a></li>
+<li class="toc-leaf"><a href="controllers/sales-hploginuser.html">HpLoginUserController — 홈페이지 로그인 사용자</a></li>
+<li class="toc-leaf"><a href="controllers/sales-ifcustinfo.html">IfCustInfoController — 고객 Excel 설정</a></li>
+<li class="toc-leaf"><a href="controllers/sales-iffieldinfo.html">IfFieldInfoController — 연동 필드 정보</a></li>
+<li class="toc-leaf"><a href="controllers/sales-reqrstifmethod.html">ReqRstIfMethodController — 고객 연동정보</a></li>
+<li class="toc-leaf"><a href="controllers/sales-salestarget.html">SalesTargetController — 매출목표 관리</a></li>
+<li class="toc-leaf"><a href="controllers/sales-salsaction.html">SalsActionController — 고객 영업활동</a></li>
+<li class="toc-leaf"><a href="controllers/sales-saprfc.html">SapRfcController — SAP RFC 호출</a> <span class="badge">Profile: sap</span></li>
+<li class="toc-leaf"><a href="controllers/sales-testcodemapping.html">TestCodeMappingController — 고객 검사코드 맵핑</a></li>
+<li class="toc-branch"><span class="branch-label">내부 API (service-to-service)</span><ul>
+<li class="toc-leaf"><a href="controllers/sales-apprinfo-inner.html">ApprInfoInnerController — 결재정보 Inner API</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/sales-bankdeposit-inner.html">BankDepositInnerController — 은행 입금정보 내부</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/sales-charge-inner.html">ChargeInnerController — 고객수가 Inner API</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/sales-custauthkey-inner.html">CustAuthKeyInnerController — 거래처 인증키 Inner</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/sales-cust-inner.html">CustInnerController — 고객 Inner (서비스 간 호출용)</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/sales-custcontact-inner.html">CustContactInnerController — 고객 연락처 Inner</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/sales-custtstcd-inner.html">CustTstCdInnerController — 고객검사코드 매핑 Inner (서비스 간 호출용)</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/sales-exrt-inner.html">ExrtInnerController — 환율 내부</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/sales-gcgnsalspicinfo-inner.html">GcgnSalsPicInfoInnerController — 고객 영업담당자 Inner</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/sales-testcodemapping-inner.html">TestCodeMappingInnerController — 고객 검사 코드 맵핑</a> <span class="badge">내부</span></li>
+</ul>
+</li>
+</ul>
+</section>
+
+<section class="toc-category">
+<h2>fo-sales-service <span class="stat">(6개 Controller · CustController.kt 파일 1개가 2개 클래스로 분리됨)</span></h2>
+<ul class="toc-tree">
+<li class="toc-leaf"><a href="controllers/fosales-hploginuser.html">HpLoginUserController — 홈페이지 로그인 사용자</a></li>
+<li class="toc-leaf"><a href="controllers/fosales-cust.html">CustController — 거래처(병원)</a></li>
+<li class="toc-leaf"><a href="controllers/fosales-custapi.html">CustApiController — 고객 외부 API</a></li>
+<li class="toc-branch"><span class="branch-label">내부 API (service-to-service)</span>
+<ul>
+<li class="toc-leaf"><a href="controllers/fosales-hploginuser-inner.html">HpLoginUserInnerController — 홈페이지 로그인 사용자 내부 API</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/fosales-cust-inner.html">CustInnerController — 고객 내부 API</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/fosales-custtstcd-inner.html">CustTstCdInnerController — 고객검사코드 내부 API</a> <span class="badge">내부</span></li>
+</ul>
+</li>
+</ul>
+</section>
+
+<section class="toc-category">
+<h2>req-service <span class="stat">(29개 Controller)</span></h2>
+<ul class="toc-tree">
+<li class="toc-leaf"><a href="controllers/req-amtchg.html">AmtChgController — 금액변경</a></li>
+<li class="toc-leaf"><a href="controllers/req-barcode.html">BarcodeController — 바코드 인쇄</a></li>
+<li class="toc-leaf"><a href="controllers/req-btsitem.html">BtsItemController — 검사종목</a></li>
+<li class="toc-leaf"><a href="controllers/req-cust.html">CustController — 고객 (sales-service 프록시)</a></li>
+<li class="toc-leaf"><a href="controllers/req-custitemsales.html">CustItemSalesController — 거래처별 품목별 매출</a></li>
+<li class="toc-leaf"><a href="controllers/req-doc.html">DocController — 문서</a></li>
+<li class="toc-leaf"><a href="controllers/req-excelinfo.html">ExcelInfoController — 엑셀정보</a></li>
+<li class="toc-leaf"><a href="controllers/req-excelreqinfo.html">ExcelReqInfoController — 엑셀 접수 정보</a></li>
+<li class="toc-leaf"><a href="controllers/req-externalrequesttemp.html">ExternalRequestTempController — 연동 의뢰 임시 저장소</a></li>
+<li class="toc-leaf"><a href="controllers/req-labsclosing.html">LabsClosingController — 마감정산비교[Labs]</a></li>
+<li class="toc-leaf"><a href="controllers/req-limsfaillog.html">LimsFailLogController — LIMS 전송 실패 로그</a></li>
+<li class="toc-leaf"><a href="controllers/req-linkinfo.html">LinkInfoController — 연동정보</a></li>
+<li class="toc-leaf"><a href="controllers/req-patient.html">PatientController — 수진자</a></li>
+<li class="toc-leaf"><a href="controllers/req-patienthst.html">PatientHstController — 수진자 히스토리</a></li>
+<li class="toc-leaf"><a href="controllers/req-refitem.html">RefItemController — 참고치</a></li>
+<li class="toc-leaf"><a href="controllers/req-sms.html">SmsController — SMS 발송</a></li>
+<li class="toc-leaf"><a href="controllers/req-spcm.html">SpcmController — 검체</a></li>
+<li class="toc-leaf"><a href="controllers/req-tstitem.html">TstItemController — 검사항목</a></li>
+<li class="toc-leaf"><a href="controllers/req-tstrequest.html">TstRequestController — 의뢰</a></li>
+<li class="toc-leaf"><a href="controllers/req-tsttrn.html">TstTrnController — 검사전송</a></li>
+<li class="toc-branch"><span class="branch-label">내부 API (service-to-service)</span><ul>
+<li class="toc-leaf"><a href="controllers/req-extapilog-inner.html">ExtApiLogInnerController — 외부 I/F API 호출 이력 Inner</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/req-externalrequesttemp-inner.html">ExternalRequestTempInnerController — 연동 의뢰 임시 저장소</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/req-imedfilestg-inner.html">ImedFileStgInnerController — i-MED 문서 스테이징 Inner API (for ex-gateway)</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/req-limsfaillog-inner.html">LimsFailLogInnerController — LIMS 전송 실패 로그 Inner API (for data-coll-service)</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/req-limssendrule-inner.html">LimsSendRuleInnerController — LIMS 전송 규칙 Inner API (for data-coll-service)</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/req-refitem-inner.html">RefItemInnerController — 참고치 Inner API</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/req-tstitem-inner.html">TstItemInnerController — 검사항목 Inner API (for sales-service)</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/req-tstlinkrst-inner.html">TstLinkRstInnerController — BI 파일 결과 링크 Inner API</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/req-tstreport-inner.html">TstReportInnerController — 검사결과 보고서 Inner API (for ex-gateway LIMS)</a> <span class="badge">내부</span></li>
+</ul>
+</li>
+</ul>
+</section>
+
+<section class="toc-category">
+<h2>tst-service <span class="stat">(15개 Controller · SpecimenController.kt 파일 1개가 2개 클래스로 분리됨)</span></h2>
+<ul class="toc-tree">
+<li class="toc-leaf"><a href="controllers/tst-departmenttestitem.html">DepartmentTestItemController — 부서별 검사 항목 관리</a></li>
+<li class="toc-leaf"><a href="controllers/tst-requestdocument.html">RequestDocumentController — 검사 기준정보 의뢰서서류</a></li>
+<li class="toc-leaf"><a href="controllers/tst-specimencontainer.html">SpecimenContainerController — 검사 기준정보 검체용기</a></li>
+<li class="toc-leaf"><a href="controllers/tst-specimen.html">SpecimenController — 검사 기준정보 검체</a></li>
+<li class="toc-leaf"><a href="controllers/tst-statistics.html">StatisticsController — 통계</a></li>
+<li class="toc-leaf"><a href="controllers/tst-testcategory.html">TestCategoryController — 검사 기준정보 검사분류</a></li>
+<li class="toc-leaf"><a href="controllers/tst-testitem.html">TestItemController — 검사 아이템 관리</a></li>
+<li class="toc-leaf"><a href="controllers/tst-testitemlogs.html">TestItemLogsController — 검사 아이템 변경이력 관리</a></li>
+<li class="toc-leaf"><a href="controllers/tst-testitemspecimenlogs.html">TestItemSpecimenLogsController — 검사종목 검체 변경이력 관리</a></li>
+<li class="toc-leaf"><a href="controllers/tst-testreference.html">TestReferenceController — 검사 항목 관리</a></li>
+<li class="toc-leaf"><a href="controllers/tst-testreport.html">TestReportController — 검사결과 보고서</a></li>
+<li class="toc-leaf"><a href="controllers/tst-worklist.html">WorkListController — Work list management</a></li>
+<li class="toc-branch"><span class="branch-label">내부 API (service-to-service)</span>
+<ul>
+<li class="toc-leaf"><a href="controllers/tst-testcategory-inner.html">TestCategoryInnerController — 검사 기준정보 검사분류 내부(inner)</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/tst-testitem-inner.html">TestItemInnerController — 검사 아이템 관리 내부(inner)</a> <span class="badge">내부</span></li>
+<li class="toc-leaf"><a href="controllers/tst-testreference-inner.html">TestReferenceInnerController — 검사 항목 관리 내부(inner)</a> <span class="badge">내부</span></li>
+</ul>
+</li>
+</ul>
+</section>
+
+<section class="toc-category">
+<h2>fo-tst-service <span class="stat">(8개 Controller)</span></h2>
+<ul class="toc-tree">
+<li class="toc-leaf"><a href="controllers/fotst-excelinfo.html">ExcelInfoController — 엑셀정보</a></li>
+<li class="toc-leaf"><a href="controllers/fotst-excelreqinfo.html">ExcelReqInfoController — 엑셀 접수 정보</a></li>
+<li class="toc-leaf"><a href="controllers/fotst-patient.html">PatientController — 수진자</a></li>
+<li class="toc-leaf"><a href="controllers/fotst-testcategory.html">TestCategoryController — 검사 분류 조회</a></li>
+<li class="toc-leaf"><a href="controllers/fotst-tstrequest.html">TstRequestController — 검사의뢰</a></li>
+<li class="toc-leaf"><a href="controllers/fotst-tstresult.html">TstResultController — 결과조회</a></li>
+<li class="toc-leaf"><a href="controllers/fotst-testitem.html">TestItemController — 검사종목</a></li>
+<li class="toc-leaf"><a href="controllers/fotst-testitemgene.html">TestItemGeneController — 검사종목 유전자</a></li>
+</ul>
+</section>
+
+<section class="toc-category">
+<h2>ex-gateway <span class="stat">(9개 Controller)</span></h2>
+<ul class="toc-tree">
+<li class="toc-leaf"><a href="controllers/exgw-imeddocument.html">ImedDocumentController — i-MED 문서 업로드(동의서/의뢰서/기타)</a></li>
+<li class="toc-leaf"><a href="controllers/exgw-limsfile.html">LimsFileController — LIMS 파일 다운로드</a></li>
+<li class="toc-leaf"><a href="controllers/exgw-limsitem.html">LimsItemController — LIMS 검사항목 상태변경</a></li>
+<li class="toc-leaf"><a href="controllers/exgw-limsreport.html">LimsReportController — LIMS 검사결과 보고서</a></li>
+<li class="toc-leaf"><a href="controllers/exgw-organization.html">OrganizationController — 거래처 CRUD</a></li>
+<li class="toc-leaf"><a href="controllers/exgw-request.html">RequestController — 의뢰 CRUD</a></li>
+<li class="toc-leaf"><a href="controllers/exgw-service.html">ServiceController — 검사 조회</a></li>
+<li class="toc-leaf"><a href="controllers/exgw-partnerrequest.html">PartnerRequestController — 의뢰 CRUD (파트너 연동)</a></li>
+<li class="toc-leaf"><a href="controllers/exgw-bifile.html">BiFileController — BI 파일 등록</a></li>
+</ul>
+</section>
+
+<section class="toc-category">
+<h2>data-coll-service <span class="stat">(1개 Controller)</span></h2>
+<ul class="toc-tree">
+<li class="toc-branch"><span class="branch-label">내부 API (service-to-service)</span>
+<ul>
+<li class="toc-leaf"><a href="controllers/datacoll-limsfailretry-inner.html">LimsFailRetryInnerController — LIMS 실패건 재전송 Inner API (for req-service)</a> <span class="badge">내부</span></li>
+</ul>
+</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>검사 기준정보 관리 · BO 관리자 매뉴얼</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/manual.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">사용자 매뉴얼</a> <span class="sep">›</span> <a href="index.html">BO 관리자 매뉴얼</a> <span class="sep">›</span> <span>3장 검사 기준정보 관리</span></div>
+  <h1>3장. 검사 기준정보 관리</h1>
+  <p class="subtitle">왼쪽 메뉴 <b>검사기준정보</b> 하위 화면들을 다룹니다. 검사항목·검체·참조항목처럼 검사 자체를 정의하는 마스터 데이터를 관리합니다. 여기 등록된 값들은 의뢰등록·검사결과·수가 등 다른 모든 화면에서 선택지로 쓰입니다.</p>
+
+  <div class="card">
+    <h2>검사코드관리</h2>
+    <p class="desc">지놈에서 제공하는 모든 검사항목(검사코드)의 기본 정보를 등록·관리합니다. 검사명, 검사분류, 검사소요일, 급여구분, 임상의의 등을 정의하는 가장 기본이 되는 화면입니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-testitem.jpg" alt="검사코드관리 화면">
+    <ol class="steps">
+      <li>왼쪽 목록에서 코드를 클릭하면 오른쪽에 상세 정보가 나타납니다.</li>
+      <li>상세 영역은 <b>기본정보 / 기증사항 / 검체 / 참조항목 / 유전자 / 필수서류</b> 탭으로 구성됩니다. <b>검체</b> 탭은 이 검사에 사용할 검체 종류(이 장 뒤에 나오는 검체 화면에서 정의한 값)를, <b>참조항목</b> 탭은 이 검사에 필요한 추가 입력 필드(이 장 뒤에 나오는 검사 참조항목 화면에서 정의한 값)를 선택해서 연결하는 곳입니다.</li>
+      <li>신규 검사는 <b>신규등록</b>으로 추가하거나, 기존 검사와 유사하면 <b>복사</b>로 값을 그대로 가져와 일부만 수정합니다.</li>
+    </ol>
+    <div class="callout tip"><span class="callout-label">참고</span>여기 등록된 검사코드는 <b>고객검사코드맵핑</b>(2장)에서 병원측 코드와 연결되고, <b>고객수가관리</b>(2장)에서 고객별 가격이 매겨지고, <b>부서검사종목</b>(이 장 뒤에 나옴)에서 처리 부서가 지정되어야 실제 의뢰·결과 처리에 사용할 수 있습니다.</div>
+  </div>
+
+  <div class="card">
+    <h2>검사코드 분류</h2>
+    <p class="desc">검사코드관리에서 쓰는 <b>대분류/중분류</b> 체계 자체를 관리합니다. 예: 대분류 "기본" 아래 중분류 "기본1", "기본2"처럼 검사를 그룹 짓는 기준을 만듭니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-testcode-category.jpg" alt="검사코드 분류 화면">
+    <ol class="steps">
+      <li>왼쪽에서 대분류를 선택하면 오른쪽에 해당 중분류 목록이 나타납니다.</li>
+      <li><b>+ 행 추가</b>로 새 중분류를 추가하고 <b>저장</b>합니다.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>검사의뢰 서류</h2>
+    <p class="desc">의뢰서·동의서 등 검사에 첨부되는 서류 양식(한글/영문 PDF)을 등록·관리합니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-testdocument.jpg" alt="검사의뢰 서류 화면">
+    <p class="desc">여기 등록한 서류는 4장 검사의뢰 처리의 <b>의뢰서·동의서</b> 화면과 FO(병원) 쪽 의뢰 화면에서 첨부/출력용으로 쓰입니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>검체용기</h2>
+    <p class="desc">검체를 담는 용기 종류(튜브, 슬라이드 등)를 정의합니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-specimen-container.jpg" alt="검체용기 화면">
+  </div>
+
+  <div class="card">
+    <h2>검체</h2>
+    <p class="desc">혈액·소변·조직 등 검사에 사용하는 검체 종류를 정의합니다. 검사코드관리의 <b>검체</b> 탭에서 이 목록 중 해당 검사에 쓰이는 검체를 선택해 연결합니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-specimen.jpg" alt="검체 화면">
+  </div>
+
+  <div class="card">
+    <h2>검사 참조항목</h2>
+    <p class="desc">의뢰 등록 시 추가로 입력받아야 하는 항목(예: 생년월일, 재검여부, 대사질환여부 등)을 정의합니다. 항목마다 <b>입력형태</b>(INPUT_BOX/RADIO_BUTTON 등), 입력 길이, 값 형식(정규식 포맷)까지 지정할 수 있습니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-testreference.jpg" alt="검사 참조항목 화면">
+    <div class="callout tip"><span class="callout-label">참고</span>여기서 만든 참조항목은 검사코드관리의 <b>참조항목</b> 탭에서 특정 검사에 연결해야 실제 의뢰 화면에 나타납니다. 검사 하나에 여러 참조항목을 연결할 수 있습니다.</div>
+  </div>
+
+  <div class="card">
+    <h2>부서검사종목</h2>
+    <p class="desc">검사코드관리에서 만든 검사를 실제로 처리할 <b>검사부서</b>에 배정하고, 그 부서 기준의 <b>주야구분·검사요일·검사소요</b>(처리 소요일)를 지정합니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-department-test.jpg" alt="부서검사종목 화면">
+    <ol class="steps">
+      <li>상단에서 검사부서를 선택하면 왼쪽에 이미 배정된 검사종목, 오른쪽에 아직 부서가 지정되지 않은 <b>미지정 검사종목</b>이 나타납니다.</li>
+      <li>오른쪽 목록에서 검사를 선택하고 <b>« 추가</b>로 왼쪽으로 옮기면 배정이 완료됩니다. 반대로 <b>삭제 »</b>로 배정을 해제할 수 있습니다.</li>
+      <li>왼쪽에서 검사를 클릭하면 하단에 주야구분·검사요일·검사소요 입력란이 나타나 세부 일정을 편집할 수 있습니다.</li>
+    </ol>
+    <div class="callout warn"><span class="callout-label">주의</span>검사코드관리에서 검사를 새로 등록해도, 이 화면에서 부서에 배정하지 않으면 해당 부서 업무 화면(예: 4장 LIMS결과관리)에 나타나지 않습니다.</div>
+  </div>
+
+  <div class="card">
+    <h2>부서검사종목 분류</h2>
+    <p class="desc">부서에 배정된 검사종목을 부서 내부에서 다시 그룹으로 묶어 정리합니다. 실험실 업무 화면에서 검사를 분류별로 찾기 쉽게 하기 위한 부서 전용 폴더 구조라고 볼 수 있습니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-department-test-class.jpg" alt="부서검사종목 분류 화면">
+    <ol class="steps">
+      <li>검사부서를 선택하면 <b>부서 분류그룹</b>(대분류)과 <b>부서 분류그룹 항목</b>(소분류)이 나타납니다.</li>
+      <li>가장 오른쪽 <b>부서 검사종목</b>에서 검사를 선택해 <b>« 추가</b>로 원하는 분류항목에 배정합니다.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>검사코드등록현황</h2>
+    <p class="desc">전체 검사코드가 대분류·중분류별로 몇 개씩 등록되어 있는지, 연도별로 얼마나 늘었는지 한눈에 보는 통계 화면입니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-testcode-status.jpg" alt="검사코드등록현황 화면">
+  </div>
+
+  <div class="card">
+    <h2>워크리스트</h2>
+    <p class="desc">여러 검사코드를 하나의 실험 작업 단위(워크)로 묶어 관리합니다. 예를 들어 같은 장비·같은 검체로 한 번에 처리하는 여러 검사를 하나의 워크코드로 묶어두면, 실험실에서 검사를 개별로 찾지 않고 워크 단위로 처리할 수 있습니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-worklist.jpg" alt="워크리스트 화면">
+    <ol class="steps">
+      <li>왼쪽 목록에서 워크코드를 선택하면 오른쪽 <b>워크 검사항목</b>에 그 워크에 포함된 검사코드·검체코드·검사옵션이 나타납니다.</li>
+      <li><b>신규</b>로 워크를 새로 만들고, 워크 검사항목 영역에서 검사코드·검체코드를 추가해 구성합니다.</li>
+    </ol>
+  </div>
+
+  <div class="chapter-nav"><a href="ch02-customer.html">← 이전: 2장 고객(거래처) 관리</a><a href="ch04-testrequest.html">다음: 4장 검사의뢰 처리 →</a></div>
+</div>
+</body>
+</html>

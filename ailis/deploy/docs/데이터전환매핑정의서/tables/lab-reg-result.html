@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>LabRegResult → tbs_tst_sub_rst · 데이터 전환 매핑 정의서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f8fafc; --panel:#fff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0; --accent:#2563eb; --accent-soft:#eff6ff; }
+* { box-sizing: border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font-family:'Pretendard Variable',-apple-system,'Segoe UI','Malgun Gothic',sans-serif; line-height:1.6; font-size:14px; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 18px; font-size:1.4rem; font-weight:800; letter-spacing:-0.3px; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 12px; font-size:0.95rem; font-weight:700; display:flex; align-items:center; gap:6px; }
+.card h2::before { content:''; width:3px; height:13px; background:var(--accent); border-radius:2px; }
+.desc { color:var(--muted); font-size:0.88rem; line-height:1.7; }
+table { width:100%; border-collapse:separate; border-spacing:0; font-size:0.85rem; border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+th, td { text-align:left; padding:8px 12px; border-bottom:1px solid var(--border); }
+th { background:#f1f5f9; color:var(--muted); font-weight:700; font-size:0.8rem; white-space:nowrap; }
+tbody tr:last-child td { border-bottom:none; }
+tbody tr:nth-child(even) td { background:#f8fafc; }
+td:not(:last-child), th:not(:last-child) { border-right:1px solid var(--border); }
+code { font-family:'JetBrains Mono',Consolas,monospace; font-size:0.8rem; background:#f1f5f9; padding:1px 5px; border-radius:3px; border:1px solid var(--border); }
+.info-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px; margin-bottom:16px; }
+.info-item { padding:12px 14px; background:var(--bg); border-radius:6px; border-left:3px solid var(--accent); }
+.info-item .label { font-size:10px; color:var(--muted); text-transform:uppercase; font-weight:700; letter-spacing:0.8px; margin-bottom:2px; }
+.info-item .value { font-size:13px; font-weight:500; }
+.warn-list { list-style:none; padding:0; }
+.warn-list li { padding:7px 12px; border-left:3px solid #d97706; background:#fffbeb; margin-bottom:4px; border-radius:0 6px 6px 0; font-size:0.84rem; }
+.warn-list li strong { color:#d97706; }
+@media print { body { background:white; } .card { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">전환 매핑 목록</a> › <span>결과 연동</span> › <span>LabRegResult → tbs_tst_sub_rst</span></div>
+  <h1>LabRegResult → tbs_tst_sub_rst</h1>
+
+  <div class="card">
+    <h2>개요</h2>
+    <div class="info-grid">
+      <div class="info-item"><div class="label">Sync Group</div><div class="value">LIMS_BYPASS</div></div>
+      <div class="info-item"><div class="label">Baseline</div><div class="value">Full Truncate</div></div>
+      <div class="info-item"><div class="label">MSSQL PK</div><div class="value">(LabRegDate, LabRegNo, OrderCode, TestCode, TestSubCode)</div></div>
+      <div class="info-item"><div class="label">PG UK</div><div class="value">(tst_req_dt, tst_req_no, tst_cd, tst_sub_cd)</div></div>
+    </div>
+    <p class="desc">세부 검사 결과를 <code>LabRegResult</code>에서 <code>tbs_tst_sub_rst</code>로 전환합니다. <code>TestResult01</code>이 null이거나 공백인 경우 해당 행을 적재하지 않고 DELETE 처리합니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>필터 조건</h2>
+    <p class="desc"><code>TestResult01</code>이 non-null이고 non-blank인 경우에만 INSERT/UPDATE를 수행합니다. 조건 미충족 시 동일 UK로 DELETE를 실행합니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>컬럼 매핑</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Source (MSSQL)</th>
+          <th>Target (PG)</th>
+          <th>변환</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>LabRegResultID</code></td><td><code>tst_sub_rst_id</code></td><td>String</td></tr>
+        <tr><td><code>LabRegDate</code></td><td><code>tst_req_dt</code></td><td>LocalDate</td></tr>
+        <tr><td><code>LabRegNo</code></td><td><code>tst_req_no</code></td><td>Long</td></tr>
+        <tr><td><code>TestCode</code></td><td><code>tst_cd</code></td><td>String</td></tr>
+        <tr><td><code>TestSubCode</code></td><td><code>tst_sub_cd</code></td><td>String</td></tr>
+        <tr><td><code>TestResult01</code></td><td><code>tst_rst</code></td><td>String (non-blank 필수)</td></tr>
+        <tr><td><code>IsFindBeforeTest</code></td><td><code>before_tst_yn</code></td><td>Boolean</td></tr>
+        <tr><td><code>BeforeTestDate</code></td><td><code>before_tst_dt</code></td><td>LocalDate</td></tr>
+        <tr><td><code>BeforeTestResult01</code></td><td><code>before_tst_rst</code></td><td>String</td></tr>
+        <tr><td><em>(fixed)</em></td><td><code>creator</code></td><td><code>'CT_SYNC'</code></td></tr>
+        <tr><td><em>(now)</em></td><td><code>create_dtime</code></td><td><code>LocalDateTime.now()</code></td></tr>
+        <tr><td><code>EditorMemberID</code></td><td><code>updater</code></td><td>String, null 시 <code>'SYSTEM'</code> fallback</td></tr>
+        <tr><td><code>EditTime</code></td><td><code>update_dtime</code></td><td>epochMillis → LocalDateTime</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Upsert 정책</h2>
+    <p class="desc" style="margin-bottom:10px;"><code>ON CONFLICT (tst_req_dt, tst_req_no, tst_cd, tst_sub_cd)</code> DO UPDATE — 아래 컬럼은 갱신 대상에서 제외합니다.</p>
+    <ul class="warn-list">
+      <li><strong>tst_sub_rst_id</strong> — INSERT 시 부여, 이후 변경하지 않음</li>
+      <li><strong>create_dtime</strong> — 최초 생성 시각 유지</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>특이사항</h2>
+    <ul class="warn-list">
+      <li><strong>TestResult01 필터</strong> — null 또는 공백이면 해당 UK로 DELETE 실행</li>
+      <li><strong>EditorMemberID fallback</strong> — null이면 <code>'SYSTEM'</code> 사용</li>
+      <li><strong>EditTime</strong> — epochMillis 변환 실패 시 null 처리</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

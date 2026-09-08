@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="kr" xmlns:th="http://www.thymeleaf.org">
+<script src="../js/prototype.js"></script>
+<head>
+    <meta charset="UTF-8">
+
+    <title>Report</title>
+</head>
+<body style="width:100%;min-height:100%;">
+<form id="reportTemplate" style="width:100%;min-height:100%;" method="post"></form>
+</body>
+<script th:inline="javascript">
+    var ubformPath = "http://172.19.208.203:8080/MYSUIT/UView5/index.jsp";
+    window.onload = function () {
+        var reportData = [[${reportData}]];
+        //alert(reportData.reportType);
+        var keys = Object.keys(reportData);
+        var JSONOut = '{';
+        for (let i = 0; i < keys.length; i++) {
+            JSONOut = JSONOut + `"${keys[i]}":"${reportData[keys[i]]}",`;
+        }
+        JSONOut = JSONOut + '}';
+
+        //var _params = {UBOpener: "editor", UB_EX_PROJECTCODE: "",UB_SOLUTION_CODE: "002", projectName: "gcgn_sales", formName:formName, ds_reportData: JSONOut};
+
+        var aJsonArray = new Array();
+        var ds_reportData = [];
+        if(reportData.reportType != "IK") {
+            var custCds =  reportData.custCd;
+            custCdArr = custCds.split("_");
+        } else {
+            custCdArr = ["11111"];
+        }
+
+        for(var i=0; i < custCdArr.length; i++ )
+        {
+            var aJsonC = new Object();
+            var aJsonT = new Object();
+            var aJsonP = new Object();
+            var _paramObj = {};
+            aJsonC.projectName = "gcgn_sales";
+            aJsonT.projectName = "gcgn_sales";
+            aJsonP.projectName = "gcgn_sales";
+            ds_reportData.information = reportData.information;
+            _paramObj.ds_reportData = ds_reportData;//encodeURIComponent(JSON.stringify(reportData));
+            if(reportData.reportType != "IK") {
+                _paramObj.custCd = custCdArr[i];
+                _paramObj.demandStartDt = reportData.demandStartDt;
+                _paramObj.demandEndDt = reportData.demandEndDt;
+            } else {_paramObj.estimateId = reportData.estimateId;}
+            aJsonC.parameter = _paramObj;
+            aJsonT.parameter = _paramObj;
+            aJsonP.parameter = _paramObj;
+            if(reportData.coverPrintYn == "y") {aJsonC.formName = "INVOICE_KO_COVER";aJsonArray.push(aJsonC);}
+            // 폼명
+            if(reportData.reportType == "IK") {aJsonT.formName = "INVOICE_KO";aJsonArray.push(aJsonT);}
+            else if(reportData.reportType == "IE") {aJsonT.formName = "INVOICE_ENG";aJsonArray.push(aJsonT);}
+            else if(reportData.reportType == "IS") {
+                if(reportData.itemPrintYn == "y") {aJsonT.formName = "INVOICE_KO_SPECIFICATION_TST";aJsonArray.push(aJsonT);}
+                if(reportData.patientPrintYn == "y") {aJsonP.formName = "INVOICE_KO_SPECIFICATION_PAT";aJsonArray.push(aJsonP);}
+            }
+            if(reportData.popupType == "PRINT") {
+                // aJsonC.UBIPRINT_UBF_USE_UI = false;
+                // aJsonT.UBIPRINT_UBF_USE_UI = false;
+                // aJsonP.UBIPRINT_UBF_USE_UI = false;
+                // aJsonC.CLIENT_VIEWER_MODE=ON;
+                // aJsonT.CLIENT_VIEWER_MODE=ON;
+                // aJsonP.CLIENT_VIEWER_MODE=ON;
+            }
+        }
+        var form = document.getElementById("reportTemplate");
+        form.setAttribute("action", ubformPath);
+        //form.setAttribute("target", "_blank");
+        var _params = {};
+
+        var sJson = JSON.stringify(aJsonArray);
+
+        _params.UB_FORMLIST_INFO =  encodeURIComponent( sJson );
+        _params.UB_FILE_LOAD_TYPE = "JS";
+
+        for (var i in _params) {
+            if (_params.hasOwnProperty(i)) {
+                var input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = i;
+                input.value = encodeURI(_params[i]);
+                form.appendChild(input);
+            }
+        }
+
+        //alert(44444);
+        document.body.appendChild(form);
+        form.submit();
+        document.body.removeChild(form);
+    }
+</SCRIPT>
+</html>

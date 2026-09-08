@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>화면 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root {
+  --bg: #f7f8fa; --panel: #ffffff; --text: #1c2331; --muted: #6b7280;
+  --border: #e3e6ea; --accent: #0f6e6e; --accent-soft: #e6f3f2;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14171c; --panel: #1b1f27; --text: #e8eaed; --muted: #9aa3af; --border: #2a2f3a; --accent: #4fd1c5; --accent-soft: #16302d; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, "Segoe UI", "Malgun Gothic", sans-serif; line-height: 1.5; }
+header { padding: 32px 24px 16px; max-width: 980px; margin: 0 auto; }
+header h1 { margin: 0 0 4px; font-size: 1.6rem; }
+header p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+main { max-width: 980px; margin: 0 auto; padding: 8px 24px 64px; }
+.toc-category { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; margin-bottom: 16px; }
+.toc-category h2 { margin: 0 0 10px; font-size: 1.05rem; }
+.toc-category h2 a { color: var(--text); text-decoration: none; }
+.toc-category h2 a:hover { color: var(--accent); }
+ul.toc-tree { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 32px; }
+ul.toc-tree ul { list-style: none; margin: 2px 0 8px 14px; padding: 0; }
+li.toc-branch { break-inside: avoid; margin: 8px 0 2px; }
+.branch-label { font-weight: 600; font-size: 0.88rem; color: var(--muted); }
+li.toc-leaf { break-inside: avoid; font-size: 0.92rem; padding: 2px 0; }
+li.toc-leaf a { color: var(--text); text-decoration: none; }
+li.toc-leaf a:hover { color: var(--accent); text-decoration: underline; }
+.badge { font-size: 0.7rem; background: var(--accent-soft); color: var(--accent); padding: 1px 6px; border-radius: 4px; }
+.disabled a { color: var(--muted); text-decoration: line-through; }
+.stat { color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>화면 명세서</h1>
+  <p>BO(관리자, bo-ui) 62개 화면 + FO(고객, fo-ui) 9개 화면 · 실 운영 화면 기반 작성</p>
+</header>
+<main>
+
+<section class="toc-category" style="background:transparent;border:none;padding:0 0 4px;">
+  <h2 style="font-size:1.2rem;">FO-UI (고객 포털)</h2>
+</section>
+<section class="toc-category">
+<h2>검사의뢰 / 결과</h2>
+<ul class="toc-tree">
+<li class="toc-leaf"><a href="screens/fo-testrequest.html">의뢰등록 (목록)</a></li>
+<li class="toc-leaf"><a href="screens/fo-testrequestform.html">의뢰등록 (등록/수정 폼)</a></li>
+<li class="toc-leaf"><a href="screens/fo-testrequestdetail.html">의뢰등록 상세</a></li>
+<li class="toc-leaf"><a href="screens/fo-testexcelupload.html">의뢰엑셀 업로드</a></li>
+<li class="toc-leaf"><a href="screens/fo-testresult.html">결과조회</a></li>
+<li class="toc-leaf"><a href="screens/fo-testmanual.html">검사편람조회</a> <span class="badge">숨김메뉴</span></li>
+</ul>
+</section>
+<section class="toc-category">
+<h2>공지 / 설정</h2>
+<ul class="toc-tree">
+<li class="toc-leaf"><a href="screens/fo-notice.html">공지사항</a></li>
+<li class="toc-leaf"><a href="screens/fo-settings.html">사용자 설정</a></li>
+<li class="toc-leaf"><a href="screens/fo-hospital.html">병원등록</a></li>
+</ul>
+</section>
+
+<section class="toc-category" style="background:transparent;border:none;padding:16px 0 4px;">
+  <h2 style="font-size:1.2rem;">BO-UI (관리자)</h2>
+</section>
+<section class="toc-category"><h2><a href="screens/bo-10.html">당월현황</a></h2></section>
+
+<section class="toc-category">
+<h2>고객</h2>
+<ul class="toc-tree">
+<li class="toc-leaf"><a href="screens/bo-101.html">고객관리</a></li>
+<li class="toc-leaf"><a href="screens/bo-102.html">고객수가관리</a></li>
+<li class="toc-leaf"><a href="screens/bo-103.html">고객수가승인관리</a></li>
+<li class="toc-leaf"><a href="screens/bo-104.html">고객검사코드맵핑</a></li>
+<li class="toc-leaf"><a href="screens/bo-107.html">고객등록현황</a></li>
+<li class="toc-leaf"><a href="screens/bo-108.html">M/S조회</a></li>
+<li class="toc-leaf"><a href="screens/bo-109.html">고객수가분석</a></li>
+<li class="toc-leaf"><a href="screens/bo-110.html">고객연도별매출</a></li>
+</ul>
+</section>
+
+<section class="toc-category">
+<h2>검사의뢰</h2>
+<ul class="toc-tree">
+<li class="toc-leaf"><a href="screens/bo-201.html">검사의뢰등록</a></li>
+<li class="toc-leaf"><a href="screens/bo-202.html">일괄의뢰(엑셀)</a></li>
+<li class="toc-leaf"><a href="screens/bo-203.html">연동의뢰조회</a></li>
+<li class="toc-leaf"><a href="screens/bo-204.html">검사의뢰조회</a></li>
+<li class="toc-leaf"><a href="screens/bo-205.html">시검/취소신청및승인</a></li>
+<li class="toc-leaf"><a href="screens/bo-207.html">수진자삭제리스트</a></li>
+<li class="toc-leaf"><a href="screens/bo-208.html">의뢰서/동의서조회</a></li>
+<li class="toc-leaf"><a href="screens/bo-64.html">시검취소현황</a></li>
+<li class="toc-leaf"><a href="screens/bo-210.html">추가정보등록관리</a></li>
+<li class="toc-leaf"><a href="screens/bo-722.html">LIMS결과관리</a></li>
+</ul>
+</section>
+
+<section class="toc-category">
+<h2>검사결과</h2>
+<ul class="toc-tree">
+<li class="toc-leaf"><a href="screens/bo-401.html">검사결과보고서</a></li>
+</ul>
+</section>
+
+<section class="toc-category">
+<h2>검사기준정보</h2>
+<ul class="toc-tree">
+<li class="toc-leaf"><a href="screens/bo-309.html">검사코드관리</a></li>
+<li class="toc-leaf"><a href="screens/bo-301.html">검사코드분류</a></li>
+<li class="toc-leaf"><a href="screens/bo-302.html">검사의뢰서류</a></li>
+<li class="toc-leaf"><a href="screens/bo-303.html">검체용기</a></li>
+<li class="toc-leaf"><a href="screens/bo-304.html">검체</a></li>
+<li class="toc-leaf"><a href="screens/bo-305.html">검사 참조항목</a></li>
+<li class="toc-leaf"><a href="screens/bo-307.html">부서검사종목</a></li>
+<li class="toc-leaf"><a href="screens/bo-308.html">부서검사종목 분류</a></li>
+<li class="toc-leaf"><a href="screens/bo-310.html">검사코드등록현황</a></li>
+<li class="toc-leaf"><a href="screens/bo-731.html">워크리스트</a></li>
+</ul>
+</section>
+
+<section class="toc-category">
+<h2>청구수금</h2>
+<ul class="toc-tree">
+<li class="toc-leaf"><a href="screens/bo-501.html">국내거래처청구관리</a></li>
+<li class="toc-leaf"><a href="screens/bo-502.html">해외거래처청구관리</a></li>
+<li class="toc-leaf"><a href="screens/bo-503.html">입출금관리</a></li>
+<li class="toc-leaf"><a href="screens/bo-504.html">견적서및거래명세서</a></li>
+<li class="toc-leaf"><a href="screens/bo-508.html">신용카드정보</a></li>
+<li class="toc-leaf"><a href="screens/bo-509.html">은행계좌정보</a></li>
+<li class="toc-leaf"><a href="screens/bo-510.html">청구수금현황</a></li>
+</ul>
+</section>
+
+<section class="toc-category">
+<h2>매출</h2>
+<ul class="toc-tree">
+<li class="toc-leaf"><a href="screens/bo-603.html">고객매출목표</a></li>
+<li class="toc-leaf"><a href="screens/bo-604.html">매출목표및실적</a></li>
+<li class="toc-leaf"><a href="screens/bo-605.html">검사항목별매출현황</a></li>
+<li class="toc-leaf"><a href="screens/bo-606.html">고객매출현황</a></li>
+<li class="toc-leaf"><a href="screens/bo-607.html">국내지역별매출현황</a></li>
+<li class="toc-leaf"><a href="screens/bo-608.html">환율조회</a></li>
+<li class="toc-leaf"><a href="screens/bo-65.html">마감정산비교[Labs]</a></li>
+</ul>
+</section>
+
+<section class="toc-category">
+<h2>시스템관리</h2>
+<ul class="toc-tree">
+<li class="toc-branch"><span class="branch-label">코드관리</span><ul>
+<li class="toc-leaf"><a href="screens/bo-702.html">시스템코드관리</a></li>
+<li class="toc-leaf"><a href="screens/bo-703.html">업무기준코드관리</a></li>
+<li class="toc-leaf"><a href="screens/bo-730.html">업무기준코드데이터조회</a></li>
+</ul>
+</li>
+<li class="toc-leaf"><a href="screens/bo-704.html">메뉴관리</a></li>
+<li class="toc-branch"><span class="branch-label">권한설정</span><ul>
+<li class="toc-leaf"><a href="screens/bo-706.html">역할별권한설정</a></li>
+<li class="toc-leaf"><a href="screens/bo-707.html">기능별권한설정</a></li>
+<li class="toc-leaf"><a href="screens/bo-708.html">사용자메뉴권한조회</a></li>
+</ul>
+</li>
+<li class="toc-branch"><span class="branch-label">시스템로그</span><ul>
+<li class="toc-leaf"><a href="screens/bo-66.html">SMS전송 이력</a></li>
+<li class="toc-leaf"><a href="screens/bo-710.html">접속로그</a></li>
+<li class="toc-leaf"><a href="screens/bo-711.html">사용자활동로그</a></li>
+</ul>
+</li>
+<li class="toc-branch"><span class="branch-label">배치관리</span><ul>
+<li class="toc-leaf"><a href="screens/bo-713.html">배치작업관리</a></li>
+<li class="toc-leaf"><a href="screens/bo-714.html">배치실행결과</a></li>
+</ul>
+</li>
+<li class="toc-branch"><span class="branch-label">커뮤니케이션관리</span><ul>
+<li class="toc-leaf"><a href="screens/bo-716.html">공지사항관리</a></li>
+<li class="toc-leaf"><a href="screens/bo-717.html">메일/SMS템플릿관리</a></li>
+<li class="toc-leaf"><a href="screens/bo-718.html">알림관리</a></li>
+</ul>
+</li>
+<li class="toc-branch"><span class="branch-label">조직관리</span><ul>
+<li class="toc-leaf"><a href="screens/bo-720.html">부서관리</a></li>
+<li class="toc-leaf"><a href="screens/bo-721.html">사용자관리</a></li>
+</ul>
+</li>
+<li class="toc-leaf"><a href="screens/bo-732.html">공휴일관리</a></li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>

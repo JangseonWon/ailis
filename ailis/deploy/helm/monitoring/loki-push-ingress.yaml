@@ -1,0 +1,45 @@
+# Loki 로그 수신 입구 — 클러스터 밖 서버(aries 등)의 로그 push 전용
+#
+# 왜 필요한가
+#   Loki 는 클러스터 안(loki.monitoring.svc:3100)에만 떠 있다. 클러스터 안의
+#   Fluent Bit DaemonSet 은 그 주소로 직접 보내지만, 외부 서버는 ClusterIP 에
+#   도달할 수 없다. 그래서 ingress-nginx(172.19.208.113)를 통해 문을 연다.
+#
+# ⚠️ push 경로 하나만 연다 (pathType: Exact)
+#   Loki 는 자체 인증이 없다(auth_enabled: false). 통째로 열면 사내망 누구나
+#   클러스터 전체 로그를 조회할 수 있게 된다 — 앱 로그에 민감정보가 섞일 수
+#   있어 이쪽이 진짜 위험이다. 정의 안 된 경로는 nginx 가 404 로 떨군다.
+#   (게이트웨이 actuator 차단과 같은 "라우팅 안 하면 곧 차단" 패턴)
+#   부작용: push 가 사내망에 열리므로 가짜 로그 주입은 이론상 가능. 유입 상한
+#   (8MB/s)과 로그유입급증 알림(10GiB/일)이 방어한다. 수용한 위험이다.
+#
+# ⚠️ grafana-ingress 의 rewrite-target 주석을 복사하지 말 것.
+#   경로를 / 로 바꿔버려 push 가 Loki 의 루트로 가서 404 가 된다.
+#
+# 이름 해석: loki.gcgenome.com -> 172.19.208.113 (hosts 파일, grafana 와 동일한 사정 —
+#   사내 DNS gcgenome.com 등록 한도 소진). 보내는 서버의 /etc/hosts 에 한 줄 추가한다.
+#   사람 PC 에는 등록할 필요 없다(브라우저로 볼 주소가 아니다).
+#
+# 적용 후 검증 (aries 에서):
+#   curl -s -o /dev/null -w '%{http_code}\n' http://loki.gcgenome.com/loki/api/v1/push
+#     -> 405 (GET 불허 = 문 열림. POST 만 받는 엔드포인트다)
+#   curl -s -o /dev/null -w '%{http_code}\n' http://loki.gcgenome.com/loki/api/v1/query_range
+#     -> 404 (조회는 차단 = 의도대로)
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: loki-push-ingress
+  namespace: monitoring
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: loki.gcgenome.com
+      http:
+        paths:
+          - path: /loki/api/v1/push
+            pathType: Exact
+            backend:
+              service:
+                name: loki
+                port:
+                  number: 3100

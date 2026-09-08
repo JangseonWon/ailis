@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: fo-gateway
+  config:
+    import: ""
+  cloud:
+    config:
+      enabled: false
+
+server:
+  port: 8002
+
+# Test environment settings
+logging:
+  level:
+    com.idrsys.ailis.fogateway: DEBUG
+    org.springframework.cloud.gateway: DEBUG

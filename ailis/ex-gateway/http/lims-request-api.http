@@ -1,0 +1,214 @@
+### ===================================================
+### LIMS 의뢰 등록 API
+### ===================================================
+
+### [1] 정상 등록 - 200 OK 기대
+PUT http://gemini:52656/requests
+Content-Type: application/json
+
+[ {"sample":202604261719243,"service":"Z139","date_request":"2026-04-26","date_start":"2026-04-26","date_due":null,"date_sampling":"2026-04-26","customer_code":"L007978","customer_name":"더 서울 유외과","birth":"1991-03-16","sample_type":"Whole Blood","sex":"M","mrn":"3583111","age":36,"tat":null,"barcode":"01161719243","resample":false,"service_name":"BRCA2 gene mutation","patient_name":"박세림","customer_code2":null,"customer_name2":null,"customer_dept_name":"외과","customer_reg_no":null,"ward":null,"physician":"주영욱","remark":null,"request_info":[{"code":"TA0090","value":"32220120","desc":null},{"code":"TA0091","value":"김기혁","desc":null},{"code":"TA0092","value":"01051616180","desc":null}],"cancel":true,"delete":false,"info":"202604203583","account_category":null,"accounting_code":null,"resample_origin":null}]
+### [2] 동일 PK upsert - 같은 sample+service로 재전송 (값 일부 변경) - 200 OK 기대
+PUT http://gemini:52656/requests
+Content-Type: application/json
+
+[
+  {
+    "sample": 202603251000001,
+    "service": "NIPT01",
+    "date_request": "2026-03-25",
+    "date_start": "2026-03-25",
+    "date_due": "2026-03-31",
+    "date_sampling": "2026-03-24",
+    "customer_code": "CUST001",
+    "customer_name": "GC Hospital",
+    "birth": "1990-05-15",
+    "sample_type": "BLOOD",
+    "sex": "F",
+    "mrn": "MRN123456",
+    "age": 35,
+    "tat": 6,
+    "barcode": "1234567890123",
+    "resample": false,
+    "service_name": "NIPT Basic (updated)",
+    "patient_name": "홍길동",
+    "customer_code2": null,
+    "customer_name2": null,
+    "customer_dept_name": "OBGYN",
+    "customer_reg_no": null,
+    "ward": null,
+    "physician": "Dr.Lee",
+    "remark": null,
+    "request_info": null,
+    "cancel": false,
+    "delete": false,
+    "info": "upsert test",
+    "account_category": null,
+    "accounting_code": null,
+    "resample_origin": null
+  }
+]
+
+### [6] 에러 케이스 - duplicate key (patient 중복) 재현
+PUT http://gemini:52656/requests
+Content-Type: application/json
+
+[{
+  "sample": 202601021715010,
+  "service": "S007",
+  "date_request": "2026-01-02",
+  "date_start": "2026-01-02",
+  "date_due": "2026-01-07",
+  "date_sampling": "2026-01-02",
+  "customer_code": "L001360",
+  "customer_name": "햇빛병원",
+  "birth": "2025-12-29",
+  "sample_type": "Blood Paper",
+  "sex": "M",
+  "mrn": "402261",
+  "age": 0,
+  "tat": 5,
+  "barcode": "00021715010",
+  "resample": false,
+  "service_name": "윌슨병 선별(신생아)",
+  "patient_name": "이현주둘째아기",
+  "customer_code2": null,
+  "customer_name2": null,
+  "customer_dept_name": "PE",
+  "customer_reg_no": null,
+  "ward": "NB",
+  "physician": "김효진",
+  "remark": null,
+  "request_info": [
+    {"code": "TA0090", "value": "32220034", "desc": null},
+    {"code": "TA0091", "value": "박승우", "desc": null},
+    {"code": "TA0092", "value": "01084300818", "desc": null}
+  ],
+  "cancel": false,
+  "delete": false,
+  "info": "402261091104",
+  "account_category": null,
+  "accounting_code": null,
+  "resample_origin": null
+}]
+
+### [4] 에러 케이스 - duplicate key (patient 중복)
+PUT http://gemini:52656/requests
+Content-Type: application/json
+
+[{
+  "sample": 202601021715228,
+  "service": "S007",
+  "date_request": "2026-01-02",
+  "date_start": "2026-01-02",
+  "date_due": "2026-01-07",
+  "date_sampling": "2026-01-02",
+  "customer_code": "L098510",
+  "customer_name": "의료법인 케이씨엘의료재단",
+  "birth": "2025-12-30",
+  "sample_type": "Blood Paper",
+  "sex": "F",
+  "mrn": "2510168",
+  "age": 0,
+  "tat": 5,
+  "barcode": "00021715228",
+  "resample": false,
+  "service_name": "윌슨병 선별(신생아)",
+  "patient_name": "김성은아가",
+  "customer_code2": null,
+  "customer_name2": null,
+  "customer_dept_name": "",
+  "customer_reg_no": null,
+  "ward": "",
+  "physician": "정경현",
+  "remark": null,
+  "request_info": [
+    {"code": "TA0090", "value": "098510", "desc": null},
+    {"code": "TA0091", "value": "필의료", "desc": null},
+    {"code": "TA0092", "value": "010-9410-5096", "desc": null}
+  ],
+  "cancel": false,
+  "delete": false,
+  "info": "2026010233320",
+  "account_category": null,
+  "accounting_code": null,
+  "resample_origin": null
+}]
+
+### [5] 에러 케이스 - 400 Failed to read HTTP message
+PUT http://gemini:52656/requests
+Content-Type: application/json
+
+[{
+  "sample": 202603189710010,
+  "service": "N256",
+  "date_request": "2026-03-18",
+  "date_start": "2026-03-18",
+  "date_due": "2026-04-03",
+  "date_sampling": "2026-03-18",
+  "customer_code": "G044111",
+  "customer_name": "강북삼성수원의원",
+  "birth": "1971-05-01",
+  "sample_type": "Whole Blood",
+  "sex": "F",
+  "mrn": "00680957",
+  "age": 54,
+  "tat": 16,
+  "barcode": "00779710010",
+  "resample": false,
+  "service_name": "종양 DNA 혈액검사",
+  "patient_name": "탁*희",
+  "customer_code2": null,
+  "customer_name2": null,
+  "customer_dept_name": "",
+  "customer_reg_no": null,
+  "ward": "",
+  "physician": "",
+  "remark": "",
+  "request_info": [],
+  "cancel": false,
+  "delete": false,
+  "info": "4263342084",
+  "account_category": null,
+  "accounting_code": null,
+  "resample_origin": null
+}]
+
+### [3] validation 실패 - 필수 필드 누락 (mrn 빈 문자열, sample 제거) - 400 Bad Request 기대
+PUT http://gemini:52656/requests
+Content-Type: application/json
+
+[
+  {
+    "service": "NIPT01",
+    "date_request": "2026-03-25",
+    "date_start": "2026-03-25",
+    "date_due": "2026-03-30",
+    "date_sampling": "2026-03-24",
+    "customer_code": "CUST001",
+    "customer_name": "GC Hospital",
+    "birth": "1990-05-15",
+    "sample_type": "BLOOD",
+    "sex": "F",
+    "mrn": "",
+    "age": 35,
+    "tat": 5,
+    "barcode": "1234567890123",
+    "resample": false,
+    "service_name": "",
+    "patient_name": "",
+    "customer_code2": null,
+    "customer_name2": null,
+    "customer_dept_name": null,
+    "customer_reg_no": null,
+    "ward": null,
+    "physician": null,
+    "remark": null,
+    "request_info": null,
+    "cancel": false,
+    "delete": false,
+    "info": null,
+    "account_category": null,
+    "accounting_code": null,
+    "resample_origin": null
+  }
+]

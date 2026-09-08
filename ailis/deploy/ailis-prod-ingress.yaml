@@ -1,0 +1,61 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  annotations: 
+    nginx.ingress.kubernetes.io/proxy-body-size: 100m
+    nginx.ingress.kubernetes.io/rewrite-target: /
+  name: ailis-prod-ingress
+  namespace: ailis-prod
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: aris-boapi.gcgenome.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: bo-gateway-svc
+            port:
+              number: 8001
+  - host: aris.gcgenome.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: bo-ui-svc
+            port:
+              number: 3000
+  - host: aris-ex.gcgenome.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: ex-gateway-svc
+            port:
+              number: 8100
+  - host: g-hub.gcgenome.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: fo-ui-svc
+            port:
+              number: 3001
+  - host: aris-foapi.gcgenome.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: fo-gateway-svc
+            port:
+              number: 8002

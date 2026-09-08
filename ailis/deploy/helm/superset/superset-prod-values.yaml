@@ -1,0 +1,205 @@
+# PostgreSQL 내장 차트 비활성화
+postgresql:
+  enabled: false
+
+# Redis 내장 차트 비활성화  
+redis:
+  enabled: false   # Superset 내장 Redis 사용 (Standalone)
+
+# 외부 DB/Redis 연결 설정
+supersetNode:
+  connections:
+    # PostgreSQL 설정
+    db_host: 172.19.207.210
+    db_port: "30432"
+    db_user: superset_user
+    db_pass: otpLTUv2KQ0qePVI
+    db_name: superset_db
+    db_type: postgresql
+    
+    # Redis 설정
+    # redis_host: redis-cluster-leader.redis-ot.svc.cluster.local
+    # redis_port: "6379"
+    # redis_user: ""
+    # redis_password: comm-on-2024
+    # redis_cache_db: "1"     # Cache DB
+    # redis_celery_db: "0"    # Celery DB
+    
+    # Redis SSL 설정 (필요시)
+    # redis_ssl:
+    #   enabled: false
+    #   ssl_cert_reqs: CERT_NONE
+
+# ⭐ PostgreSQL 드라이버 설치 (중요!)
+bootstrapScript: |
+  #!/bin/bash
+  set -e
+  
+  # uv 사용 (더 빠름)
+  uv pip install psycopg2-binary flask-cors
+  
+  if [ ! -f ~/bootstrap ]; then 
+    echo "Running Superset with uid {{ .Values.runAsUser }}" > ~/bootstrap
+  fi
+
+# 관리자 계정
+init:
+  adminUser:
+    username: ailis
+    password: cjsqo$2026
+    email: jhhong@idrsystems.co.kr
+
+  loadExamples: false
+
+  # 비밀번호 특수문자 처리를 위한 initscript 오버라이드
+  initscript: |
+    #!/bin/sh
+    set -eu
+    echo "Upgrading DB schema..."
+    superset db upgrade
+    echo "Initializing roles..."
+    superset init
+    echo "Creating admin user..."
+    superset fab create-admin \
+      --username '{{ .Values.init.adminUser.username }}' \
+      --firstname '{{ .Values.init.adminUser.firstname }}' \
+      --lastname '{{ .Values.init.adminUser.lastname }}' \
+      --email '{{ .Values.init.adminUser.email }}' \
+      --password '{{ .Values.init.adminUser.password }}' \
+      || true
+    {{- if .Values.extraConfigs }}
+    {{- range $key, $value := .Values.extraConfigs }}
+    {{- if eq $key "import_datasources.yaml" }}
+    if [ -f "/app/configs/import_datasources.yaml" ]; then
+      echo "Importing database connections.... "
+      superset import_datasources -p /app/configs/import_datasources.yaml
+    fi
+    {{- end }}
+    {{- end }}
+    {{- end }}
+
+# Secret Key 설정
+extraSecretEnv:
+  SUPERSET_SECRET_KEY: "uIQJHCPaTnzLiVTbfqCstWzzvWzrJU16NfJsgyi5iC"
+
+# Superset 설정
+configOverrides:
+  superset_config: |
+    import os
+
+    # Secret Key는 환경변수에서 로드
+    SECRET_KEY = os.environ.get('SUPERSET_SECRET_KEY')
+
+    # CORS 설정
+    FEATURE_FLAGS = {
+        "EMBEDDED_SUPERSET": True,
+        "ENABLE_TEMPLATE_PROCESSING": True,
+    }
+
+    ENABLE_CORS = True
+    CORS_OPTIONS = {
+        'supports_credentials': True,
+        'allow_headers': ['*'],
+        'resources': ['*'],
+        'origins': ['https://aris.gcgenome.com'],
+    }
+
+    # Guest Token JWT Secret
+    GUEST_ROLE_NAME = "Gamma"
+    GUEST_TOKEN_JWT_SECRET = "4IBI1Ns4oUtjqjNOOy3PamOIDssaGyYJTcWvZ0w7yM1RHdnbnD"
+    GUEST_TOKEN_JWT_ALGO = "HS256"
+    GUEST_TOKEN_JWT_EXP_SECONDS = 300
+
+    # ============================================
+    # 🔥 핵심 설정: iframe 로드 허용
+    # ============================================
+    TALISMAN_ENABLED = False  # ← 이것이 가장 중요!
+
+    # HTTP 헤더 오버라이드
+    OVERRIDE_HTTP_HEADERS = {
+        "X-Frame-Options": "ALLOWALL",
+    }
+
+    # 쿠키 설정
+    SESSION_COOKIE_SAMESITE = 'None'
+    SESSION_COOKIE_SECURE = True
+    SESSION_COOKIE_HTTPONLY = True
+
+    # Proxy 설정
+    ENABLE_PROXY_FIX = True
+
+    # 통화 코드 추가 설정
+    CURRENCIES = [
+      "KRW",
+      "USD",
+      "EUR",
+      "JPY"
+    ]
+
+    # 기본 통화 설정 (선택 사항)
+    DEFAULT_CURRENCY = "KRW"
+
+    # Redis 없이 로컬 캐시 사용
+    CACHE_CONFIG = {
+        'CACHE_TYPE': 'SimpleCache',
+        'CACHE_DEFAULT_TIMEOUT': 300,
+    }
+    DATA_CACHE_CONFIG = {
+        'CACHE_TYPE': 'SimpleCache',
+        'CACHE_DEFAULT_TIMEOUT': 300,
+    }
+    FILTER_STATE_CACHE_CONFIG = {
+        'CACHE_TYPE': 'SimpleCache',
+        'CACHE_DEFAULT_TIMEOUT': 300,
+    }
+    EXPLORE_FORM_DATA_CACHE_CONFIG = {
+        'CACHE_TYPE': 'SimpleCache',
+        'CACHE_DEFAULT_TIMEOUT': 300,
+    }
+
+    # SQL Lab 쿼리 결과 저장소 (Redis 대신 파일시스템 사용)
+    from cachelib.file import FileSystemCache
+    RESULTS_BACKEND = FileSystemCache('/tmp/superset_results', default_timeout=86400)
+
+# Service 설정
+service:
+  type: ClusterIP
+  port: 8088
+
+# Health Check
+livenessProbe:
+  enabled: true
+  failureThreshold: 10
+  initialDelaySeconds: 300
+  periodSeconds: 60
+  timeoutSeconds: 30
+
+readinessProbe:
+  enabled: true
+  failureThreshold: 10
+  initialDelaySeconds: 300
+  periodSeconds: 60
+  timeoutSeconds: 30
+
+# Resources
+resources:
+  requests:
+    memory: "512Mi"
+    cpu: "250m"
+  limits:
+    memory: "2Gi"
+    cpu: "1000m"
+
+# Worker 비활성화 (Redis 없이 동기 방식으로 동작, chart 0.15.2에는 enabled 키 없음)
+supersetWorker:
+  replicas:
+    enabled: true
+    replicaCount: 0
+
+# Celery Beat 비활성화 (Worker 비활성화 시 불필요)
+supersetCeleryBeat:
+  enabled: false
+
+# Celery Flower 비활성화
+supersetCeleryFlower:
+  enabled: false

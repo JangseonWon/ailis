@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>고객관리 · AILIS 화면 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:900px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 18px; font-size:1.5rem; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; }
+.screenshot { max-width:100%; border:1px solid var(--border); border-radius:6px; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">화면 목록</a> <span class="sep">›</span> 고객 <span class="sep">›</span> <span>고객관리</span></div>
+  <h1>고객관리</h1>
+  <div class="card"><h2>화면 설명</h2><p class="desc">고객(거래처) 기본정보를 검색·조회하고 신규 고객을 등록하는 화면. 영업소/고객구분/상태/등록일자/담당사원 등으로 필터링해 고객 목록을 조회하며, 행을 클릭하면 고객 상세(계약정보·영업정보·심평원병원정보·수가정보 등) 화면으로 이동한다.</p></div>
+  <div class="card"><h2>스크린샷</h2><img class="screenshot" src="../assets/bo-101.jpg" alt="고객관리 화면"></div>
+  <div class="card"><h2>검색 필터</h2><table><tr><th>영업소</th><td>드롭다운 선택 (전체 기본값)</td></tr><tr><th>고객코드/명</th><td>텍스트 검색</td></tr><tr><th>대표거래처/명</th><td>텍스트 검색</td></tr><tr><th>고객상태</th><td>드롭다운 선택 (전체 기본값)</td></tr><tr><th>등록일자</th><td>기간 검색 (시작일 ~ 종료일)</td></tr><tr><th>담당사원</th><td>아이디 또는 이름 텍스트 검색</td></tr><tr><th>고객구분</th><td>드롭다운 선택 (전체 기본값)</td></tr></table></div>
+  <div class="card"><h2>버튼</h2><table><tr><th>버튼명</th><th>설명</th></tr><tr><th>조회</th><td>필터 조건으로 고객 목록 검색</td></tr><tr><th>초기화</th><td>필터 조건 초기화</td></tr><tr><th>펼치기 / 닫기</th><td>검색 필터 영역 확장·축소 토글</td></tr><tr><th>신규등록</th><td>신규 고객 등록 화면/다이얼로그로 이동</td></tr><tr><th>Excel 아이콘</th><td>조회 결과 목록을 엑셀로 다운로드</td></tr></table></div>
+  <div class="card"><h2>그리드 / 목록</h2><p class="desc">총 건수 표시 + 페이지네이션. 컬럼: NO, 고객코드, 고객명, 영업소, 고객구분, 고객유형, 대표고객, 사업자번호, 요양기관번호, ERP코드, 담당사원, 고객상태, 등록일시. 행 클릭 시 고객상세 화면으로 이동.</p></div>
+  <div class="card"><h2>하위 화면</h2><p class="desc"><a href="bo-101-detail.html">→ 고객상세 / 신규 고객정보 등록 (신규등록 버튼 · 행 클릭 시 이동, 8개 탭 상세 문서화)</a></p></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>사용자관리 · AILIS 화면 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:900px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 18px; font-size:1.5rem; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; }
+.screenshot { max-width:100%; border:1px solid var(--border); border-radius:6px; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">화면 목록</a> <span class="sep">›</span> 시스템관리 <span class="sep">›</span> 조직관리 <span class="sep">›</span> <span>사용자관리</span></div>
+  <h1>사용자관리</h1>
+  <div class="card"><h2>화면 설명</h2><p class="desc">전체 사용자 계정을 검색·등록하는 화면.</p></div>
+  <div class="card"><h2>스크린샷</h2><img class="screenshot" src="../assets/bo-721.jpg" alt="사용자관리 화면"></div>
+  <div class="card"><h2>검색 필터</h2><table><tr><th>검색어</th><td>구분 드롭다운 + 텍스트</td></tr></table></div>
+  <div class="card"><h2>버튼</h2><table><tr><th>버튼명</th><th>설명</th></tr><tr><th>초기화</th><td>조건 초기화</td></tr><tr><th>조회</th><td>조건으로 목록 검색</td></tr><tr><th>신규등록</th><td>신규 사용자 등록</td></tr></table></div>
+  <div class="card"><h2>그리드 / 목록</h2><p class="desc">그리드: NO, 사용자아이디, 사용자명, 부서명, 직급, 이메일, 휴대폰번호, 직원구분, 로그인 가능여부. 행 클릭 시 사용자상세 화면으로 이동.</p></div>
+  <div class="card"><h2>하위 화면 — "신규등록"/행 클릭 → 사용자 등록·상세</h2><p class="desc">별도 페이지(/system/UserDetail[/:userId])로 이동. 입력: 사용자 아이디, 이름, 영문이름, 부서명(검색), 직급, 직책, 국가, 언어, 이메일 주소, 휴대폰번호, 업무용 휴대폰번호, 사무실 전화번호, 직원구분, 사용자 상태, 로그인 가능 여부, 입사일, 퇴사일, 마지막 로그인 일시(읽기전용), 기본역할, 추가역할(+추가), 사원번호, 비고, 비밀번호/비밀번호 확인. 버튼: 목록, 저장.</p><img class="screenshot" src="../assets/bo-721-new.jpg" alt="사용자 등록 화면"></div>
+</div>
+</body>
+</html>

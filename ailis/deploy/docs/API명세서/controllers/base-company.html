@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>CompanyController · Backend API 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; --accent-soft:#e6f3f2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; --accent-soft:#16302d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 6px; font-size:1.5rem; }
+.route { font-family:ui-monospace,Consolas,monospace; font-size:0.95rem; color:var(--accent); margin-bottom:18px; }
+.badge { font-size:0.7rem; background:var(--accent-soft); color:var(--accent); padding:1px 6px; border-radius:4px; margin-left:8px; vertical-align:middle; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; margin:6px 0 0; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:4px; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+.m { display:inline-block; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:4px; color:#fff; margin-right:8px; vertical-align:middle; }
+.m-get{background:#2f855a} .m-post{background:#2b6cb0} .m-put{background:#b7791f} .m-delete{background:#c53030} .m-patch{background:#0f6e6e}
+.path{font-family:ui-monospace,Consolas,monospace; font-size:0.92rem; vertical-align:middle;}
+.opname{float:right; color:var(--muted); font-size:0.8rem;}
+.req{color:#c53030; font-weight:600;}
+.opt{color:var(--muted);}
+.sub{margin:14px 0 4px;font-weight:600;font-size:0.82rem;color:var(--muted);}
+.note{font-size:0.82rem; color:var(--muted); margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">API 목록</a> <span class="sep">›</span> base-service <span class="sep">›</span> <span>CompanyController</span></div>
+  <h1>CompanyController</h1>
+  <div class="route">/api/companys — 회사 Controller</div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/companys</span><span class="opname">getCompanies</span></div>
+    <p class="desc">회사 목록 조회</p>
+    <p class="sub">Query Parameters — CompanySearchParam</p>
+    <table>
+      <tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>compNm</td><td>String</td><td class="opt">선택</td><td>회사명</td></tr>
+      <tr><td>useYn</td><td>Boolean</td><td class="opt">선택</td><td>사용 여부</td></tr>
+    </table>
+    <p class="sub">Response — Flow&lt;CompanyResponse&gt;</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>compCd</td><td>Long</td><td>회사 코드</td></tr>
+      <tr><td>compNm</td><td>String</td><td>회사명</td></tr>
+      <tr><td>engCompNm / rprsNm</td><td>String?</td><td>영문 회사명 / 대표자명</td></tr>
+      <tr><td>compDivCd / compTypeCd</td><td>String?</td><td>회사구분 / 회사유형 코드</td></tr>
+      <tr><td>bzseNm / bztpNm</td><td>String?</td><td>업태명 / 업종명</td></tr>
+      <tr><td>telNo / faxNo</td><td>String?</td><td>전화번호 / 팩스번호</td></tr>
+      <tr><td>zipcd / addr1 / addr2</td><td>String?</td><td>우편번호 / 주소</td></tr>
+      <tr><td>engAddr1 / engAddr2</td><td>String?</td><td>영문 주소</td></tr>
+      <tr><td>bizrno</td><td>String?</td><td>사업자등록번호</td></tr>
+      <tr><td>compLogoImgPath / hpUrl</td><td>String?</td><td>로고 이미지 경로 / 홈페이지 URL</td></tr>
+      <tr><td>useYn</td><td>Boolean</td><td>사용 여부</td></tr>
+      <tr><td>creator / createDtime / updater / updateDtime</td><td>String / LocalDateTime</td><td>등록/수정 정보</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/companys</span><span class="opname">registerCompany</span></div>
+    <p class="desc">회사 등록 (응답 상태 201 Created)</p>
+    <p class="sub">Request Body — CompanyRegisterCommand (필드는 CompanyResponse와 동일 구성, 감사필드 제외 + useYn 필수)</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>compNm</td><td>String</td><td class="req">필수</td><td>회사명</td></tr>
+      <tr><td>engCompNm, rprsNm, compDivCd, compTypeCd, bzseNm, bztpNm, telNo, faxNo, zipcd, addr1, addr2, engAddr1, engAddr2, bizrno, compLogoImgPath, hpUrl</td><td>String?</td><td class="opt">선택</td><td>회사 상세 정보</td></tr>
+      <tr><td>useYn</td><td>Boolean</td><td class="req">필수</td><td>사용 여부</td></tr>
+    </table>
+    <p class="sub">Response — CompanyResponse</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-put">PUT</span><span class="path">/api/companys/{compCd}</span><span class="opname">updateCompany</span></div>
+    <p class="desc">회사 수정 (응답 상태 200 OK)</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>compCd</td><td>Long</td><td class="req">필수</td><td>회사 코드</td></tr></table>
+    <p class="sub">Request Body — CompanyUpdateCommand (CompanyRegisterCommand와 동일 필드)</p>
+    <p class="sub">Response — CompanyResponse</p>
+  </div>
+</div>
+</body>
+</html>

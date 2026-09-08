@@ -1,0 +1,5 @@
+app:
+  openapi:
+    server-url: https://aris-ex.gcgenome.com
+  file-download:
+    domain: https://aris.download.gcgenome.com

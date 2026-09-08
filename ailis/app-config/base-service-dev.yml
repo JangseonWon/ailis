@@ -1,0 +1,67 @@
+# Logging Configuration
+#logging:
+#  level:
+#    org.springframework.r2dbc: DEBUG
+#    io.r2dbc.postgresql: DEBUG
+#    org.jooq: DEBUG
+#    com.idrsys.ailis.base: DEBUG
+#  pattern:
+#    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+#comm-on:
+#  reactive:
+#    upload:
+#      enabled: true
+#      upload-root: upload/  # or /uploads
+#      sub-paths:
+#        NOTICE: comm/notice/
+#        CUST_CONTRACT: sales/cust_contract/
+#      uploader-type: s3
+#      s3:
+#        region: ap-northeast-2
+#        access-key: ${AWS_ACCESS_KEY:}
+#        secret-key: ${AWS_SECRET_KEY:}
+#        endpoint-url: ${AWS_S3_ENDPOINT:}
+#        bucket: ${AWS_BUCKET_NAME:}
+#        secure-bucket: ${AWS_SECURE_BUCKET_NAME:}
+spring:
+  # Kafka Configuration
+  kafka:
+    producer:
+      bootstrap-servers: ${KAFKA_ENDPOINT}
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      properties:
+        enabled: true
+        type: reactive
+        topic: ailis.event
+
+comm-on:
+  reactive:
+    upload:
+      enabled: true
+      upload-root: /mnt/uploads
+      sub-paths:
+        NOTICE: /comm/notice
+        CUST: /sales/cust
+        CUST_CONTRACT: /sales/cust_contract
+        TST_CONTENT: /tst/content
+        REQ_DOC: /LabRegInfoFile/{yyyy}/{mmdd}
+        REQ_EXCEL: /req/req_excel
+        RST_DOC: /LabRegFile/ReportPublish/{tst_cd}/{yyyy}/{mmdd}
+        LIMS_PDF : /LIMS/PDF
+        LIMS_PAGE_IMAGE : /LIMS/IMAGE/PAGE
+        LIMS_MERGED_IMAGE : /LIMS/IMAGE/MERGE
+        IMED_AGR : /I-MED_RegInfo/{reqNo}/AGR
+        IMED_REQ : /I-MED_RegInfo/{reqNo}/REQ
+        IMED_ETC : /I-MED_RegInfo/{reqNo}/ETC
+        SMS : /comm/sms/{yyyy}/{mmdd}
+      uploader-type: file
+
+# Logging Configuration
+logging:
+  level:
+    org.springframework.r2dbc: DEBUG
+    io.r2dbc.postgresql: DEBUG
+    org.jooq: DEBUG
+    com.idrsys.ailis.base: DEBUG

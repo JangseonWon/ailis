@@ -1,0 +1,103 @@
+# =============================================================================
+# 관제 에이전트 v1 — CronJob
+# =============================================================================
+#
+# 왜 Deployment 가 아니라 CronJob 인가
+#
+#   상시 HTTP 리스너(웹훅 수신)를 두려면 그 프로세스가 죽지 않게 관리해야 한다.
+#   alpine/k8s 에는 python 이 없어 nc 루프로 짜야 하는데, **조용히 죽는 상시
+#   리스너**는 이 프로젝트에서 반복해서 사고를 낸 유형이다(fluent-bit OOM 루프,
+#   ECR 갱신 cron 조용한 실패).
+#
+#   CronJob 은 실패하면 다음 주기에 다시 시도하고, 계속 실패하면 차트 기본 규칙
+#   KubeJobFailed 가 우리를 깨운다. 즉 **실패가 조용하지 않다.**
+#
+#   대가는 최대 10분 지연이다. 2026-08-18 에 6시간을 놓친 것에 비하면 무의미하다.
+#
+# 이미지는 preflight.sh 로 kubectl/jq/curl 존재를 실제로 확인한 것이다.
+# 버전을 고정한다 — kube-prometheus-stack 이 몰래 올라간 전례가 있다.
+# =============================================================================
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: ops-agent-snapshot
+  namespace: monitoring
+  labels:
+    app.kubernetes.io/name: ops-agent
+    app.kubernetes.io/part-of: ailis
+spec:
+  schedule: "*/10 * * * *"
+  # 이전 실행이 안 끝났으면 새로 띄우지 않는다. 리포트가 느릴 때 파드가 쌓이는 것을 막는다.
+  concurrencyPolicy: Forbid
+  # 시각을 놓쳤을 때 얼마나 늦게까지 실행을 허용할지. 넘으면 그 회차는 건너뛴다.
+  startingDeadlineSeconds: 300
+  # 로그가 Loki 로 가지만, 최근 몇 개는 kubectl logs 로도 바로 보게 남긴다.
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      # 실패하면 다음 주기에 다시 한다. 같은 회차에서 재시도하지 않는다 —
+      # 조회가 실패하는 상황은 보통 몇 초 뒤에도 실패한다.
+      backoffLimit: 0
+      # 리포트가 오래 걸려도 다음 주기 전에는 끝나야 한다.
+      activeDeadlineSeconds: 480
+      template:
+        metadata:
+          labels:
+            app: ops-agent            # ⚠️ Loki 라벨이 된다. 조회 키다
+            app.kubernetes.io/name: ops-agent
+        spec:
+          serviceAccountName: ops-agent
+          restartPolicy: Never
+          # 관측 노드에 붙인다. Prometheus/Loki 와 같은 노드라 네트워크가 가깝고,
+          # 앱 노드의 자원을 쓰지 않는다.
+          #
+          # ⚠️ nodeSelector 와 tolerations 는 짝이다. 하나만 있으면 파드가
+          #    오류 없이 Pending 으로 남는다. 이 레포에서 실제로 밟은 함정이다.
+          nodeSelector:
+            node-role: monitoring
+          tolerations:
+            - key: dedicated
+              operator: Equal
+              value: monitoring
+              effect: NoSchedule
+          containers:
+            - name: agent
+              image: alpine/k8s:1.31.1
+              imagePullPolicy: IfNotPresent
+              command: ["bash", "/opt/agent/snapshot.sh"]
+              env:
+                # 리포트 스크립트가 in-cluster 를 자동 판정하지만, 명시해두면
+                # 나중에 서비스 이름이 바뀌었을 때 여기만 고치면 된다.
+                - name: PROM_URL
+                  value: "http://kube-prometheus-stack-prometheus.monitoring.svc:9090"
+                - name: LOKI_URL
+                  value: "http://loki.monitoring.svc:3100"
+                - name: REPORT
+                  value: "/opt/agent/04-incident-report.sh"
+              volumeMounts:
+                - name: scripts
+                  mountPath: /opt/agent
+              # 관측 도구가 앱 노드 자원을 위협하지 않게 상한을 둔다.
+              # ⚠️ 2026-08-18 에 fluent-bit 이 128Mi 상한에 걸려 OOM 루프에 빠졌다.
+              #    여기는 짧게 돌고 끝나는 잡이라 여유를 둔다. jq 가 파드 108개
+              #    JSON 을 다루므로 메모리를 꽤 쓴다.
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 128Mi
+                limits:
+                  cpu: 500m
+                  memory: 512Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: false   # jq/curl 이 임시파일을 쓴다
+                runAsNonRoot: false             # alpine/k8s 기본 사용자가 root 다
+                capabilities:
+                  drop: ["ALL"]
+          volumes:
+            - name: scripts
+              configMap:
+                name: ops-agent-scripts
+                defaultMode: 0755

@@ -1,0 +1,79 @@
+server:
+  port: 8340
+
+spring:
+  # R2DBC Configuration for Master/Slave setup
+  r2dbc:
+    master:
+      url: r2dbc:postgresql://${MASTER_DB_ENDPOINT:localhost}/${DB_NAME:ailis}?currentSchema=tst_scm
+      username: ${DB_USERNAME}
+      password: ${DB_PASSWORD}
+      pool:
+        initial-size: 5
+        max-size: 20
+        max-idle-time: 30m
+        validation-query: SELECT 1
+
+  # jOOQ Configuration
+  jooq:
+    sql-dialect: postgres
+
+# Custom Database Configuration
+database:
+  master:
+    enabled: true
+  slave:
+    enabled: false
+  read-only-routing: false
+
+
+comm-on:
+  reactive:
+    excel:
+      enabled: true
+    webflux-config:
+      enabled: true
+    exception-handler:
+      enabled: true
+
+# LIMS 의뢰서/동의서 문서 저장소 (Gaia Cluster Object Storage, Ceph RGW)
+#
+# 의뢰서/동의서 보관 주체가 LIMS(S3)로 넘어갔다. ARIS 는 파일을 복제하지 않고
+# tst_scm.rbs_tst_doc 매핑만 보관하며, 조회 시 이 저장소를 프록시한다.
+#
+# 자격증명은 절대 이 파일에 평문으로 넣지 않는다. k8s Secret 을 환경변수로 주입한다.
+# 우리는 GetObject / HeadObject 만 쓰므로 읽기 전용 키를 사용한다.
+app:
+  doc-storage:
+    endpoint: ${DOC_S3_ENDPOINT:https://s3.apps.gcgenome.com}
+    # Ceph RGW 는 region 을 검증하지 않는다(실측 확인). 다른 서비스 설정과 통일만 맞춘다.
+    region: ${DOC_S3_REGION:ap-northeast-2}
+    access-key: ${DOC_S3_ACCESS_KEY:}
+    secret-key: ${DOC_S3_SECRET_KEY:}
+    bucket: ${DOC_S3_BUCKET:lims-bucket-7a3dffac-7dbe-4532-b594-a852887378f3}
+    # 임의 버킷을 등록해 이 서비스를 다른 버킷의 프록시로 쓰는 것을 막는다.
+    # 비워두면 위 bucket 하나만 허용한다.
+    allowed-buckets:
+      - ${DOC_S3_BUCKET:lims-bucket-7a3dffac-7dbe-4532-b594-a852887378f3}
+    # 뷰어가 "PDF 안의 스캔 JPEG 추출"을 전제한다. 예상 밖 포맷은 미리 거부한다.
+    # 실측상 LIMS 는 pdf 만 올리지만 이미지 직접 업로드도 대비해 함께 허용한다.
+    allowed-extensions:
+      - pdf
+      - jpg
+      - jpeg
+      - png
+    # 이미지 추출은 전체 바이트를 힙에 올린다. A4 스캔 1장이 600KB 내외라 30MB 면 충분하다.
+    max-object-size-bytes: 31457280
+    api-call-timeout-seconds: 20
+    path-style-access: true
+
+# 추후 통합예정, 사이드이펙트 측정이안되어 일단 각각 yml 분리 , 20260826 WJS
+labs:
+  api:
+    url: https://api-genome.nlis.gclabs.net/v1/GenomeRequest
+    id: cej14x9bdxp5mpESxs+Bt7nFfP2dLsS3iUDolYs65MRLFtfTUKatS6omN6dZgBLVrllyaau6vtOBj3xesVPJMNyzQPbgSWkEiO7D9Fa8gdMFXj0MeFQ/lP437rptD4DBnvLuz4FHTQ919fKNYcIgIVFkNWTBSJRDqwB1+gjPBfk=
+    pwd: NBV6xZCLzHGyjWegitzTAOGBsR3N3QlQytkUwYl79SlQJlK6OfZG9p76k0uKGdFTgf9dAKhVfJVAYCSWDQFoppHrbnTD/7xZlG8A3Ku/p5tAVpPVPIK/IGyvPa07y2oL3/OF48mVHC0uK613JF8Bg3sI8X1BVetFOz7/N1Y8g9c=
+  genome-api:
+    url: https://api-genome.nlis.gclabs.net/V2
+    id: cej14x9bdxp5mpESxs+Bt7nFfP2dLsS3iUDolYs65MRLFtfTUKatS6omN6dZgBLVrllyaau6vtOBj3xesVPJMNyzQPbgSWkEiO7D9Fa8gdMFXj0MeFQ/lP437rptD4DBnvLuz4FHTQ919fKNYcIgIVFkNWTBSJRDqwB1+gjPBfk=
+    pwd: NBV6xZCLzHGyjWegitzTAOGBsR3N3QlQytkUwYl79SlQJlK6OfZG9p76k0uKGdFTgf9dAKhVfJVAYCSWDQFoppHrbnTD/7xZlG8A3Ku/p5tAVpPVPIK/IGyvPa07y2oL3/OF48mVHC0uK613JF8Bg3sI8X1BVetFOz7/N1Y8g9c=

@@ -1,0 +1,67 @@
+{
+  "title": "검사편람조회",
+  "tab": {
+    "testCode": "검사코드",
+    "gene": "유전자"
+  },
+  "search": {
+    "category": "분류",
+    "largeCatePlaceholder": "대분류",
+    "mediumCatePlaceholder": "중분류",
+    "testName": "검사명",
+    "testNamePlaceholder": "검사명을 입력해주세요",
+    "geneName": "유전자명",
+    "geneNamePlaceholder": "유전자명을 입력해주세요"
+  },
+  "list": {
+    "testCode": "검사코드",
+    "insuranceCode": "보험코드",
+    "testName": "검사명",
+    "testDay": "검사일",
+    "turnaround": "소요일",
+    "sectionTitle": "검사항목",
+    "noData": "데이터가 없습니다",
+    "loadMore": "더보기"
+  },
+  "gene": {
+    "name": "유전자명",
+    "sectionTitle": "유전자명",
+    "alias": "Alias",
+    "relatedDisease": "연관질환",
+    "relatedTests": "연관검사"
+  },
+  "detail": {
+    "testCode": "검사코드",
+    "testMethod": "검사방법",
+    "testDay": "검사일",
+    "turnaround": "소요일",
+    "testFee": "검사수가",
+    "testFeeValue": "문의요망",
+    "won": "원",
+    "insuranceCode": "보험코드",
+    "classNo": "분류번호",
+    "collectionAmount": "채취량",
+    "specimenStorage": "검체보관",
+    "stability": "안정성",
+    "caution": "주의사항",
+    "specimenInfo": "검체정보",
+    "clinicalSignificance": "임상적의의",
+    "notes": "참고사항",
+    "testGene": "검사유전자",
+    "expand": "더 보기",
+    "collapse": "접기",
+    "geneLoadWarning": "* 유전자 항목이 많을 경우 기기 사양에 따라 더보기 열람이 지연될 수 있습니다.",
+    "requiredDocs": "필수서류",
+    "downloadAll": "전체 다운로드",
+    "pdfFilename": "GC_지놈_{{testName}}_검사항목",
+    "downloading": "Downloading..."
+  },
+  "noData": "검사명을 선택 해 주세요",
+  "orgTab": {
+    "genome": "GC지놈",
+    "labs": "GC녹십자의료재단"
+  },
+  "filter": {
+    "all": "전체"
+  }
+}

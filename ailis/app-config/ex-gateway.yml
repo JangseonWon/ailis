@@ -1,0 +1,62 @@
+server:
+  port: 8100
+  forward-headers-strategy: native
+
+spring:
+  threads:
+    virtual:
+      enabled: true
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /api-docs
+  swagger-ui:
+    enabled: true
+    path: /doc/swagger-ui-custom.html
+
+# Management endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        # 이 목록은 application.yml의 전역 설정(health,info,prometheus)을 병합이 아니라 통째로 덮어쓴다.
+        # prometheus를 빼면 micrometer 의존성을 넣어도 /actuator/prometheus가 404가 된다.
+        # metrics는 JSON이라 Prometheus가 못 읽지만, 수동 디버깅용으로 쓰일 수 있어 남겨둔다.
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when_authorized
+
+comm-on:
+  reactive:
+    upload:
+      enabled: true
+      upload-root: /mnt/uploads
+      sub-paths:
+        NOTICE: /biresultfile/{yyyy}/{mmdd}
+      uploader-type: file
+
+sftp:
+  bi:
+    host: ${SFTP_BI_HOST}
+    port: ${SFTP_BI_PORT:21029}
+    username: ${SFTP_BI_USERNAME}
+    password: ${SFTP_BI_PASSWORD}
+    base-path: ${SFTP_BI_BASE_PATH:/biresultfile}
+
+lims:
+  bypass-mode: false    # return 200
+  migration-mode: true  # 상태검증 skip
+
+gcgn:
+  test-url: ${GCGN_TEST_URL}
+  account-id: admin
+  account-pwd: "!1234"
+  rsa-modulus: yR51en2VCQcWJoP8YADigQIN9PQBhyRXNcdVOrnyHu3hk6FCCPqxpjUO9i/lKCaoHnASXT9mBq2L//4Yua82UFAQDd0LLk1dEpLPCH7f+OuX6oMujdFckRsLLMU8L60qcOYXBI0XXVGITEbUStHuBwtaT1n47i/LUdUppidNeVU=
+ #  rsa-modulus(문서값) : yR51en2VCQcWJoP8YADigQlN9PQBhyRXNcdVOrnyHu3hk6FCCPqxpjUO9i/IKCaoHnASXT9mBq2L//4Yua82UFAQDd0LLk1dEpLPCH7f+OuX6oMujdFckRsLLMU8L60qcOYXBl0XXVGITEbUStHuBwtaT1n47i/LUdUppidNeVU=
+  rsa-exponent: AQAB
+  debug-log: true
+
+
+

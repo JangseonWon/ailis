@@ -1,0 +1,18 @@
+spring:
+  kafka:
+    producer:
+      bootstrap-servers: ${KAFKA_ENDPOINT}
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      properties:
+        enabled: true
+        type: reactive
+        topic: ailis-prod.event
+
+# Server (cluster) - 권장
+redis:
+  mode: "cluster"
+  passwd: ${REDIS_PWD}
+  clusters:
+    - host: ${REDIS_CLUSTER_SERVER}
+      port: ${REDIS_CLUSTER_PORT:6379}

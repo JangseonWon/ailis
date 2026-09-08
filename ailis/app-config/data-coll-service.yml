@@ -1,0 +1,78 @@
+server:
+  port: 8400
+
+spring:
+  # Spring Cloud Kubernetes Leader Election 설정
+  cloud:
+    kubernetes:
+      enabled: true
+      # Service Discovery 비활성화
+      discovery:
+        enabled: false
+      # Leader Election만 활성화
+      leader:
+        enabled: true
+        role: data-coll-batch-leader
+        namespace: ${NAMESPACE:default}
+        auto-startup: true
+        config-map-name: data-coll-leader  # Leader election용 ConfigMap 이름
+
+
+datasource:
+  databases:
+    base:
+      master:
+        url: r2dbc:postgresql://${MASTER_DB_ENDPOINT:localhost}/${DB_NAME:ailis}?currentSchema=base_scm
+        username: ${DB_USERNAME}
+        password: ${DB_PASSWORD}
+        pool:
+          initial-size: 3
+          max-size: 20
+          max-idle-time: 30m
+          validation-query: SELECT 1
+    sales:
+      master:
+        url: r2dbc:postgresql://${MASTER_DB_ENDPOINT:localhost}/${DB_NAME:ailis}?currentSchema=sales_scm
+        username: ${DB_USERNAME}
+        password: ${DB_PASSWORD}
+        pool:
+          initial-size: 3
+          max-size: 20
+          max-idle-time: 30m
+          validation-query: SELECT 1
+    tst:
+      master:
+        url: r2dbc:postgresql://${MASTER_DB_ENDPOINT:localhost}/${DB_NAME:ailis}?currentSchema=tst_scm
+        username: ${DB_USERNAME}
+        password: ${DB_PASSWORD}
+        pool:
+          initial-size: 3
+          max-size: 20
+          max-idle-time: 30m
+          validation-query: SELECT 1
+
+# Custom Database Configuration
+database:
+  master:
+    enabled: true
+  slave:
+    enabled: false
+  read-only-routing: false
+
+hira:
+  api:
+    url:
+      hosp-basis: ${HIRA_HOSP_BASIS_URL:}
+      dgsbjt-info: ${HIRA_DGSBJT_INFO_URL:}
+      med-oft-info: ${HIRA_MED_OFT_INFO_URL:}
+      close-at-info: ${HIRA_CLOSE_AT_INFO_URL:}
+    service-key: ${HIRA_SERVICE_KEY:}
+
+exim:
+  api:
+    url: https://oapi.koreaexim.go.kr/site/program/financial/exchangeJSON
+    key: ${EXIM_API_KEY:}
+
+lims:
+  api:
+    url: ${LIMS_API_URL:}

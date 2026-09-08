@@ -1,0 +1,107 @@
+### LIMS 결과 API 테스트
+### 변수 설정
+@tstReqDtNo = 202607237200011
+@tstCd = OT036
+@limsApiKey = QkVBQkFBNjUtNjFGRC00RUFDLTgxRTktODA2Qzc5MjAxMjM2
+@transmissionId = 0002B832-9EFA-4AC1-8BF0-0B2FB0726213
+@attachedFileId = e7b03294-ca6b-4520-a577-f586ee6def9d
+
+###
+### 0. 현재 상태 조회
+GET {{baseUrl}}/api/lims/items/{{tstReqDtNo}}/{{tstCd}}/status
+    Authorization: Bearer {{limsApiKey}}
+
+###
+### 1. 결과 조회
+GET {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}
+Authorization: Bearer {{limsApiKey}}
+
+###
+### 2. PDF 업로드
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/pdf
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050.pdf"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050.pdf
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary
+###
+### 4. 통이미지 업로드
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/merged-image
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_0.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_0.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 5. 결과단문텍스트
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/result-text
+Authorization: Bearer {{limsApiKey}}
+Content-Type: application/json
+
+{"rstShort":"◆ 지놈헬스 남성암(5A) 분석 리포트\n\n■ 종합 결과\n\n폐암: 일반관리\n간암: 일반관리\n위암: 일반관리\n전립선암: 관심관리\n대장암: 일반관리\n\n검사자: 김경미 / 보고자, 검토자: 설창안, 이청화","rstTxt":"◆ 지놈헬스 남성암(5A) 분석 리포트\n\n■ 종합 결과\n\n폐암: 일반관리\n간암: 일반관리\n위암: 일반관리\n전립선암: 관심관리\n대장암: 일반관리\n\n검사자: 김경미 / 보고자, 검토자: 설창안, 이청화","subResults":[]}
+
+###
+### 5-2. 결과 텍스트 (subResults 없음)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/result-text
+Authorization: Bearer {{limsApiKey}}
+Content-Type: application/json
+
+{
+  "rstShort": "테스트데이터",
+  "rstTxt": "123"
+}
+
+###
+### 6. 상태 변경
+PATCH {{baseUrl}}/api/lims/items/{{tstReqDtNo}}/{{tstCd}}/status
+Authorization: Bearer {{limsApiKey}}
+Content-Type: application/json
+
+{
+  "statusCd": "RQST_A"
+}
+
+###
+### 7. 전송파일 삭제 (기존 파일 + report 삭제)
+### - > 삭제는 최신 기준으로 전송한 기록을 삭제하며 _hst에 이력 생성 ,
+DELETE {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}
+Authorization: Bearer {{limsApiKey}}
+Content-Type: application/json
+
+###
+### 8. 첨부파일 다운로드 [ byte(stream) ]
+GET {{baseUrl}}/api/lims/files/{{attachedFileId}}/download
+Authorization: Bearer {{limsApiKey}}
+
+###
+### 9. Labs 결과 재전송 (GCLabs Genome API 재호출)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/resend
+Authorization: Bearer {{limsApiKey}}
+
+
+###
+### 10. 리샘플(검체 재채취) 요청 등록 (같은 키로 재전송하면 덮어씀)
+PUT {{baseUrl}}/api/lims/items/{{tstReqDtNo}}/{{tstCd}}/resample
+Authorization: Bearer {{limsApiKey}}
+Content-Type: application/json
+
+{
+  "resampleCd": "RSMP_DF",
+  "resampleReqDtime": "2026-09-03T10:00:00",
+  "memo": "검체 용혈"
+}

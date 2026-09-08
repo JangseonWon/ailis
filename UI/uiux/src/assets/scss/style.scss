@@ -1,0 +1,19 @@
+@use 'fonts';
+@use 'reset';
+@use 'custom';
+
+@layer tailwind-base, tailwind-utilities;
+
+@layer tailwind-base {
+  @tailwind base;
+}
+
+@layer tailwind-utilities {
+  @tailwind components;
+  @tailwind utilities;
+}
+
+body {
+  font-family: 'Pretendard', sans-serif;
+  @apply text-gray-40 font-semibold;
+}

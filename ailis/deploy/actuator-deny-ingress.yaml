@@ -1,0 +1,202 @@
+# =============================================================================
+# /actuator 외부 접근 차단
+# =============================================================================
+#
+# 왜 필요한가
+#
+#   게이트웨이의 /actuator/prometheus 를 Spring Security permitAll 로 열었다.
+#   그러지 않으면 anyExchange().authenticated() 에 걸려 401 이 되고 게이트웨이
+#   지표가 전혀 수집되지 않는다(2026-08-13 부터 미해결이던 문제).
+#
+#   그런데 인그레스가 path: / Prefix 로 모든 경로를 게이트웨이로 보낸다.
+#   즉 permitAll 만 하면 사내망 어디서나 아래가 열린다.
+#
+#       https://aris-boapi.gcgenome.com/actuator/prometheus
+#
+#   Prometheus 는 파드 IP 를 직접 스크랩하므로 인그레스를 지나지 않는다.
+#   따라서 인그레스 경로만 막으면 스크랩은 되고 외부 접근은 차단된다.
+#
+# ── 왜 server-snippet 을 쓰지 않는가 ─────────────────────────────────────────
+#
+# 원래 계획은 nginx.ingress.kubernetes.io/server-snippet 으로 return 404 였다.
+# 쓸 수 없다.
+#
+#   ingress-nginx v1.15.0 (2026-08-18 확인)
+#   allow-snippet-annotations 가 1.9 부터 기본 false 다. ConfigMap
+#   ingress-nginx-controller 에 해당 설정이 없으므로 기본값을 따르고 있다.
+#
+#   그리고 켜는 것 자체가 보안 후퇴다. CVE-2023-5043 / CVE-2023-5044 때문에
+#   기본값이 false 로 바뀐 것이다. actuator 하나 가리려고 클러스터 전체 인그레스
+#   보안을 약화시키는 것은 손익이 맞지 않는다.
+#
+# ── 왜 기존 인그레스 파일을 고치지 않는가 ───────────────────────────────────
+#
+# ailis-dev-ingress.yaml / ailis-prod-ingress.yaml 에는
+# nginx.ingress.kubernetes.io/rewrite-target: / 가 인그레스 단위로 걸려 있다.
+# 그 파일에 경로를 추가하면 같은 어노테이션을 물려받아 rewrite 동작이 섞인다.
+# 지금 잘 돌고 있는 라우팅을 건드릴 위험이 있어서 별도 리소스로 분리했다.
+#
+# ingress-nginx 는 같은 host 에 대해 여러 Ingress 를 병합하고, 더 구체적인
+# 경로를 우선한다. /actuator 는 / 보다 구체적이므로 이 규칙이 이긴다.
+#
+# ── 차단 방식: 엔드포인트가 없는 Service ────────────────────────────────────
+#
+# selector 가 아무 파드에도 맞지 않는 Service 를 백엔드로 둔다. 엔드포인트가
+# 없으므로 ingress-nginx 가 503 을 반환한다.
+#
+# ⚠️ 503 은 404 와 달리 "경로가 존재한다" 는 사실을 알려준다. 그 대가를 알고
+#    선택했다. snippet 없이 고정 응답 코드를 내는 방법이 없고, 뒤에 있는 것이
+#    자격증명 없는 지표라 정보 노출의 실익이 작다.
+#
+# ⚠️ 이 파일과 게이트웨이의 permitAll 은 짝이다. 한쪽만 있으면 안 된다.
+#    이 Ingress 가 지워지면 조용히 열린다. 보안 경계가 두 곳으로 쪼개진 것이
+#    이 방식의 약점이다.
+#
+#    구조적으로 더 나은 대안은 management.server.port 를 분리해 인그레스가
+#    라우팅하지 않는 포트로 옮기는 것이다. 그러면 이 파일이 불필요해진다.
+#    다만 probe 포트를 함께 옮겨야 하고, WebFlux 에서 management 컨텍스트에
+#    SecurityWebFilterChain 이 적용되는지 확인되지 않아 지금은 택하지 않았다.
+#    나중에 검증하고 전환하면 이 파일을 삭제하면 된다.
+#
+# ── 적용 ────────────────────────────────────────────────────────────────────
+#
+#   kubectl apply -f actuator-deny-ingress.yaml
+#
+#   검증 (게이트웨이 재배포 후에 해야 의미가 있다)
+#     # 외부 경로 -> 503 이어야 한다
+#     curl -s -o /dev/null -w "%{http_code}\n" https://dev-aris-boapi.gcgenome.com/actuator/prometheus
+#     # 파드 직접 -> 200 이어야 한다
+#     kubectl -n ailis-dev exec deploy/bo-gateway-blue-deployment -- \
+#       sh -c 'curl -s -o /dev/null -w "%{http_code}\n" localhost:8001/actuator/prometheus'
+#     # 기존 API 가 멀쩡한지 (이게 깨지면 즉시 이 파일을 삭제할 것)
+#     curl -s -o /dev/null -w "%{http_code}\n" https://dev-aris-boapi.gcgenome.com/api/...
+#
+# =============================================================================
+---
+# 엔드포인트가 생기지 않는 Service. selector 가 존재하지 않는 라벨을 가리킨다.
+apiVersion: v1
+kind: Service
+metadata:
+  name: actuator-deny
+  namespace: ailis-dev
+  labels:
+    app.kubernetes.io/part-of: ailis
+    app.kubernetes.io/component: security-deny
+spec:
+  # ⚠️ 이 라벨은 어떤 파드에도 붙어 있지 않다. 의도한 것이다.
+  #    누군가 실수로 이 라벨을 파드에 붙이면 차단이 풀린다. 붙이지 말 것.
+  selector:
+    ailis.io/never-match: "actuator-deny"
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ailis-dev-actuator-deny
+  namespace: ailis-dev
+  labels:
+    app.kubernetes.io/part-of: ailis
+  # ⚠️ rewrite-target 을 일부러 넣지 않는다. 기존 인그레스와 분리한 이유가 그것이다.
+  annotations: {}
+spec:
+  ingressClassName: nginx
+  rules:
+    # BO 게이트웨이
+    - host: dev-aris-boapi.gcgenome.com
+      http:
+        paths:
+          - path: /actuator
+            pathType: Prefix
+            backend:
+              service:
+                name: actuator-deny
+                port:
+                  number: 8080
+    # FO 게이트웨이
+    - host: dev-aris-foapi.gcgenome.com
+      http:
+        paths:
+          - path: /actuator
+            pathType: Prefix
+            backend:
+              service:
+                name: actuator-deny
+                port:
+                  number: 8080
+    # EX 게이트웨이
+    #
+    # ex-gateway 는 ReactiveSecurityConfig 가 없어서 401 이 아니라 404 였다.
+    # 즉 permitAll 을 넣을 대상이 아니다. 그래도 여기에 포함한다 —
+    # actuator 가 열려 있는 서비스에 인그레스로 접근하는 경로를 남길 이유가 없고,
+    # 나중에 Security 가 추가되면 그때 또 잊지 않게 지금 막아둔다.
+    - host: dev-aris-ex.gcgenome.com
+      http:
+        paths:
+          - path: /actuator
+            pathType: Prefix
+            backend:
+              service:
+                name: actuator-deny
+                port:
+                  number: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: actuator-deny
+  namespace: ailis-prod
+  labels:
+    app.kubernetes.io/part-of: ailis
+    app.kubernetes.io/component: security-deny
+spec:
+  selector:
+    ailis.io/never-match: "actuator-deny"
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ailis-prod-actuator-deny
+  namespace: ailis-prod
+  labels:
+    app.kubernetes.io/part-of: ailis
+  annotations: {}
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: aris-boapi.gcgenome.com
+      http:
+        paths:
+          - path: /actuator
+            pathType: Prefix
+            backend:
+              service:
+                name: actuator-deny
+                port:
+                  number: 8080
+    - host: aris-foapi.gcgenome.com
+      http:
+        paths:
+          - path: /actuator
+            pathType: Prefix
+            backend:
+              service:
+                name: actuator-deny
+                port:
+                  number: 8080
+    - host: aris-ex.gcgenome.com
+      http:
+        paths:
+          - path: /actuator
+            pathType: Prefix
+            backend:
+              service:
+                name: actuator-deny
+                port:
+                  number: 8080

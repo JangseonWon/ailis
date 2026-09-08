@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>BillingController · Backend API 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; --accent-soft:#e6f3f2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; --accent-soft:#16302d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 6px; font-size:1.5rem; }
+.route { font-family:ui-monospace,Consolas,monospace; font-size:0.95rem; color:var(--accent); margin-bottom:18px; }
+.badge { font-size:0.7rem; background:var(--accent-soft); color:var(--accent); padding:1px 6px; border-radius:4px; margin-left:8px; vertical-align:middle; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; margin:6px 0 0; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:4px; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+.m { display:inline-block; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:4px; color:#fff; margin-right:8px; vertical-align:middle; }
+.m-get{background:#2f855a} .m-post{background:#2b6cb0} .m-put{background:#b7791f} .m-delete{background:#c53030} .m-patch{background:#0f6e6e}
+.path{font-family:ui-monospace,Consolas,monospace; font-size:0.92rem; vertical-align:middle;}
+.opname{float:right; color:var(--muted); font-size:0.8rem;}
+.req{color:#c53030; font-weight:600;}
+.opt{color:var(--muted);}
+.sub{margin:14px 0 4px;font-weight:600;font-size:0.82rem;color:var(--muted);}
+.note{font-size:0.82rem; color:var(--muted); margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">API 목록</a> <span class="sep">›</span> sales-service <span class="sep">›</span> <span>BillingController</span></div>
+  <h1>BillingController</h1>
+  <div class="route">/api/billing — 청구 관리 API (Billing)</div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/billing/demands</span><span class="opname">createDemand</span></div>
+    <p class="desc">청구서 생성 — 미청구 건을 마감하여 청구서 생성 (응답 상태 201 Created)</p>
+    <p class="sub">Request Body — CreateDemandCommand</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>custCd</td><td>String</td><td class="req">필수</td><td>고객코드</td></tr>
+      <tr><td>demandDt / demandStartDt / demandEndDt</td><td>LocalDate</td><td class="req">필수</td><td>청구일자/시작일/종료일(기준일)</td></tr>
+      <tr><td>stndPrice / demandCharge / supval / addtax</td><td>BigDecimal</td><td class="req">필수</td><td>청구수가/기준가/공급가액/부가세액</td></tr>
+      <tr><td>dscntRate</td><td>BigDecimal</td><td class="opt">선택 (기본 0)</td><td>할인율</td></tr>
+      <tr><td>exrtId</td><td>Long?</td><td class="opt">선택</td><td>환율 ID</td></tr>
+      <tr><td>stndExrt / insurePrice</td><td>BigDecimal?</td><td class="opt">선택</td><td>기준환율/보험가</td></tr>
+      <tr><td>sapCustCd / invcRecpEmailAddr / demandMemo / demandType / crcyCd</td><td>String?</td><td class="opt">선택</td><td>SAP고객코드/청구서수신이메일/메모/청구유형/통화코드</td></tr>
+      <tr><td>frgnCrcyAmt</td><td>BigDecimal?</td><td class="opt">선택</td><td>해외통화 금액</td></tr>
+    </table>
+    <p class="sub">Response — CreateDemandResponse (demandId, custCd, demandDt, demandCharge, colledgerId, createdRequestCount)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-delete">DELETE</span><span class="path">/api/billing/demands/{demandId}</span><span class="opname">cancelDemand</span></div>
+    <p class="desc">청구서 취소 — 청구 마감 취소 (매출전표 생성 전에만 가능)</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>demandId</td><td>String</td><td class="req">필수</td><td>청구 ID</td></tr></table>
+    <p class="sub">Response — CancelDemandResponse (demandId, cancelled, releasedRequestCount)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/billing/demands/sales-statements/batch</span><span class="opname">sendSalesStatementBatch</span></div>
+    <p class="desc">매출전표 배치 생성 — 선택한 청구 건을 1회 RFC 호출로 일괄 ERP 전송</p>
+    <p class="sub">Request Body — SendSalesStatementBatchCommand</p>
+    <table><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>demandIds</td><td>List&lt;String&gt;</td><td class="req">필수</td><td>청구 ID 목록</td></tr></table>
+    <p class="sub">Response — SendSalesStatementBatchResponse (sentCount, results: List&lt;SendSalesStatementBatchResult&gt;{demandId, sent, slstmtNo?, message})</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/billing/demands</span><span class="opname">getDemandList</span></div>
+    <p class="desc">청구 리스트 조회 — 전체 청구 리스트 조회 (국내+해외)</p>
+    <p class="sub">Query Parameters — DemandBaseSearchParam</p>
+    <table>
+      <tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>clcdYn</td><td>CLCD (CLCD_Y: 마감완료 / CLCD_N: 마감전)</td><td class="req">필수</td><td>마감여부</td></tr>
+      <tr><td>startDt / endDt</td><td>LocalDate</td><td class="req">필수</td><td>조회 기간</td></tr>
+      <tr><td>custCd / branchCd</td><td>String?</td><td class="opt">선택</td><td>고객코드/지점코드</td></tr>
+    </table>
+    <p class="sub">Response — Flow&lt;DemandResponse&gt;</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>demandId</td><td>String?</td><td>청구 ID</td></tr>
+      <tr><td>custCd / custNm / branchNm</td><td>String / String? / String?</td><td>고객코드/명/지점명</td></tr>
+      <tr><td>demandDt / demandStartDt / demandEndDt</td><td>LocalDate</td><td>청구일/시작일/종료일</td></tr>
+      <tr><td>demandCreatorEmpNo / demandCreateDtime</td><td>String? / LocalDateTime</td><td>청구생성자/생성일시</td></tr>
+      <tr><td>stndPrice / supval / addtax / demandCharge / dscntRate</td><td>BigDecimal / BigDecimal?</td><td>기준가/공급가액/부가세/청구수가/할인율</td></tr>
+      <tr><td>slstmtNo / slstmtSendDt</td><td>String? / LocalDate?</td><td>전표번호/전송일</td></tr>
+      <tr><td>billPublYn</td><td>Boolean</td><td>계산서발행여부</td></tr>
+      <tr><td>invcRecpEmailAddr / bzoffiCd / sapCustCd / demandMemo</td><td>String?</td><td>인보이스이메일/영업소/ERP코드/메모</td></tr>
+      <tr><td>creator / createDtime</td><td>String / LocalDateTime</td><td>등록 정보</td></tr>
+      <tr><td>colledgerId / createdRequestCount</td><td>String? / Int?</td><td>수금원장 ID/생성된 의뢰건수</td></tr>
+      <tr><td>crcyCd / crcyCdNm / frgnCrcyAmt / tstReqDivCd / demandType</td><td>String? / BigDecimal?</td><td>통화/해외청구금액/의뢰구분/청구유형</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/billing/demands/domestic</span><span class="opname">getDemandListDomestic</span></div>
+    <p class="desc">국내 청구 리스트 조회 — 국내 거래처 청구 리스트 조회 (frgnAcctYn=false 고정)</p>
+    <p class="sub">Query Parameters — DemandBaseSearchParam (위와 동일)</p>
+    <p class="sub">Response — Flow&lt;DemandResponse&gt;</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/billing/demands/foreign</span><span class="opname">getDemandListForeign</span></div>
+    <p class="desc">해외 청구 리스트 조회 — 해외 거래처 청구 리스트 조회 (frgnAcctYn=true 고정)</p>
+    <p class="sub">Query Parameters — DemandBaseSearchParam (위와 동일)</p>
+    <p class="sub">Response — Flow&lt;DemandResponse&gt;</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/billing/demands/recalculate</span><span class="opname">recalculateBillingDemands</span></div>
+    <p class="desc">청구수가 재마감 — 검색 기간 CLCD_Y 의뢰 기준으로 sbl_demand 재산출 (tst-item 미변경)</p>
+    <p class="sub">Request Body — RecalculateBillingCommand</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>startDt / endDt</td><td>LocalDate</td><td class="req">필수</td><td>재계산 대상 기간</td></tr>
+      <tr><td>bzoffiCd</td><td>String?</td><td class="opt">선택</td><td>영업소 코드</td></tr>
+    </table>
+    <p class="sub">Response — RecalculateBillingResponse (insertedCount, updatedCount, deletedCount)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/billing/requests</span><span class="opname">getBillingRequests</span></div>
+    <p class="desc">의뢰내역 조회 — 청구 대상 의뢰내역 조회 (미청구 건의 원본 데이터)</p>
+    <p class="sub">Query Parameters — BillingRequestSearchParam</p>
+    <table>
+      <tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>custCd</td><td>String</td><td class="req">필수</td><td>고객코드(=직접거래처코드)</td></tr>
+      <tr><td>startDt / endDt</td><td>LocalDate</td><td class="req">필수</td><td>의뢰 시작/종료일</td></tr>
+      <tr><td>demandId</td><td>String?</td><td class="opt">선택</td><td>청구 ID (특정 청구건 의뢰내역 조회 시)</td></tr>
+      <tr><td>closingCd</td><td>String?</td><td class="opt">선택</td><td>마감코드 (CLCD_Y/CLCD_N)</td></tr>
+      <tr><td>tstReqDivCd</td><td>String?</td><td class="opt">선택</td><td>의뢰구분코드 (RQDV_PR/RQDV_NR)</td></tr>
+      <tr><td>crcyCd</td><td>String?</td><td class="opt">선택</td><td>통화코드</td></tr>
+      <tr><td>frgnAcctYn</td><td>Boolean</td><td class="opt">선택 (기본 false)</td><td>해외거래처 여부</td></tr>
+    </table>
+    <p class="sub">Response — Flow&lt;BillingRequestResponse&gt;</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>tstItemId</td><td>String?</td><td>검사항목 ID</td></tr>
+      <tr><td>tstReqDt / tstReqNo / tstReqDivCd</td><td>LocalDate / String / String</td><td>의뢰일자/번호/구분</td></tr>
+      <tr><td>custCd / custNm / patNm / hospChartNo</td><td>String? / String? / String? / String?</td><td>고객코드/명/환자명/차트번호</td></tr>
+      <tr><td>tstMediumCateCd / tstCd / tstNm</td><td>String? / String / String?</td><td>카테고리/검사코드/명</td></tr>
+      <tr><td>stndPrice / supval / addTax / demandCharge</td><td>BigDecimal</td><td>기준가/공급가액/부가세/청구수가</td></tr>
+      <tr><td>crcyCd / exrtPrice</td><td>String? / BigDecimal?</td><td>통화코드/적용환율</td></tr>
+      <tr><td>closingCd / closingSupval / closingAddtax / closingSpecialCharge</td><td>String? / BigDecimal?</td><td>마감코드/마감 공급가·부가세·특별수가</td></tr>
+      <tr><td>discountRate</td><td>BigDecimal?</td><td>할인율</td></tr>
+      <tr><td>creator / createDtime / closingMemo</td><td>String / LocalDateTime / String?</td><td>등록자/등록일시/마감메모</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-patch">PATCH</span><span class="path">/api/billing/demands/{demandId}/memo</span><span class="opname">updateDemandMemo</span></div>
+    <p class="desc">청구 메모 수정 — 마감된 청구 건의 메모를 수정</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>demandId</td><td>String</td><td class="req">필수</td><td>청구 ID</td></tr></table>
+    <p class="sub">Request Body — UpdateDemandMemoCommand</p>
+    <table><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>demandMemo</td><td>String?</td><td class="opt">선택</td><td>청구 메모</td></tr></table>
+    <p class="sub">Response — UpdateDemandMemoResponse (demandId, demandMemo)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/billing/demands/domestic/excel</span><span class="opname">downloadDomesticDemandExcel</span></div>
+    <p class="desc">국내 청구리스트 Excel 다운로드 — <strong>바이너리 스트림 응답</strong> (JSON 아님)</p>
+    <p class="sub">Query Parameters — DemandBaseSearchParam (hidden, 위와 동일)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/billing/demands/foreign/excel</span><span class="opname">downloadForeignDemandExcel</span></div>
+    <p class="desc">해외 청구리스트 Excel 다운로드 — <strong>바이너리 스트림 응답</strong> (JSON 아님)</p>
+    <p class="sub">Query Parameters — DemandBaseSearchParam (hidden, 위와 동일)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/billing/requests/excel</span><span class="opname">downloadBillingRequestExcel</span></div>
+    <p class="desc">의뢰내역 Excel 다운로드 — <strong>바이너리 스트림 응답</strong> (JSON 아님, frgnAcctYn에 따라 국내/해외 서식 분기)</p>
+    <p class="sub">Query Parameters — BillingRequestSearchParam (hidden, 위와 동일)</p>
+  </div>
+</div>
+</body>
+</html>

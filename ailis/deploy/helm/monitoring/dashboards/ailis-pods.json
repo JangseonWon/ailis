@@ -1,0 +1,301 @@
+{
+  "uid": "ailis-pods",
+  "title": "AILIS / 파드 일람 — kubectl get pods",
+  "description": "kubectl get pods 와 같은 관점의 전체 파드 표. 출처는 kube-state-metrics 이므로 kubectl 이 정본이다 — KSM 재시작 이슈(누적 632회, 미해결)가 있는 동안은 특히 그렇다. 평소 상태 확인은 개요 대시보드(빈 표=정상)가 더 빠르다. 이 화면은 전체를 눈으로 훑는 용도다.",
+  "tags": ["ailis", "pods"],
+  "timezone": "Asia/Seoul",
+  "editable": true,
+  "graphTooltip": 1,
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": { "from": "now-5m", "to": "now" },
+  "timepicker": { "refresh_intervals": ["10s", "30s", "1m", "5m"] },
+  "links": [
+    {
+      "title": "개요로 돌아가기",
+      "type": "link",
+      "icon": "dashboard",
+      "url": "/d/ailis-overview",
+      "targetBlank": false,
+      "tooltip": "빈 표가 정상인 화면. 평소 확인은 그쪽이 빠르다",
+      "asDropdown": false,
+      "includeVars": false,
+      "keepTime": true,
+      "tags": []
+    },
+    {
+      "title": "서비스 일람 (로그 기준)",
+      "type": "link",
+      "icon": "dashboard",
+      "url": "/d/ailis-services",
+      "targetBlank": false,
+      "tooltip": "에러 로그·예외 종류·자원",
+      "asDropdown": false,
+      "includeVars": false,
+      "keepTime": true,
+      "tags": []
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "prom",
+        "label": "지표 데이터소스",
+        "type": "datasource",
+        "query": "prometheus",
+        "hide": 2,
+        "current": {},
+        "refresh": 1,
+        "regex": "",
+        "options": [],
+        "includeAll": false,
+        "multi": false,
+        "skipUrlSync": false
+      },
+      {
+        "name": "ns",
+        "label": "네임스페이스",
+        "type": "query",
+        "datasource": { "type": "prometheus", "uid": "${prom}" },
+        "query": "label_values(kube_pod_info, namespace)",
+        "refresh": 2,
+        "sort": 1,
+        "includeAll": false,
+        "multi": false,
+        "current": { "text": "ailis-prod", "value": "ailis-prod" },
+        "options": [],
+        "regex": "",
+        "skipUrlSync": false
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "전체 파드",
+      "datasource": { "type": "prometheus", "uid": "${prom}" },
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "count(kube_pod_info{namespace=\"$ns\"})",
+          "instant": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "text", "value": null } ] }
+        },
+        "overrides": []
+      },
+      "options": { "colorMode": "value", "graphMode": "none", "reduceOptions": { "calcs": ["lastNotNull"] } }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Not Ready (Running/Pending 중)",
+      "description": "Running 또는 Pending 인데 컨테이너가 전부 Ready 가 아닌 파드. 0 이 정상. Succeeded(잡 완료)는 제외한다 — 잡 파드는 영원히 Ready 가 아니라서 세면 항상 빨갛다.",
+      "datasource": { "type": "prometheus", "uid": "${prom}" },
+      "gridPos": { "h": 4, "w": 6, "x": 6, "y": 0 },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(count((kube_pod_status_ready{namespace=\"$ns\", condition=\"true\"} == 0) * on(namespace, pod) group_left() (max by (namespace, pod) (kube_pod_status_phase{namespace=\"$ns\", phase=~\"Running|Pending\"}) == 1))) or vector(0)",
+          "instant": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "mappings": [
+            { "type": "value", "options": { "0": { "text": "-", "index": 0 } } }
+          ],
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": null }, { "color": "red", "value": 1 } ] }
+        },
+        "overrides": []
+      },
+      "options": { "colorMode": "background", "graphMode": "none", "reduceOptions": { "calcs": ["lastNotNull"] } }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "최근 1시간 재시작",
+      "description": "이 네임스페이스에서 최근 1시간 동안 늘어난 재시작 횟수 합. 0 이 정상.",
+      "datasource": { "type": "prometheus", "uid": "${prom}" },
+      "gridPos": { "h": 4, "w": 6, "x": 12, "y": 0 },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(increase(kube_pod_container_status_restarts_total{namespace=\"$ns\"}[1h])) or vector(0)",
+          "instant": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "mappings": [
+            { "type": "value", "options": { "0": { "text": "-", "index": 0 } } }
+          ],
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": null }, { "color": "orange", "value": 1 }, { "color": "red", "value": 5 } ] }
+        },
+        "overrides": []
+      },
+      "options": { "colorMode": "background", "graphMode": "none", "reduceOptions": { "calcs": ["lastNotNull"] } }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "대기 사유 있는 파드",
+      "description": "ImagePullBackOff, CrashLoopBackOff, CreateContainerConfigError 등. 0 이 정상.",
+      "datasource": { "type": "prometheus", "uid": "${prom}" },
+      "gridPos": { "h": 4, "w": 6, "x": 18, "y": 0 },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(count(count by (namespace, pod) (kube_pod_container_status_waiting_reason{namespace=\"$ns\", reason!=\"ContainerCreating\"} == 1))) or vector(0)",
+          "instant": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "mappings": [
+            { "type": "value", "options": { "0": { "text": "-", "index": 0 } } }
+          ],
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": null }, { "color": "red", "value": 1 } ] }
+        },
+        "overrides": []
+      },
+      "options": { "colorMode": "background", "graphMode": "none", "reduceOptions": { "calcs": ["lastNotNull"] } }
+    },
+    {
+      "id": 10,
+      "type": "table",
+      "title": "파드 일람 — $ns",
+      "description": "kubectl -n $ns get pods 에 해당. 출처는 kube-state-metrics 라 kubectl 이 정본이다. 재시작은 파드 생애 누적값이다(최근이 아님) — 최근 재시작은 위 스탯을 본다.",
+      "datasource": { "type": "prometheus", "uid": "${prom}" },
+      "gridPos": { "h": 18, "w": 24, "x": 0, "y": 4 },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "max by (namespace, pod, node) (kube_pod_info{namespace=\"$ns\"})",
+          "instant": true,
+          "format": "table"
+        },
+        {
+          "refId": "B",
+          "expr": "sum by (namespace, pod) (kube_pod_container_status_ready{namespace=\"$ns\"})",
+          "instant": true,
+          "format": "table"
+        },
+        {
+          "refId": "C",
+          "expr": "count by (namespace, pod) (kube_pod_container_status_ready{namespace=\"$ns\"})",
+          "instant": true,
+          "format": "table"
+        },
+        {
+          "refId": "D",
+          "expr": "sum by (namespace, pod) (kube_pod_container_status_restarts_total{namespace=\"$ns\"})",
+          "instant": true,
+          "format": "table"
+        },
+        {
+          "refId": "E",
+          "expr": "max by (namespace, pod, phase) (kube_pod_status_phase{namespace=\"$ns\"} == 1)",
+          "instant": true,
+          "format": "table"
+        },
+        {
+          "refId": "F",
+          "expr": "max by (namespace, pod, reason) (kube_pod_container_status_waiting_reason{namespace=\"$ns\"} == 1)",
+          "instant": true,
+          "format": "table"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "joinByField",
+          "options": { "byField": "pod", "mode": "outer" }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true, "Time 1": true, "Time 2": true, "Time 3": true,
+              "Time 4": true, "Time 5": true, "Time 6": true,
+              "Value #A": true, "Value #E": true, "Value #F": true,
+              "namespace": true, "namespace 1": true, "namespace 2": true,
+              "namespace 3": true, "namespace 4": true, "namespace 5": true,
+              "namespace 6": true
+            },
+            "renameByName": {
+              "pod": "파드",
+              "phase": "상태",
+              "Value #B": "Ready",
+              "Value #C": "컨테이너",
+              "Value #D": "재시작(누적)",
+              "reason": "대기 사유",
+              "node": "노드"
+            },
+            "indexByName": {
+              "pod": 0, "phase": 1, "Value #B": 2, "Value #C": 3,
+              "Value #D": 4, "reason": 5, "node": 6
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": { "align": "left", "filterable": true }
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "상태" },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  { "type": "value", "options": { "Running": { "color": "green", "index": 0 } } },
+                  { "type": "value", "options": { "Succeeded": { "color": "text", "index": 1 } } },
+                  { "type": "value", "options": { "Pending": { "color": "orange", "index": 2 } } },
+                  { "type": "value", "options": { "Failed": { "color": "red", "index": 3 } } },
+                  { "type": "value", "options": { "Unknown": { "color": "red", "index": 4 } } }
+                ]
+              },
+              { "id": "custom.cellOptions", "value": { "type": "color-text" } }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "재시작(누적)" },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": { "mode": "absolute", "steps": [ { "color": "text", "value": null }, { "color": "orange", "value": 10 }, { "color": "red", "value": 100 } ] }
+              },
+              { "id": "custom.cellOptions", "value": { "type": "color-text" } }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "대기 사유" },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [ { "type": "special", "options": { "match": "empty", "result": { "text": "-", "index": 0 } } } ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "sortBy": [ { "displayName": "재시작(누적)", "desc": true } ],
+        "footer": { "show": false, "reducer": ["sum"], "fields": [] }
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>국내지역별매출현황 · AILIS 화면 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:900px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 18px; font-size:1.5rem; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; }
+.screenshot { max-width:100%; border:1px solid var(--border); border-radius:6px; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">화면 목록</a> <span class="sep">›</span> 매출 <span class="sep">›</span> <span>국내지역별매출현황</span></div>
+  <h1>국내지역별매출현황</h1>
+  <div class="card"><h2>화면 설명</h2><p class="desc">국내 지역별 매출 현황을 지역·분류·검사항목·종별코드 기준으로 보여주는 Superset 화면.</p></div>
+  <div class="card"><h2>스크린샷</h2><img class="screenshot" src="../assets/bo-607.jpg" alt="국내지역별매출현황 화면"></div>
+  
+  
+  <div class="card"><h2>패널 구성</h2><p class="desc">패널: 지역별 매출, 월별/지역별 매출, 대분류, 중분류, 검사항목, 종별코드.</p></div>
+</div>
+</body>
+</html>

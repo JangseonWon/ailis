@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>ProgCompCode → scs_cust_mst · 데이터 전환 매핑 정의서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f8fafc; --panel:#fff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0; --accent:#2563eb; --accent-soft:#eff6ff; }
+* { box-sizing: border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font-family:'Pretendard Variable',-apple-system,'Segoe UI','Malgun Gothic',sans-serif; line-height:1.6; font-size:14px; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 18px; font-size:1.4rem; font-weight:800; letter-spacing:-0.3px; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 12px; font-size:0.95rem; font-weight:700; display:flex; align-items:center; gap:6px; }
+.card h2::before { content:''; width:3px; height:13px; background:var(--accent); border-radius:2px; }
+.desc { color:var(--muted); font-size:0.88rem; line-height:1.7; }
+table { width:100%; border-collapse:separate; border-spacing:0; font-size:0.85rem; border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+th, td { text-align:left; padding:8px 12px; border-bottom:1px solid var(--border); }
+th { background:#f1f5f9; color:var(--muted); font-weight:700; font-size:0.8rem; white-space:nowrap; }
+tbody tr:last-child td { border-bottom:none; }
+tbody tr:nth-child(even) td { background:#f8fafc; }
+td:not(:last-child), th:not(:last-child) { border-right:1px solid var(--border); }
+code { font-family:'JetBrains Mono',Consolas,monospace; font-size:0.8rem; background:#f1f5f9; padding:1px 5px; border-radius:3px; border:1px solid var(--border); }
+.info-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px; margin-bottom:16px; }
+.info-item { padding:12px 14px; background:var(--bg); border-radius:6px; border-left:3px solid var(--accent); }
+.info-item .label { font-size:10px; color:var(--muted); text-transform:uppercase; font-weight:700; letter-spacing:0.8px; margin-bottom:2px; }
+.info-item .value { font-size:13px; font-weight:500; }
+.warn-list { list-style:none; padding:0; }
+.warn-list li { padding:7px 12px; border-left:3px solid #d97706; background:#fffbeb; margin-bottom:4px; border-radius:0 6px 6px 0; font-size:0.84rem; }
+.warn-list li strong { color:#d97706; }
+@media print { body { background:white; } .card { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">전환 매핑 목록</a> › <span>코드성 마스터</span> › <span>ProgCompCode → scs_cust_mst</span></div>
+  <h1>ProgCompCode → <code>scs_cust_mst</code></h1>
+
+  <div class="card">
+    <h2>개요</h2>
+    <div class="info-grid">
+      <div class="info-item"><div class="label">Sync Group</div><div class="value">PRE_LAUNCH</div></div>
+      <div class="info-item"><div class="label">Baseline</div><div class="value">TRUNCATE (ProgCompSubCode와 테이블 공유)</div></div>
+      <div class="info-item"><div class="label">MSSQL PK</div><div class="value"><code>CompCode</code></div></div>
+      <div class="info-item"><div class="label">PG UK</div><div class="value"><code>cust_cd</code></div></div>
+    </div>
+    <p class="desc">거래처 마스터 테이블. 130개 이상의 컬럼을 논리적으로 그룹화하여 관리한다. 해외거래처(frgn) 여부에 따라 일부 고정값이 분기된다. <a href="prog-comp-sub-code.html" style="color:var(--accent);">ProgCompSubCode</a>도 같은 테이블에 UPSERT (<code>cust_div_cd='CSDV_RA'</code>)되므로 Baseline Truncate를 공유한다.</p>
+  </div>
+
+  <div class="card">
+    <h2>기본정보</h2>
+    <table>
+      <thead>
+        <tr><th>Source (MSSQL)</th><th>Target (PG)</th><th>변환</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>CompCodeID</code></td><td><code>cust_mst_id</code></td><td>String</td></tr>
+        <tr><td><code>CompCode</code></td><td><code>cust_cd</code></td><td>String</td></tr>
+        <tr><td><code>CompName</code></td><td><code>cust_nm</code></td><td>String (required)</td></tr>
+        <tr><td><code>CompPrintName</code></td><td><code>rst_output_cust_nm</code></td><td>String</td></tr>
+        <tr><td><code>CompBizPresident</code></td><td><code>rprs_nm</code></td><td>String</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>사업자정보</h2>
+    <table>
+      <thead>
+        <tr><th>Source (MSSQL)</th><th>Target (PG)</th><th>변환</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>CompBizNo</code></td><td><code>bizrno</code></td><td>String (<code>'-'</code> 제거)</td></tr>
+        <tr><td><code>CompBizUpjong</code></td><td><code>bzse</code></td><td>String</td></tr>
+        <tr><td><code>CompBizUptea</code></td><td><code>bztp</code></td><td>String</td></tr>
+        <tr><td><code>CompBizName</code></td><td><code>biznm</code></td><td>String</td></tr>
+        <tr><td><code>CompBizPresident</code></td><td><code>bizreg_rprs_nm</code></td><td>String</td></tr>
+        <tr><td><code>CompBizBeginDate</code></td><td><code>open_dt</code></td><td>LocalDate</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>연락처 / 연동</h2>
+    <table>
+      <thead>
+        <tr><th>Source (MSSQL)</th><th>Target (PG)</th><th>변환</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>CompFinancialCode</code></td><td><code>sap_cust_cd</code></td><td>String</td></tr>
+        <tr><td><code>CompEmail</code></td><td><code>bill_pic_emai_addr</code></td><td>String</td></tr>
+        <tr><td><code>CompPhoneNo</code></td><td><code>tel_no, bill_pic_telno</code></td><td>String</td></tr>
+        <tr><td><code>CompFaxNo</code></td><td><code>fax_no</code></td><td>String</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>분류 / 상태</h2>
+    <table>
+      <thead>
+        <tr><th>Source (MSSQL)</th><th>Target (PG)</th><th>변환</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>CompGroupCode</code> (lookup cco_dept)</td><td><code>branch_cd, bzoffi_cd</code></td><td>부서 Lookup</td></tr>
+        <tr><td><code>CompGroupCode in {721~725}</code></td><td><code>frgn_acct_yn</code></td><td>Boolean (721, 722, 723, 724, 725)</td></tr>
+        <tr><td><code>IsCompUseCode</code></td><td><code>cust_stat_cd</code></td><td><code>true → 'CSST_N'</code>, <code>false → 'CSST_TS'</code></td></tr>
+        <tr><td><code>IsCompUseCode</code></td><td><code>req_poss_yn</code></td><td>Boolean</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>고정값 (Fixed)</h2>
+    <table>
+      <thead>
+        <tr><th>Target (PG)</th><th>Value</th><th>비고</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>rprs_cust_yn</code></td><td><code>true</code></td><td></td></tr>
+        <tr><td><code>rprs_cust_cd</code></td><td><code>= cust_cd</code></td><td></td></tr>
+        <tr><td><code>cust_div_cd</code></td><td><code>'CSDV_DA'</code></td><td></td></tr>
+        <tr><td><code>direct_acct_cd</code></td><td><code>= cust_cd</code></td><td></td></tr>
+        <tr><td><code>study_proj_cust_yn</code></td><td><code>false</code></td><td></td></tr>
+        <tr><td><code>cust_type_cd</code></td><td><code>'CSTP_H'</code></td><td></td></tr>
+        <tr><td><code>natn_cd</code></td><td><code>frgn ? '' : 'UN_KR'</code></td><td>해외거래처 분기</td></tr>
+        <tr><td><code>use_lang_cd</code></td><td><code>frgn ? '' : 'LG_KO'</code></td><td></td></tr>
+        <tr><td><code>crcy_cd</code></td><td><code>frgn ? '' : 'CRCY_KRW'</code></td><td></td></tr>
+        <tr><td><code>bill_publ_yn</code></td><td><code>!frgn</code></td><td></td></tr>
+        <tr><td><code>bill_auto_publ_target_yn</code></td><td><code>!frgn</code></td><td></td></tr>
+        <tr><td><code>addtax_incl_yn</code></td><td><code>!frgn</code></td><td></td></tr>
+        <tr><td><code>tax_div_cd</code></td><td><code>frgn ? 'TXDV_TE' : 'TXDV_T'</code></td><td></td></tr>
+        <tr><td><code>bill_publ_dt</code></td><td><code>31</code></td><td></td></tr>
+        <tr><td><code>pay_rtday</code></td><td><code>30</code></td><td></td></tr>
+        <tr><td><code>pay_plan_dt</code></td><td><code>31</code></td><td></td></tr>
+        <tr><td><code>gcc_stmt_method_cd</code></td><td><code>'CSMT_AT'</code></td><td></td></tr>
+        <tr><td><code>spcm_pickup_method_cd</code></td><td><code>'SPUM_PUCE'</code></td><td></td></tr>
+        <tr><td><code>trunc_unit_cd</code></td><td><code>'TCUT_C_0'</code></td><td></td></tr>
+        <tr><td><code>invc_email_recp_yn</code></td><td><code>false</code></td><td></td></tr>
+        <tr><td><code>outamt_writing_yn</code></td><td><code>true</code></td><td></td></tr>
+        <tr><td><code>sot_output_yn</code></td><td><code>!frgn</code></td><td></td></tr>
+        <tr><td><code>sot_output_qnty</code></td><td><code>1</code></td><td></td></tr>
+        <tr><td><code>rst_ntcn_recp_yn</code></td><td><code>false</code></td><td></td></tr>
+        <tr><td><code>req_method_cd</code></td><td><code>'RQMT_RQIF'</code></td><td></td></tr>
+        <tr><td><code>req_if_type_cd</code></td><td><code>'RITP_HPEX'</code></td><td></td></tr>
+        <tr><td><code>req_div_cd</code></td><td><code>'RQDV_NR'</code></td><td></td></tr>
+        <tr><td><code>req_poss_tst_limit_yn</code></td><td><code>false</code></td><td></td></tr>
+        <tr><td><code>extn_auth_key</code></td><td>UUID → Base64</td><td>INSERT only</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:10px;" class="desc">해외거래처 판정: <code>CompGroupCode in {721, 722, 723, 724, 725}</code></p>
+  </div>
+
+  <div class="card">
+    <h2>감사 필드</h2>
+    <table>
+      <thead>
+        <tr><th>Source (MSSQL)</th><th>Target (PG)</th><th>변환</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>RegistMemberID</code></td><td><code>creator</code></td><td>String, fallback <code>'CT_SYNC'</code></td></tr>
+        <tr><td><code>RegistTime</code></td><td><code>create_dtime</code></td><td>epochMillis → LocalDateTime</td></tr>
+        <tr><td><code>EditorMemberID</code></td><td><code>updater</code></td><td>String, fallback <code>'CT_SYNC'</code></td></tr>
+        <tr><td><code>EditTime</code></td><td><code>update_dtime</code></td><td>epochMillis → LocalDateTime</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Upsert 규칙</h2>
+    <p class="desc"><code>ON CONFLICT (cust_cd) DO UPDATE</code> — <code>cust_mst_id</code>, <code>extn_auth_key</code>, <code>creator</code>, <code>create_dtime</code> 제외하고 모든 컬럼 업데이트</p>
+  </div>
+</div>
+</body>
+</html>

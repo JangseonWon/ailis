@@ -1,0 +1,7 @@
+# Logging Configuration
+logging:
+  level:
+    org.springframework.r2dbc: DEBUG
+    io.r2dbc.postgresql: DEBUG
+    org.jooq: DEBUG
+    com.idrsys.ailis.tst: DEBUG

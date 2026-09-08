@@ -1,0 +1,20 @@
+{
+  "fab": {
+    "ariaLabel": "AI Assistant"
+  },
+  "title": "AI Support",
+  "subtitle": "Ask us anything",
+  "emptyGuide": "Feel free to ask anything\nabout using Aris.",
+  "greeting": {
+    "suffix": ", how can I help you?",
+    "guide": "Feel free to ask anything about using Aris."
+  },
+  "placeholder": "Type a message...",
+  "disclaimer": "AI responses are for reference only and may not be accurate.",
+  "errorMessage": "Sorry, a temporary error has occurred. Please try again later.",
+  "suggestions": [
+    "Where can I check my test results?",
+    "How do I cancel a test request?",
+    "Where can I get the Excel upload template?"
+  ]
+}

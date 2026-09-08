@@ -1,0 +1,65 @@
+### i-MED 문서 업로드 API 테스트
+### 변수 설정
+@imedApiKey = MzBCQ0NGMEUtNjk1MS00MjM1LTg4MTEtMEI4Q0QwODlFMUVC
+@transmissionId = 0002B832-9EFA-4AC1-8BF0-0B2FB0726217
+@reqNo = 202606161119999
+
+###
+### 1. 동의서 업로드 (IMED_AGR)
+POST {{baseUrl}}/api/imed/agreements
+Authorization: Bearer {{imedApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="test.pdf"
+
+< C:\Users\gcgn\Downloads\test.pdf
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary
+Content-Disposition: form-data; name="reqNo"
+
+{{reqNo}}
+--WebAppBoundary--
+
+###
+### 2. 의뢰서 업로드 (IMED_REQ)
+POST {{baseUrl}}/api/imed/referrals
+Authorization: Bearer {{imedApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="referral.pdf"
+
+< C:/Users/gcgn/Desktop/sample/referral.pdf
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary
+Content-Disposition: form-data; name="reqNo"
+
+{{reqNo}}
+--WebAppBoundary--
+
+###
+### 3. 기타 문서 업로드 (IMED_ETC)
+POST {{baseUrl}}/api/imed/etc-documents
+Authorization: Bearer {{imedApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="etc.pdf"
+
+< C:/Users/gcgn/Desktop/sample/etc.pdf
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary
+Content-Disposition: form-data; name="reqNo"
+
+{{reqNo}}
+--WebAppBoundary--

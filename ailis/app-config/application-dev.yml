@@ -1,0 +1,28 @@
+jwt:
+  access-token:
+    timeout: 3600
+  refresh-token:
+    timeout: 7200
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /api-docs
+  swagger-ui:
+    enabled: true
+    path: /doc/swagger-ui-custom.html
+
+# logging.config 는 의도적으로 두지 않는다 (2026-08-11 제거).
+#
+# 이전에 `logging.config: classpath:log4j2-json.yaml` 이 있었다. 그런데 log4j2 는
+# YAML 설정을 읽으려면 jackson-dataformat-yaml 이 필요하고, 이 의존성을 직접 선언한
+# 서비스가 하나도 없다(전부 다른 라이브러리의 전이 의존성). 그래서 의존성이 최소인
+# 서비스에서는 빠지고, 로드에 실패한 뒤 log4j2 DefaultConfiguration 으로 조용히
+# 폴백해 JSON 도 아니고 application.yml 의 logging.pattern.console 도 아닌 상태가
+# 된다. actionlog-service 가 몇 달간 그 상태였고 아무도 몰랐다.
+#
+# 설정을 두지 않으면 Spring Boot 기본 log4j2 설정이 쓰여 dev/prod 가 같은 형식이
+# 되고, 로드 실패라는 상태 자체가 없어진다.
+#
+# JSON 이 필요해지면 신규 서비스의 파서 누락을 잡을 수단을 함께 마련할 것.
+# 상세: Obsidian `ARIS/Issues/bo-gateway 로그에 JWT 토큰 평문 노출 - 조치 보고`

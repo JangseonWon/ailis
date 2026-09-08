@@ -1,0 +1,28 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: leader-elec-role
+  namespace: ailis-dev
+rules:
+  # ConfigMap 권한 (Leader Election용)
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    verbs: ["get", "watch", "list", "create", "update", "patch", "delete"]
+  # Pod 권한 (자기 자신 정보 조회용)
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "watch", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: leader-elec-rb
+  namespace: ailis-dev
+subjects:
+  - kind: ServiceAccount
+    name: leader-elec-account
+    namespace: ailis-dev
+roleRef:
+  kind: Role
+  name: leader-elec-role
+  apiGroup: rbac.authorization.k8s.io

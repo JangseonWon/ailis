@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>의뢰등록 (등록/수정 폼) · AILIS 화면 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:1000px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 4px; font-size:1.5rem; }
+.route { font-size:0.8rem; color:var(--muted); font-family:monospace; margin-bottom:18px; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; }
+.screenshot { max-width:100%; border:1px solid var(--border); border-radius:6px; }
+.shots { display:flex; flex-wrap:wrap; gap:16px; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">화면 목록</a> <span class="sep">›</span> FO-UI <span class="sep">›</span> <span>의뢰등록 (등록/수정 폼)</span></div>
+  <h1>의뢰등록 (등록/수정 폼)</h1>
+  <div class="route">/TestRequestForm[/:id]</div>
+  <div class="card"><h2>화면 설명</h2><p class="desc">목록 화면의 "등록" 버튼 또는 행 클릭으로 진입하는 신규/수정 폼. 해외 계정은 임신부 대상 NIPT 검사에 특화된 "Additional information"(체중, 임신주수, 초음파 소견, NT값, 1차 의뢰번호, BMI, 태아수, IVF 여부, 이중/삼중/사중 검사 여부) 필드가 추가로 노출된다.</p></div>
+  <div class="card"><h2>스크린샷 (국내 / 해외 비교)</h2><div class="shots"><div style="flex:1 1 320px;"><div class="desc" style="margin-bottom:6px;">국내 — 신규 등록</div><img class="screenshot" src="../assets/fo-testrequestform-1.jpg" alt="의뢰등록 (등록/수정 폼) - 국내 — 신규 등록"></div><div style="flex:1 1 320px;"><div class="desc" style="margin-bottom:6px;">국내 — 신규 등록 (하단)</div><img class="screenshot" src="../assets/fo-testrequestform-2.jpg" alt="의뢰등록 (등록/수정 폼) - 국내 — 신규 등록 (하단)"></div><div style="flex:1 1 320px;"><div class="desc" style="margin-bottom:6px;">해외 — 신규 등록</div><img class="screenshot" src="../assets/fo-testrequestform-overseas.jpg" alt="의뢰등록 (등록/수정 폼) - 해외 — 신규 등록"></div><div style="flex:1 1 320px;"><div class="desc" style="margin-bottom:6px;">해외 — 기존 건 열람</div><img class="screenshot" src="../assets/fo-testrequestform-overseas-detail.jpg" alt="의뢰등록 (등록/수정 폼) - 해외 — 기존 건 열람"></div></div></div>
+  
+  <div class="card"><h2>버튼</h2><table><tr><th>버튼명</th><th>설명</th></tr><tr><th>등록 / Register (의뢰검사목록)</th><td>검사 항목 추가</td></tr><tr><th>삭제 / Delete</th><td>선택 검사 항목 삭제</td></tr><tr><th>취소 / Cancel</th><td>입력 취소</td></tr><tr><th>저장 / Save</th><td>의뢰 저장 (완료 건은 비활성화)</td></tr></table></div>
+  <div class="card"><h2>그리드 / 목록</h2><p class="desc">공통 필드: 병원명, 수진자명, 차트번호, 생년월일, 나이/성별, 검체체취일자, 검체수, 진료과목, 병동, 담당의사, 메모, 의뢰검사목록(검사코드/검사명/검체코드/검체명). 해외 전용: 의뢰검사목록에 Carrier/AWB NO. 컬럼 추가 + 추가정보(Weight/Gestational age/Ultrasound findings/NT value/1st Request Number/BMI/Fetal Count/Whether IVF/Whether double·triple·quad inspection).</p></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>ExternalRequestTempController · Backend API 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; --accent-soft:#e6f3f2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; --accent-soft:#16302d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 6px; font-size:1.5rem; }
+.route { font-family:ui-monospace,Consolas,monospace; font-size:0.95rem; color:var(--accent); margin-bottom:18px; }
+.badge { font-size:0.7rem; background:var(--accent-soft); color:var(--accent); padding:1px 6px; border-radius:4px; margin-left:8px; vertical-align:middle; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; margin:6px 0 0; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:4px; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+.m { display:inline-block; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:4px; color:#fff; margin-right:8px; vertical-align:middle; }
+.m-get{background:#2f855a} .m-post{background:#2b6cb0} .m-put{background:#b7791f} .m-delete{background:#c53030} .m-patch{background:#0f6e6e}
+.path{font-family:ui-monospace,Consolas,monospace; font-size:0.92rem; vertical-align:middle;}
+.opname{float:right; color:var(--muted); font-size:0.8rem;}
+.req{color:#c53030; font-weight:600;}
+.opt{color:var(--muted);}
+.sub{margin:14px 0 4px;font-weight:600;font-size:0.82rem;color:var(--muted);}
+.note{font-size:0.82rem; color:var(--muted); margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">API 목록</a> <span class="sep">›</span> req-service <span class="sep">›</span> <span>ExternalRequestTempController</span></div>
+  <h1>ExternalRequestTempController</h1>
+  <div class="route">/api/rbs/api-requests — 연동 의뢰 임시 저장소 Controller</div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/rbs/api-requests</span><span class="opname">getExternalRequestInfoList (getExternalRequestInfoPage)</span></div>
+    <p class="desc">연동 의뢰 관리 목록</p>
+    <p class="sub">Query Parameters — ExternalRequestSearchParam (hidden) + Pageable (기본 page=0, size=15)</p>
+    <table>
+      <tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>startTstReqDt / endTstReqDt</td><td>String?</td><td class="opt">선택</td><td>전송일자 범위</td></tr>
+      <tr><td>isRegistered</td><td>Boolean?</td><td class="opt">선택</td><td>실 의뢰 등록 여부</td></tr>
+      <tr><td>custCd / custNm / directAcctCd / rgstCd</td><td>String?</td><td class="opt">선택</td><td>고객/거래처/등록상태 검색조건</td></tr>
+    </table>
+    <p class="sub">Response — Page&lt;ExternalRequestResponse&gt;</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>apiReqStgId / directAcctCd / directAcctNm</td><td>String / String / String?</td><td>연동의뢰 스테이징 ID/직접거래처코드/명</td></tr>
+      <tr><td>custCd / custNm / bizrno / careInstNo</td><td>String / String / String? / String?</td><td>고객코드/명/사업자번호/요양기관번호</td></tr>
+      <tr><td>tstReqDt / tstReqNo</td><td>LocalDate / Long</td><td>의뢰일자/번호</td></tr>
+      <tr><td>custTstReqNo / custTstReqNoShort</td><td>String / String?</td><td>고객의뢰번호(전체/축약)</td></tr>
+      <tr><td>patNm, hospChartNo, mediSbjtNm, sikRoom, drNm, memo</td><td>-</td><td>수진자/진료 정보</td></tr>
+      <tr><td>patGenderCd, patAge, patBday, patGenderNm</td><td>-</td><td>수진자 개인정보</td></tr>
+      <tr><td>tstCd, custTstCd, spcmCd, spcmNm, spcmTakeDt</td><td>-</td><td>검사/검체 정보</td></tr>
+      <tr><td>registDtime / createDtime</td><td>LocalDateTime? / LocalDateTime</td><td>연동완료일시/요청일시</td></tr>
+      <tr><td>rgstCd / rgstNm</td><td>String / String?</td><td>연동현황 코드/명</td></tr>
+      <tr><td>rawRequest</td><td>Any?</td><td>원본 요청 페이로드</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/rbs/api-requests/{custCd}/{custTstCd}/{custTstReqNo}</span><span class="opname">getExternalRequestDetail</span></div>
+    <p class="desc">연동 의뢰 단건 조회</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>custCd / custTstCd / custTstReqNo</td><td>String</td><td class="req">필수</td><td>고객코드/고객검사코드/고객의뢰번호</td></tr></table>
+    <p class="sub">Response — RequestResponse</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>id / department / ward / physician / memo</td><td>String / String? / String? / String? / String?</td><td>ID/진료과/병동/의사/메모</td></tr>
+      <tr><td>genomePrice / labsPrice</td><td>Long? / Long?</td><td>지놈가/Labs가</td></tr>
+      <tr><td>createAt</td><td>LocalDateTime</td><td>등록일시</td></tr>
+      <tr><td>organization</td><td>RequestOrganizationResponse?</td><td>기관 정보 (serial, name?, registrationNumber? 등)</td></tr>
+      <tr><td>patient</td><td>RequestPatientResponse</td><td>환자 정보 (serial?, name, sex?, birth?, age?)</td></tr>
+      <tr><td>service</td><td>RequestServiceResponse</td><td>검사 서비스 정보 (code, serial, nameKr?)</td></tr>
+      <tr><td>sample</td><td>RequestSampleResponse</td><td>검체 정보 (serial?, count?, samplingOn?, age?)</td></tr>
+      <tr><td>extensions</td><td>List&lt;RequestExtensionResponse&gt;?</td><td>확장항목 목록 (code, nameKr?, value?)</td></tr>
+      <tr><td>requestAt, completeAt, reportAt, pdf</td><td>-</td><td>건협/세브란스/GCCL 전용 필드</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/rbs/api-requests/search</span><span class="opname">getExternalRequestList</span></div>
+    <p class="desc">연동 의뢰 검색</p>
+    <p class="sub">Request Body — ApiRequestSearchParam</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>requestDataFrom / requestDataTo</td><td>LocalDate</td><td class="req">필수</td><td>의뢰일 검색 시작/종료</td></tr>
+      <tr><td>sample / service / organization / patient</td><td>SampleSearch? / ServiceSearch? / OrganizationSearch? / PatientSearch?</td><td class="opt">선택</td><td>각 항목의 의료재단 식별자(serial) 기반 검색</td></tr>
+      <tr><td>custCd / custNm / rgstCd</td><td>String?</td><td class="opt">선택</td><td>웹 검색 조건</td></tr>
+    </table>
+    <p class="sub">Response — List&lt;RequestResponse&gt; (위와 동일)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/rbs/api-requests/excel</span><span class="opname">downloadExcel</span></div>
+    <p class="desc">연동 의뢰 목록 Excel 다운로드 — <strong>바이너리 스트림 응답</strong> (JSON 아님)</p>
+    <p class="sub">Query Parameters — ExternalRequestSearchParam (hidden, 위와 동일, + JWT 인증정보)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/rbs/api-requests/register</span><span class="opname">saveRequestByExternalRequest</span></div>
+    <p class="desc">임시 저장된 연동 의뢰를 실제 의뢰로 등록 (일괄 처리, 응답 상태 201 Created)</p>
+    <p class="sub">Request Body — SaveRequestByExternalRequestId</p>
+    <table><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>apiRequestIds</td><td>List&lt;String&gt;</td><td class="req">필수</td><td>등록할 연동의뢰 스테이징 ID 목록</td></tr></table>
+    <p class="sub">Response — List&lt;ExternalRequestResponse&gt; (위와 동일)</p>
+  </div>
+</div>
+</body>
+</html>

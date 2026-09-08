@@ -1,0 +1,7 @@
+backup.pst
+mail/.env
+bo-deploy.ps1
+bo-dev-deploy.ps1
+fo-deploy.ps1
+fo-dev-deploy.ps1
+[DEV]fo-deploy.ps1

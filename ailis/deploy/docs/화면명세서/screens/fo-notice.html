@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>공지사항 · AILIS 화면 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:1000px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 4px; font-size:1.5rem; }
+.route { font-size:0.8rem; color:var(--muted); font-family:monospace; margin-bottom:18px; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; }
+.screenshot { max-width:100%; border:1px solid var(--border); border-radius:6px; }
+.shots { display:flex; flex-wrap:wrap; gap:16px; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">화면 목록</a> <span class="sep">›</span> FO-UI <span class="sep">›</span> <span>공지사항</span></div>
+  <h1>공지사항</h1>
+  <div class="route">/Notice</div>
+  <div class="card"><h2>화면 설명</h2><p class="desc">GC지놈에서 병원에 전달하는 공지사항을 조회하는 화면.</p></div>
+  <div class="card"><h2>스크린샷 (국내 / 해외 비교)</h2><div class="shots"><div style="flex:1 1 320px;"><div class="desc" style="margin-bottom:6px;">국내 계정</div><img class="screenshot" src="../assets/fo-notice.jpg" alt="공지사항 - 국내 계정"></div><div style="flex:1 1 320px;"><div class="desc" style="margin-bottom:6px;">해외 계정</div><img class="screenshot" src="../assets/fo-notice-overseas.jpg" alt="공지사항 - 해외 계정"></div></div></div>
+  <div class="card"><h2>검색 필터</h2><table><tr><th>검색어 / Search</th><td>구분 드롭다운 + 텍스트</td></tr><tr><th>등록일 / Registration Date</th><td>기간 검색</td></tr></table></div>
+  <div class="card"><h2>버튼</h2><table><tr><th>버튼명</th><th>설명</th></tr><tr><th>조회 / Search</th><td>조건으로 검색</td></tr></table></div>
+  <div class="card"><h2>그리드 / 목록</h2><p class="desc">그리드: NO, 분류/Category, 제목/Title, 첨부파일/Attachment, 등록일/Reg. Date. 제목 클릭 시 하위 화면 NoticeDetail(공지사항 상세)로 이동.</p></div>
+  <div class="card">
+    <h2>하위 화면 — 공지사항 상세 (NoticeDetail) <span style="font-size:0.75rem; color:var(--muted); font-weight:normal;">⚠ 미확인</span></h2>
+    <p class="desc">
+      제목 클릭 시 <code style="font-family:monospace;background:rgba(128,128,128,0.15);padding:1px 5px;border-radius:4px;">/NoticeDetail</code>로 이동하는 하위 화면이 라우터에 존재하나, 조회 시점 두 테스트 계정 모두 게시된 공지가 0건이라 실제 화면을 열어보지 못했다. 테스트용 공지를 만들면 해당 거래처 계정에 그대로 노출되는 운영 액션이라 데이터 생성은 보류했다. 공지가 등록되면 재방문하여 채울 것.
+    </p>
+  </div>
+</div>
+</body>
+</html>

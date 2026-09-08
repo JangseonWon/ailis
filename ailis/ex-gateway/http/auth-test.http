@@ -1,0 +1,31 @@
+### ===================================================
+### 인증 테스트 (Authentication)
+### ===================================================
+
+### API Key 없이 요청 (401 Unauthorized 예상)
+GET {{baseUrl}}/labs/organizations/stub-org-001
+Accept: application/vnd.gcgenome.v1+json
+
+### 빈 API Key로 요청 (401 Unauthorized 예상)
+GET {{baseUrl}}/labs/organizations/stub-org-001
+Authorization:
+Accept: application/vnd.gcgenome.v1+json
+
+### 유효한 API Key로 요청 (200 OK 예상)
+GET {{baseUrl}}/labs/organizations/stub-org-001
+Authorization: RDk3QzAwRUUtMTBBMS00MURCLTlFMzctRTc0RTJFOTM0RDBC
+Accept: application/vnd.gcgenome.v1+json
+
+### 유효하지 않은 API Key로 요청 (401 Unauthorized 예상)
+GET {{baseUrl}}/labs/organizations/stub-org-001
+Authorization: valid-api-key
+Accept: application/vnd.gcgenome.v1+json
+
+### Accept type 오류 (500 Internal Server Error 예상)
+GET {{baseUrl}}/labs/organizations/stub-org-001
+Authorization: RDk3QzAwRUUtMTBBMS00MURCLTlFMzctRTc0RTJFOTM0RDBC
+Accept: application/json
+
+### Actuator Health 체크 (API Key 불필요)
+GET {{baseUrl}}/actuator/health
+Accept: application/json

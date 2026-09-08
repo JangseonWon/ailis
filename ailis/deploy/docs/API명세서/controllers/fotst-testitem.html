@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>TestItemController · Backend API 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; --accent-soft:#e6f3f2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; --accent-soft:#16302d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 6px; font-size:1.5rem; }
+.route { font-family:ui-monospace,Consolas,monospace; font-size:0.95rem; color:var(--accent); margin-bottom:18px; }
+.badge { font-size:0.7rem; background:var(--accent-soft); color:var(--accent); padding:1px 6px; border-radius:4px; margin-left:8px; vertical-align:middle; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; margin:6px 0 0; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:4px; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+.m { display:inline-block; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:4px; color:#fff; margin-right:8px; vertical-align:middle; }
+.m-get{background:#2f855a} .m-post{background:#2b6cb0} .m-put{background:#b7791f} .m-delete{background:#c53030} .m-patch{background:#0f6e6e}
+.path{font-family:ui-monospace,Consolas,monospace; font-size:0.92rem; vertical-align:middle;}
+.opname{float:right; color:var(--muted); font-size:0.8rem;}
+.req{color:#c53030; font-weight:600;}
+.opt{color:var(--muted);}
+.sub{margin:14px 0 4px;font-weight:600;font-size:0.82rem;color:var(--muted);}
+.note{font-size:0.82rem; color:var(--muted); margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">API 목록</a> <span class="sep">›</span> fo-tst-service <span class="sep">›</span> <span>TestItemController</span></div>
+  <h1>TestItemController <span class="note" style="display:inline">(@Tag: "검사종목 Controller")</span></h1>
+  <div class="route">/api/bts/item/base</div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bts/item/base/{tstCd}</span><span class="opname">getItem</span></div>
+    <p class="desc">검사종목 단건 조회</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>tstCd</td><td>String</td><td class="req">필수</td><td>검사 코드</td></tr></table>
+    <p class="sub">Response — TestItemResponse (tstCd, tstLargeCateCd, tstMediumCateCd, startDt, endDt, useYn, reqPossYn, webKorYn, webEngYn, tstNm, tstAbbrNm, tstEngNm, tstEngAbbrNm, tstIntNm?, rstTypeShortYn, rstTypeLongYn, rstTypeFileYn, rstTypeUrlYn, diseaseCd?, tstMethodCd?, refVal?, engRefVal?, clncSgnf?, engClncSgnf?, tstDesc?, tstEngDesc?, tstDayweek?, tstTatday?, insuApplyCd?, insuCd?, insuCateNo?, creator, createDtime, updater, updateDtime)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bts/item/base</span><span class="opname">getItems</span></div>
+    <p class="desc">검사종목 목록 조회</p>
+    <p class="sub">Query Parameters — TestItemSearchParam (hidden)</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>deptCd?, tstLargeCateCd?, tstMediumCateCd?, keyword?</td><td>String?</td><td class="opt">선택</td><td>부서/대분류/중분류/검색어</td></tr><tr><td>useYn?</td><td>Boolean?</td><td class="opt">선택</td><td>사용 여부</td></tr><tr><td>allowedTstCds?</td><td>List&lt;String&gt;?</td><td class="opt">선택</td><td>허용 검사코드 목록</td></tr></table>
+    <p class="sub">Response — Flow&lt;TestItemResponse&gt;</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bts/item/base/simple</span><span class="opname">getItemsSimple</span></div>
+    <p class="desc">검사종목 간략 목록 조회</p>
+    <p class="sub">Query Parameters — TestItemSearchParam (hidden, 위와 동일) + Pageable (기본 page=0, size=15) / Header</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>fo-lang</td><td>String (header)</td><td class="opt">선택 (기본 "ko")</td><td>언어</td></tr><tr><td>X-Frgn-Acct-Yn</td><td>Boolean (header)</td><td class="opt">선택 (기본 false)</td><td>해외거래처 여부</td></tr></table>
+    <p class="sub">Response — Page&lt;TestItemSimpleResponse&gt; (tstCd, tstNm, insuCd?, tstDayweek?, tstTatday?, isOpenGenome, isOpenLabs, custTstCd?, custTstNm?)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bts/item/base/labs-simple</span><span class="opname">getLabsSimple</span></div>
+    <p class="desc">GC녹십자의료재단 검사목록 간략 조회 (fo-ui)</p>
+    <p class="sub">Query Parameters — TestItemSearchParam (hidden) + Pageable (기본 page=0, size=15) / Header</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>fo-lang</td><td>String (header)</td><td class="opt">선택 (기본 "ko")</td><td>언어</td></tr></table>
+    <p class="sub">Response — Page&lt;TestItemSimpleResponse&gt;</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bts/item/base/cust-poss-simple</span><span class="opname">getCustPossSimple</span></div>
+    <p class="desc">고객별 허용 검사목록 간략 조회</p>
+    <p class="sub">Query Parameters — TestItemSearchParam (hidden) + Pageable (기본 page=0, size=15) / Header</p>
+    <table>
+      <tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>fo-lang</td><td>String (header)</td><td class="opt">선택 (기본 "ko")</td><td>언어</td></tr>
+      <tr><td>X-Auth-CustCd</td><td>String (header)</td><td class="req">필수</td><td>고객 코드</td></tr>
+      <tr><td>X-Frgn-Acct-Yn</td><td>Boolean (header)</td><td class="opt">선택 (기본 false)</td><td>해외거래처 여부</td></tr>
+    </table>
+    <p class="sub">Response — Page&lt;TestItemSimpleResponse&gt;</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bts/item/base/auto-complete</span><span class="opname">autoCompleteItems</span></div>
+    <p class="desc">검사종목 자동완성 조회</p>
+    <p class="sub">Query Parameters — TestItemAutoCompleteParam (hidden)</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>keyword</td><td>String</td><td class="req">필수</td><td>검색어</td></tr></table>
+    <p class="sub">Response — Flow&lt;TestItemSimpleResponse&gt;</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bts/item/base/{tstCd}/stnd-charge</span><span class="opname">getCurrentStandardChargeByTest</span></div>
+    <p class="desc">검사종목 현재 수가 조회</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>tstCd</td><td>String</td><td class="req">필수</td><td>검사 코드</td></tr></table>
+    <p class="sub">Response — StandardChargeResponse? (stndChargeId, tstCd, applyStartDt, applyEndDt, insuCd?, insuCateNo?, relatValuePoint?, insurePrice, qladCharge, stndPrice, lowestCharge, qladCd?, relatValueQladPoint, outputInsuCd?, totalQladCharge, supval, addtax, creator, createDtime)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bts/item/base/{tstCd}/stnd-charges</span><span class="opname">getChargesByTest</span></div>
+    <p class="desc">검사종목 수가 목록 조회</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>tstCd</td><td>String</td><td class="req">필수</td><td>검사 코드</td></tr></table>
+    <p class="sub">Response — Flow&lt;StandardChargeResponse&gt;</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bts/item/base/{tstCd}/specimens</span><span class="opname">getSpecimensByTest</span></div>
+    <p class="desc">검사종목 검체 목록 조회</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>tstCd</td><td>String</td><td class="req">필수</td><td>검사 코드</td></tr></table>
+    <p class="sub">Response — Flow&lt;TestItemSpecimenListResponse&gt; (spcmId, tstCd, spcmCd, spcmNm?, sortOrder, estlYn, creator, createDtime, updater?, updateDtime?)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bts/item/base/{tstCd}/ref-items</span><span class="opname">getRefItemsByTstCd</span></div>
+    <p class="desc">검사종목 참고치 목록 조회</p>
+    <p class="sub">Path Parameters / Query Parameters — TestItemRefRequest (hidden) / Header</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>tstCd</td><td>String (path)</td><td class="req">필수</td><td>검사 코드</td></tr><tr><td>refCateCd?, tstCd (query)</td><td>String?</td><td class="opt">선택</td><td>참조분류코드/검사코드</td></tr><tr><td>fo-lang</td><td>String (header)</td><td class="opt">선택 (기본 "ko")</td><td>언어</td></tr></table>
+    <p class="sub">Response — Flow&lt;TestItemRefResponse&gt; (refItemId, tstCd, refCd, refCateCd?, sortOrder?, refNm, refEngNm?, estlYn, refType?, dataFormat?, refMinVal?, refMaxVal?)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bts/item/base/{tstCd}/essential-docs</span><span class="opname">getEssentialDocsByTest</span></div>
+    <p class="desc">검사종목 필수서류 목록 조회</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>tstCd</td><td>String</td><td class="req">필수</td><td>검사 코드</td></tr></table>
+    <p class="sub">Response — Flow&lt;TestItemEssentialDocListResponse&gt; (itemEstlDocId, tstCd, docCd, docDivCd, docNm)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bts/item/base/{tstCd}/fo-essential-docs</span><span class="opname">getFoEssentialDocsByTest</span></div>
+    <p class="desc">검사종목 필수서류 목록 조회 (fo-ui)</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>tstCd</td><td>String</td><td class="req">필수</td><td>검사 코드</td></tr></table>
+    <p class="sub">Response — Flow&lt;TestItemEssentialDocFoResponse&gt; (itemEstlDocId, docCd, docNm, docEngNm?, docFileId?, docEngFileId?)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bts/item/base/{tstCd}/fo-detail</span><span class="opname">getTestItemDetail</span></div>
+    <p class="desc">검사종목 상세 조회 (fo-ui)</p>
+    <p class="sub">Path Parameters / Header</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>tstCd</td><td>String (path)</td><td class="req">필수</td><td>검사 코드</td></tr><tr><td>fo-lang</td><td>String (header)</td><td class="opt">선택 (기본 "ko")</td><td>언어</td></tr></table>
+    <p class="sub">Response — TestItemDetailResponse (tstCd, tstNm, tstMethodCd?, tstDayweek?, tstTatday?, insuCd?, insuCateNo?, clncSgnf?, takeQnty?, strgMethod?, spcmStbl?, caution?, specimenInfo?, stndPrice?, cntnFileId?, cntnNm?)</p>
+  </div>
+</div>
+</body>
+</html>

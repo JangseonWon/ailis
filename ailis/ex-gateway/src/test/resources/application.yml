@@ -1,0 +1,27 @@
+spring:
+  main:
+    allow-bean-definition-overriding: true
+  cloud:
+    config:
+      enabled: false
+
+# Test environment service URLs (stub values)
+uri:
+  services:
+    - name: sales-service
+      endPoint: http://localhost:8300
+    - name: tst-service
+      endPoint: http://localhost:8500
+    - name: req-service
+      endPoint: http://localhost:8340
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+logging:
+  level:
+    root: WARN
+    com.idrsys.ailis: DEBUG

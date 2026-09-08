@@ -1,0 +1,50 @@
+{
+  "title": "사용자 설정",
+  "search": {
+    "userName": "사용자명",
+    "userId": "사용자ID",
+    "loginStatus": "로그인가능여부",
+    "regDate": "등록일"
+  },
+  "radio": {
+    "available": "가능",
+    "unavailable": "불가"
+  },
+  "col": {
+    "loginId": "사용자 ID",
+    "hpCustDiv": "고객구분",
+    "loginNm": "사용자명",
+    "loginPersonContact": "연락처",
+    "useYn": "사용여부",
+    "creator": "등록자",
+    "createDtime": "등록일시"
+  },
+  "form": {
+    "loginNm": "사용자명",
+    "loginId": "사용자 ID",
+    "hpCustDiv": "고객구분",
+    "loginPersonContact": "연락처",
+    "useYn": "사용여부",
+    "loginPswd": "비밀번호",
+    "loginPswdConfirm": "비밀번호 확인"
+  },
+  "btn": {
+    "register": "등록",
+    "cancel": "취소",
+    "save": "저장"
+  },
+  "useYn": {
+    "active": "사용",
+    "inactive": "미사용"
+  },
+  "error": {
+    "pswdRequired": "비밀번호를 입력해주세요.",
+    "pswdMismatch": "비밀번호가 일치하지 않습니다.",
+    "contactFormat": "연락처 형식이 올바르지 않습니다. (xxx-xxxx-xxxx)"
+  },
+  "msg": {
+    "selectRow": "목록에서 행을 선택하세요.",
+    "duplicateId": "사용자 ID가 이미 존재합니다.",
+    "alert": "알림"
+  }
+}

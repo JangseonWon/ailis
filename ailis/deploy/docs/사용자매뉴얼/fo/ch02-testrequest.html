@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>검사 의뢰하기 · FO 고객 매뉴얼</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/manual.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">사용자 매뉴얼</a> <span class="sep">›</span> <a href="index.html">FO 고객 매뉴얼</a> <span class="sep">›</span> <span>2장 검사 의뢰하기</span></div>
+  <h1>2장. 검사 의뢰하기</h1>
+  <p class="subtitle">신규 검사를 의뢰하고, 등록한 의뢰 건을 조회·수정하는 방법을 안내합니다.</p>
+
+  <div class="card">
+    <h2><span class="step-no">1</span>신규 의뢰 등록하기</h2>
+    <p class="desc">환자(수진자) 1건에 대한 검사를 의뢰할 때 사용합니다. 상단 메뉴 <b>검사의뢰등록 → 의뢰등록</b>에서 <b>등록</b> 버튼을 눌러 진입합니다.</p>
+    <img class="screenshot" src="../assets/fo/fo-testrequestform-1.jpg" alt="검사 의뢰 등록 폼 작성 예시">
+    <ol class="steps">
+      <li>수진자명, 차트번호, 생년월일, 성별을 입력합니다. (모두 필수, 나이는 생년월일로 자동 계산됩니다)</li>
+      <li>검체채취일자와 검체수를 입력합니다. (필수)</li>
+      <li>진료과목·병동·담당의사·메모는 필요할 때만 입력합니다. (선택)</li>
+      <li>하단 <b>의뢰검사목록</b>의 <b>등록</b> 버튼을 누르면 검사 검색 팝업이 열립니다. 의뢰할 검사를 검색해 선택하면 목록에 추가됩니다.</li>
+      <li>검사에 따라 오른쪽 <b>추가정보</b> 영역에 입력란이 나타나면 함께 입력합니다(예: 임신주수, 몸무게 등).</li>
+      <li>내용을 확인한 뒤 <b>저장</b> 버튼을 눌러 등록을 완료합니다.</li>
+    </ol>
+    <div class="callout warn"><span class="callout-label">주의</span>수진자명·차트번호·생년월일·성별·검체채취일자·검체수는 빨간 점(*)이 표시된 필수 항목입니다. 검사 선택 시 나타나는 <b>추가정보</b>의 필수 표시 항목도 마찬가지로, 필수 항목을 비워두면 저장되지 않습니다.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="step-no">2</span>엑셀로 여러 건 한 번에 의뢰하기</h2>
+    <p class="desc">여러 환자를 한 번에 의뢰해야 할 때는 엑셀 양식을 사용합니다. <b>검사의뢰등록 → 의뢰 엑셀 업로드</b>에서 진행합니다.</p>
+    <img class="screenshot" src="../assets/fo/fo-testexcelupload.jpg" alt="의뢰 엑셀 업로드 화면">
+    <ol class="steps">
+      <li><b>양식 다운로드</b> 버튼으로 엑셀 양식을 받습니다.</li>
+      <li>양식에 맞춰 환자·검사 정보를 채운 뒤 저장합니다.</li>
+      <li><b>엑셀 등록</b> 버튼으로 파일을 업로드하면 행별로 자동 검증됩니다.</li>
+      <li>왼쪽 <b>파일목록</b>에서 파일을 선택하면 오른쪽 <b>의뢰정보</b>에 행별 데이터가 표시됩니다. 오류가 있는 행은 처리상태가 <b>검증실패</b>로 표시되며, <b>오류메시지</b> 컬럼에서 원인을 확인할 수 있습니다.</li>
+      <li>오류가 있는 행은 해당 셀을 클릭해 내용을 직접 수정한 뒤 <b>저장</b> 버튼으로 다시 검증합니다. 모든 행의 처리상태가 <b>정상</b>이어야 의뢰가 등록됩니다.</li>
+      <li>등록이 완료되면 <b>파일목록</b>의 <b>의뢰여부</b>에 체크가 표시됩니다. 업로드 후에는 반드시 의뢰여부가 체크되었는지 확인하세요.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2><span class="step-no">3</span>의뢰 목록 조회·수정하기</h2>
+    <p class="desc">등록한 의뢰 건을 조회하거나 내용을 수정할 때는 <b>검사의뢰등록 → 의뢰등록</b> 목록 화면을 이용합니다.</p>
+    <img class="screenshot" src="../assets/fo/fo-testrequest-list.jpg" alt="의뢰등록 목록 화면">
+    <ol class="steps">
+      <li>의뢰번호, 의뢰일자, 수진자명, 의뢰상태 중 원하는 조건으로 검색합니다.</li>
+      <li><b>조회</b> 버튼을 누르면 조건에 맞는 의뢰 목록이 그리드에 표시됩니다.</li>
+      <li>목록의 행을 클릭하면 해당 의뢰의 등록/수정 폼으로 이동해 내용을 확인·수정할 수 있습니다.</li>
+    </ol>
+  </div>
+
+  <div class="chapter-nav"><a href="ch01-start.html">← 이전: 1장 시작하기</a><a href="ch03-testresult.html">다음: 3장 검사 결과 확인하기 →</a></div>
+</div>
+</body>
+</html>

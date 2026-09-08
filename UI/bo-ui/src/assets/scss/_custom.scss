@@ -1,0 +1,519 @@
+@charset "utf-8";
+
+@use 'var' as *;
+
+// ======================================================================== //
+// file		: Custom Css
+// writer	: Ryu
+// date		: 20240423
+// ======================================================================== //
+
+/* react-code-preview reset s */
+.w-code-preview-demo-source h1, .w-code-preview-demo-source h2, .w-code-preview-demo-source h3, .w-code-preview-demo-source h4, .w-code-preview-demo-source h5, .w-code-preview-demo-source h6 {
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  margin-bottom: inherit;
+  margin-top: inherit;
+}
+
+/* react-code-preview reset e */
+
+/* common s */
+.api-hint {
+  @apply m-10 p-10 border border-clr-grid bg-slate-100;
+}
+
+.z-60 {
+  z-index: 60
+}
+
+.z-70 {
+  z-index: 70
+}
+
+.z-80 {
+  z-index: 80
+}
+
+.z-90 {
+  z-index: 90
+}
+
+.z-100 {
+  z-index: 100
+}
+
+.sffx-count,
+.sffx-price {
+  @apply flex justify-between items-center after:inline-block after:pl-1;
+}
+
+.sffx-count {
+  @apply after:content-['개'];
+}
+
+.sffx-price {
+  @apply after:content-['원'];
+}
+
+/* common e */
+
+/* header s */
+.cn-header-wrap {
+  height: $header-height;
+}
+
+/* header e */
+
+/* lnb s */
+.cn-lnb-wrap {
+  &.cn-top-header-h {
+    padding-bottom: $header-height;
+    top: $header-height !important;
+  }
+
+  .cn-lnb-w-extend {
+    width: $lnb-width-extend;
+  }
+
+  .cn-lnb-w-mini {
+    width: $lnb-width-mini;
+  }
+}
+
+/* lnb e */
+
+/* content-wrapper s */
+.cn-content-wrapper {
+  padding-top: ($header-height + 10px);
+  @media (min-width: #{$breakpoint-tablet}) {
+    &.cn-content-wrapper-mini {
+      padding-left: ($lnb-width-mini + 10px);
+    }
+    &.cn-content-wrapper-extend {
+      padding-left: ($lnb-width-extend + 10px);
+    }
+  }
+}
+
+/* content-wrapper e */
+
+/* box s */
+.cn-box-form,
+.cn-box-search,
+.cn-box-data, {
+  @apply border-x border-grid-brd border-t;
+  dl[class*='cn-grid-'] {
+    & > dt {
+      @apply flex items-center px-[16px] py-[10px] text-base font-normal leading-[16px] text-gray-700 bg-layout-bg border-x border-b border-grid-brd ml-[-1px];
+      &.cn-field-stroke {
+        @apply border-grid-brd-stroke -mt-[1px] border pt-[9px] bg-[#e7e7e7];
+        label {
+          @apply font-black;
+        }
+      }
+    }
+
+    & > dd {
+      @apply px-4 py-[4px] leading-6 text-base text-gray-600 border-b border-grid-brd align-middle min-h-row-md;
+      &.cn-inner-wrap {
+        @apply p-0 border-b-0;
+      }
+    }
+  }
+
+  dl.cn-grid-full {
+    @apply w-full grid md:grid-cols-[33.33%_66.66%] lg:grid-cols-[10%_90%];
+    > dd {
+    }
+
+    .merge {
+      @apply md:col-span-2 lg:col-span-5;
+    }
+  }
+
+  // 사용안함
+  //.cn-grid-full-div {
+  //  @apply grid md:grid-cols-3 lg:grid-cols-[10%_18%_18%_18%_18%_18%];
+  //  dd {
+  //    @apply grid md:grid-cols-2 md:col-span-2 md:mt-0 lg:grid-cols-5 lg:col-span-5 space-y-2 lg:space-x-2.5 lg:space-y-0;
+  //  }
+  //}
+  dl.cn-grid-half {
+    @apply grid md:grid-cols-[33.33%_66.66%] lg:grid-cols-[10%_40%_10%_40%];
+    > dd {
+      @apply md:mt-0;
+    }
+  }
+
+  dl.cn-grid-trisect {
+    @apply grid md:grid-cols-[33.33%_66.66%] lg:grid-cols-[10%_23%_10%_24%_10%_23%]
+  }
+
+  dl.cn-grid-verti {
+    @apply grid;
+    > dt {
+      @apply py-[10.5px] border-x-0 ml-0;
+    }
+  }
+
+  .cn-grid-verti-wrap {
+    @apply grid;
+    dl.cn-grid-verti {
+      > dt,
+      > dd {
+        @apply justify-center;
+      }
+
+      &:not(:first-child) {
+        > dt,
+        > dd {
+          @apply lg:border-l;
+        }
+      }
+    }
+  }
+
+  dl.cn-grid-flex {
+    @apply grid lg:grid-cols-[10%_40%_10%_40%];
+    > dt, > dd {
+      @apply col-span-2 lg:col-span-1;
+    }
+  }
+
+  dl.cn-grid-quarter {
+    @apply grid md:grid-cols-[33.33%_66.66%] lg:grid-cols-[10%_15%_10%_15%_10%_15%_10%_15%];
+  }
+}
+
+.cn-box-form {
+  dl {
+    dt.cn-field-hidden {
+      @apply hidden ;
+    }
+
+    dt.cn-field-white {
+      @apply bg-white ;
+    }
+
+    dt.cn-field-title label {
+      @apply font-extrabold text-base;
+    }
+  }
+}
+
+.input-req {
+  @apply after:inline-block after:pl-1 after:font-bold after:text-brand-600 after:content-['_*'];
+}
+
+/* box e */
+
+/* dashboard s */
+.cn-tabbox-point-status {
+  div[class^='tabs-item-title-'] {
+    @apply border-b-2 border-[#cccccc]
+  }
+
+  .active {
+    div.tabs-item-title-1 {
+      @apply border-b-2 border-[#e7431d]
+    }
+
+    div.tabs-item-title-2 {
+      @apply border-b-2 border-[#f25872]
+    }
+
+    div.tabs-item-title-3 {
+      @apply border-b-2 border-[#28b2a5]
+    }
+
+    div.tabs-item-title-4 {
+      @apply border-b-2 border-[#925fbe]
+    }
+  }
+}
+
+/* dashboard e */
+
+/* form s */
+#loginBox input:-webkit-autofill,
+#loginBox input:-webkit-autofill:hover,
+#loginBox input:-webkit-autofill:focus,
+#loginBox input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #fff inset;
+  box-shadow: 0 1000px #f0f0f0 inset;
+  -webkit-text-fill-color: #000;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* form e */
+
+/* FormInput s */
+.cn-text-center {
+  input {
+    text-align: center;
+  }
+}
+
+/* FormInput e */
+
+/* scrollbar custom s */
+body {
+  overflow-y: scroll;
+}
+
+.cn-scrollbar-custom {
+  &::-webkit-scrollbar {
+    background-color: #f1f1f1;
+    height: 8px;
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: #C1C1C1;
+    border: 2px solid #f1f1f1;
+    border-radius: 0;
+    //border-radius: 4px;
+  }
+}
+
+.cn-scrollbar-hide {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+  &::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera*/
+  }
+}
+
+/* scrollbar custom e */
+
+/* tree custom s */
+.cn-full-tree {
+  .cn-tree-body-wrap {
+    // content-wrapper-padding-top 53px
+    // page-title-height 53px
+    // page-title-margin 16px
+    // tree-button-top 38px
+    // content-wrapper-padding-bottom 40px
+    height: calc(100vh - 53px - 53px - 16px - 38px - 40px);
+  }
+}
+
+/* tree custom e */
+
+/* 테마미리보기 s */
+.cn-theme-preview-wrap {
+  //height:calc(100dvh - 53px - 20px - 20px - 20px)
+  height: calc(100dvh - 51px)
+}
+
+#ThemePreviewBox {
+  height: 100%;
+  width: 100%;
+}
+
+/* 테마미리보기 e */
+
+/* 파일업로드 이미지박스 s */
+.cn-upload-img-box {
+  max-width: 50%;
+}
+
+/* 파일업로드 이미지박스 e */
+
+.cn-modal-body {
+  scroll-behavior: smooth;
+}
+
+/* textarea 크기조절 막기 s */
+textarea {
+  resize: none;
+}
+
+/* textarea 크기조절 막기 e */
+
+.cn-date-input {
+  background-image: url("../../assets/images/icons/icon_calendar.png");
+  background-position: 6px center;
+  background-repeat: no-repeat;
+  background-size: 16px;
+}
+
+/* button s */
+.cn-link-underline {
+  @apply underline underline-offset-4 cursor-pointer;
+}
+
+/* button e */
+
+.cn-tabs {
+  .cn-tab-icon {
+    @apply text-gray-250
+  }
+
+  .cn-active-tap {
+    .cn-tab-icon {
+      @apply text-yellow-100
+    }
+  }
+}
+
+.cn-mdex-red {
+  @apply border-red-200 bg-red-50
+}
+
+.cn-mdex-blue {
+  @apply border-blue-200 bg-blue-50
+}
+
+.cn-mdex-green {
+  @apply border-green-200 bg-green-50
+}
+
+.cn-mdex-yellow {
+  @apply border-yellow-200 bg-yellow-50
+}
+
+.cn-mdex-purple {
+  @apply border-purple-200 bg-purple-50
+}
+
+// 테이블 체크박스 hidden
+.cn-table-check-hidden {
+  .p-checkbox {
+    display: none;
+  }
+}
+
+// primereact > carousel
+.cn-mdex-type-lank-carousel {
+  .p-carousel-container {
+    padding-top: 40px;
+    position: relative;
+
+    .p-carousel-prev,
+    .p-carousel-next {
+      margin-left: 0;
+      margin-right: 0;
+      position: absolute;
+      top: 0;
+    }
+
+    .p-carousel-prev {
+      right: 36px;
+    }
+
+    .p-carousel-next {
+      right: 0;
+    }
+  }
+}
+
+.cn-login-input {
+  padding: 16.5px 32px;
+}
+
+.cn-login-button {
+  width: 100%;
+  justify-content: center;
+  padding-top: 16px;
+  padding-bottom: 16px;
+  font-size: 13px;
+}
+
+.p-tabview-nav {
+  li:first-child {
+    .p-tabview-nav-link {
+      border-radius: 4px 0 0 0;
+    }
+  }
+}
+
+.progress-spinner-circle {
+  stroke-dasharray: 89, 200;
+  stroke-dashoffset: 0;
+  animation: p-progress-spinner-dash 1.2s ease-out infinite !important;
+  stroke-linecap: round;
+  stroke: #002B49 !important;
+}
+
+@keyframes p-progress-spinner-dash {
+  0% {
+    stroke-dasharray: 1, 200;
+    stroke-dashoffset: 0;
+  }
+
+  50% {
+    stroke-dasharray: 89, 200;
+    stroke-dashoffset: -35px;
+  }
+  100% {
+    stroke-dasharray: 89, 200;
+    stroke-dashoffset: -124px;
+  }
+}
+
+/* ConfirmDialog styling */
+.p-dialog.p-confirm-dialog {
+  width: 400px;
+
+  .p-dialog-content {
+    text-align: center;
+    font-size: 1.4rem;
+    padding: 1.5rem 1rem;
+    @apply flex justify-center items-center;
+  }
+
+  .p-dialog-footer {
+    @apply flex justify-center gap-2 pb-4;
+
+    .p-button {
+      &.p-button-primary {
+        // Primary button styles (already defined globally)
+      }
+
+      &.p-button-secondary {
+        // Secondary button styles (already defined globally)
+      }
+    }
+  }
+}
+
+.iframe-wrap iframe {
+  width: 100%;
+  height: 85vh;
+}
+
+/* 데이터테이블 오른쪽 프레임은 wrapper(border-r, primereact.custom.theme.ts)가 긋는다.
+   마지막 컬럼 셀의 border-r 까지 남기면 테이블이 래퍼 폭과 같을 때 2px 이중선이 되므로 끈다. */
+.cn-datatable-wrap .p-datatable-thead > tr > th:last-child,
+.cn-datatable-wrap .p-datatable-tbody > tr > td:last-child,
+.cn-datatable-wrap .p-datatable-tfoot > tr > td:last-child {
+  border-right-width: 0;
+}
+
+/* icon prop 만 있는 버튼(p-button-icon-only): PrimeReact 가 빈 라벨 스팬(&nbsp;)을
+   함께 렌더링하고 그 라벨이 gap 을 차지해 아이콘이 중앙에서 왼쪽으로 밀린다.
+   빈 라벨을 숨기고 중앙 정렬을 명시한다. (뷰어 확대/축소/되돌리기 등) */
+.p-button.p-button-icon-only .p-button-label {
+  display: none;
+}
+.p-button.p-button-icon-only {
+  justify-content: center;
+}
+
+/* fit-up-to-max 테이블 (opt-in 마커).
+   scrollHeight='flex' 는 "컨테이너를 채워라"라서 행이 1개여도 래퍼가
+   영역 전체로 늘어난다. 픽셀 scrollHeight 가 max-height 로 동작하는 것처럼
+   "내용만큼, 최대 컨테이너까지, 넘치면 내부 스크롤"로 완화한다.
+   (검사의뢰등록의 검사항목/검사서비스 목록에만 사용) */
+.cn-dt-fit .p-datatable {
+  height: auto;
+  max-height: 100%;
+}
+.cn-dt-fit .p-datatable-wrapper {
+  flex: 0 1 auto;
+  height: auto;
+  max-height: 100%;
+}

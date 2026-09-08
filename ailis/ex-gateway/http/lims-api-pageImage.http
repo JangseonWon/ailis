@@ -1,0 +1,1326 @@
+### LIMS 결과 API 테스트
+### 변수 설정
+@tstReqDtNo = 202604289711234
+@tstCd = H005
+@limsApiKey = QkVBQkFBNjUtNjFGRC00RUFDLTgxRTktODA2Qzc5MjAxMjM2
+@transmissionId = 0002B832-9EFA-4AC1-8BF0-0B2FB0726212
+
+###
+### 3-1. 페이지별 이미지 업로드 (1/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_1.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_1.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+1
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-2. 페이지별 이미지 업로드 (2/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_2.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_2.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+2
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-3. 페이지별 이미지 업로드 (3/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_3.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_3.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+3
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-4. 페이지별 이미지 업로드 (4/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_4.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_4.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+4
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-5. 페이지별 이미지 업로드 (5/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_5.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_5.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+5
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-6. 페이지별 이미지 업로드 (6/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_6.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_6.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+6
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-7. 페이지별 이미지 업로드 (7/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_7.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_7.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+7
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-8. 페이지별 이미지 업로드 (8/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_8.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_8.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+8
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-9. 페이지별 이미지 업로드 (9/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_9.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_9.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+9
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-10. 페이지별 이미지 업로드 (10/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_10.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_10.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+10
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-11. 페이지별 이미지 업로드 (11/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_11.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_11.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+11
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-12. 페이지별 이미지 업로드 (12/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_12.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_12.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+12
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-13. 페이지별 이미지 업로드 (13/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_13.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_13.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+13
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-14. 페이지별 이미지 업로드 (14/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_14.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_14.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+14
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-15. 페이지별 이미지 업로드 (15/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_15.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_15.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+15
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-16. 페이지별 이미지 업로드 (16/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_16.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_16.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+16
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-17. 페이지별 이미지 업로드 (17/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_17.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_17.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+17
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-18. 페이지별 이미지 업로드 (18/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_18.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_18.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+18
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-19. 페이지별 이미지 업로드 (19/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_19.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_19.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+19
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-20. 페이지별 이미지 업로드 (20/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_20.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_20.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+20
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-21. 페이지별 이미지 업로드 (21/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_21.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_21.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+21
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-22. 페이지별 이미지 업로드 (22/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_22.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_22.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+22
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-23. 페이지별 이미지 업로드 (23/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_23.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_23.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+23
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-24. 페이지별 이미지 업로드 (24/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_24.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_24.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+24
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-25. 페이지별 이미지 업로드 (25/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_25.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_25.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+25
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-26. 페이지별 이미지 업로드 (26/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_26.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_26.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+26
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-27. 페이지별 이미지 업로드 (27/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_27.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_27.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+27
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-28. 페이지별 이미지 업로드 (28/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_28.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_28.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+28
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-29. 페이지별 이미지 업로드 (29/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_29.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_29.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+29
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-30. 페이지별 이미지 업로드 (30/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_30.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_30.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+30
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-31. 페이지별 이미지 업로드 (31/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_31.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_31.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+31
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-32. 페이지별 이미지 업로드 (32/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_32.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_32.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+32
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-33. 페이지별 이미지 업로드 (33/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_33.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_33.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+33
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-34. 페이지별 이미지 업로드 (34/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_34.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_34.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+34
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-35. 페이지별 이미지 업로드 (35/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_35.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_35.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+35
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-36. 페이지별 이미지 업로드 (36/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_36.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_36.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+36
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-37. 페이지별 이미지 업로드 (37/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_37.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_37.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+37
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-38. 페이지별 이미지 업로드 (38/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_38.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_38.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+38
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-39. 페이지별 이미지 업로드 (39/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_39.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_39.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+39
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-40. 페이지별 이미지 업로드 (40/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_40.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_40.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+40
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-41. 페이지별 이미지 업로드 (41/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_41.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_41.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+41
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-42. 페이지별 이미지 업로드 (42/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_42.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_42.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+42
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-43. 페이지별 이미지 업로드 (43/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_43.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_43.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+43
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-44. 페이지별 이미지 업로드 (44/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_44.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_44.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+44
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-45. 페이지별 이미지 업로드 (45/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_45.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_45.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+45
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-46. 페이지별 이미지 업로드 (46/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_46.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_46.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+46
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-47. 페이지별 이미지 업로드 (47/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_47.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_47.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+47
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-48. 페이지별 이미지 업로드 (48/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_48.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_48.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+48
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-49. 페이지별 이미지 업로드 (49/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_49.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_49.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+49
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-50. 페이지별 이미지 업로드 (50/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_50.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_50.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+50
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-51. 페이지별 이미지 업로드 (51/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_51.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_51.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+51
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-52. 페이지별 이미지 업로드 (52/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_52.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_52.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+52
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-53. 페이지별 이미지 업로드 (53/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_53.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_53.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+53
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-54. 페이지별 이미지 업로드 (54/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_54.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_54.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+54
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### 3-55. 페이지별 이미지 업로드 (55/55)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050_55.jpg"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050_55.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+55
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--

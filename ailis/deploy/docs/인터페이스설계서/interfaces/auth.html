@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>인증/인가 체계 · 인터페이스 설계서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; --accent-soft:#e6f3f2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; --accent-soft:#16302d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 6px; font-size:1.5rem; }
+.route { font-family:ui-monospace,Consolas,monospace; font-size:0.95rem; color:var(--accent); margin-bottom:18px; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; margin:6px 0 0; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:4px; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+code { background:var(--accent-soft); padding:1px 5px; border-radius:3px; font-size:0.88rem; }
+.note{font-size:0.82rem; color:var(--muted); margin-top:6px;}
+.sub{margin:14px 0 4px;font-weight:600;font-size:0.82rem;color:var(--muted);}
+.flow { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:16px 20px; font-family:ui-monospace,Consolas,monospace; font-size:0.85rem; line-height:1.8; white-space:pre; overflow-x:auto; margin:8px 0; }
+.overview-table td { vertical-align:top; }
+.overview-table th { width:160px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">인터페이스 목록</a> <span class="sep">›</span> 공통 <span class="sep">›</span> <span>인증/인가 체계</span></div>
+  <h1>인증/인가 체계</h1>
+  <div class="route">ApiKeyAuthenticationFilter · 모든 인바운드 요청에 공통 적용</div>
+
+  <div class="card">
+    <h2>필터 체인</h2>
+    <table class="overview-table">
+      <tr><th>필터</th><th>Order</th><th>역할</th></tr>
+      <tr><td>ApiKeyAuthenticationFilter</td><td>1</td><td>API Key 추출 → 검증 → ClientInfo 설정</td></tr>
+      <tr><td>ExtApiAccessLogFilter</td><td>2</td><td>요청/응답 로깅 (인증 후)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>인증 흐름</h2>
+    <div class="flow">요청 수신
+  │
+  ├─ 경로가 제외 대상인가? (/actuator, /health, /api-docs, /swagger-ui, /webjars, /doc, OPTIONS)
+  │   └─ YES → 인증 생략, 다음 필터로
+  │
+  ├─ LIMS bypassMode=true 이고 경로가 /api/lims/** 인가?
+  │   └─ YES → 인증 생략, 다음 필터로
+  │
+  ├─ Authorization 헤더 추출
+  │   ├─ Labs API (/labs/**): "Bearer {token}" 형식 필수
+  │   └─ Partner/기타: "Bearer {token}" 또는 "{token}" (Bearer 없이도 가능)
+  │
+  ├─ sales-service: POST /api/inner/custs/auth-keys/validate 호출
+  │   ├─ 실패 → 401 Unauthorized
+  │   └─ 성공 → InnerAuthKeyValidateResponse 수신
+  │
+  ├─ custStatCd == "CSST_N" (정상) 확인
+  │   └─ NO → 401 Unauthorized
+  │
+  └─ ClientInfo를 Exchange Attributes에 저장 → 다음 필터로</div>
+  </div>
+
+  <div class="card">
+    <h2>ClientInfo (인증 컨텍스트)</h2>
+    <p class="desc">인증 성공 시 ServerWebExchange attributes에 저장되어 이후 Controller/Service에서 참조</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>apiKey</td><td>String</td><td>원본 API Key</td></tr>
+      <tr><td>organizationSerial</td><td>String</td><td>고객 코드 (custCd)</td></tr>
+      <tr><td>organizationName</td><td>String</td><td>고객명 (custNm)</td></tr>
+      <tr><td>custMstId</td><td>String</td><td>고객 마스터 ID</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>인터페이스별 인증 방식 요약</h2>
+    <table>
+      <tr><th>인터페이스</th><th>헤더 형식</th><th>비고</th></tr>
+      <tr><td>Labs 의뢰 API</td><td><code>Authorization: Bearer {apiKey}</code></td><td>Bearer 접두어 필수</td></tr>
+      <tr><td>LIMS 결과 API</td><td><code>Authorization: Bearer {apiKey}</code></td><td>bypassMode 시 생략 가능</td></tr>
+      <tr><td>Partner 의뢰 API</td><td><code>Authorization: {apiKey}</code></td><td>Bearer 접두어 선택적</td></tr>
+      <tr><td>i-MED 문서 API</td><td><code>Authorization: Bearer {apiKey}</code></td><td></td></tr>
+      <tr><td>BI 파일 API</td><td><code>Authorization: Bearer {apiKey}</code></td><td></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>인증 제외 경로</h2>
+    <table>
+      <tr><th>경로 패턴</th><th>설명</th></tr>
+      <tr><td><code>/actuator/**</code></td><td>Spring Actuator 헬스/메트릭</td></tr>
+      <tr><td><code>/health</code></td><td>헬스체크</td></tr>
+      <tr><td><code>/api-docs/**</code></td><td>OpenAPI 문서</td></tr>
+      <tr><td><code>/swagger-ui/**</code></td><td>Swagger UI</td></tr>
+      <tr><td><code>/webjars/**</code></td><td>정적 리소스</td></tr>
+      <tr><td><code>/doc/**</code></td><td>문서</td></tr>
+      <tr><td>OPTIONS (모든 경로)</td><td>CORS preflight</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>접근 로그 기록 (ExtApiAccessLogFilter)</h2>
+    <p class="desc">인증 필터 이후(Order=2) 실행되며 아래 경로에 대해 요청/응답을 비동기 로깅</p>
+    <table>
+      <tr><th>로깅 대상 경로</th><th>인터페이스 유형</th></tr>
+      <tr><td><code>/api/lims/**</code></td><td>LIMS</td></tr>
+      <tr><td><code>/labs/requests/**</code></td><td>LABS</td></tr>
+      <tr><td><code>/api/samples/**</code></td><td>PARTNER_V1 / PARTNER_V2</td></tr>
+      <tr><td><code>/api/requests</code></td><td>PARTNER_V1 / PARTNER_V2</td></tr>
+    </table>
+    <p class="sub">기록 항목</p>
+    <table>
+      <tr><th>항목</th><th>설명</th></tr>
+      <tr><td>인터페이스 유형</td><td>LIMS, LABS, PARTNER_V1, PARTNER_V2</td></tr>
+      <tr><td>HTTP method, path</td><td>요청 메서드 및 경로</td></tr>
+      <tr><td>요청 본문</td><td>JSON 요청만 (multipart 제외)</td></tr>
+      <tr><td>응답 상태, 본문</td><td>HTTP 상태 코드 및 응답 본문</td></tr>
+      <tr><td>소요 시간</td><td>밀리초 단위</td></tr>
+      <tr><td>고객 코드</td><td>ClientInfo에서 추출</td></tr>
+      <tr><td>검사 식별자</td><td>tstReqDtNo, tstCd (경로에서 추출)</td></tr>
+    </table>
+    <p class="note">저장: req-service의 <code>POST /api/inner/ext-api-logs</code>로 비동기 전송 (fire-and-forget, 실패 무시)</p>
+  </div>
+
+</div>
+</body>
+</html>

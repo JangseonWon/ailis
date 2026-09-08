@@ -1,0 +1,60 @@
+### 관리자 Login 요청
+POST {{api-service}}/api/auth/adminLogin
+Content-Type: application/json
+Accept: application/json
+
+{
+  "adminId": "TEST001",
+  "passwd": "test1234"
+}
+
+> {%
+    client.global.set("accessToken", response.headers.valuesOf("Set-Cookie")
+        .find(function(cookie) { return (cookie.split(";")[0].split("=")[0] === "accessToken"); } ).split(";")[0].split("=")[1]
+    );
+    client.global.set("refreshToken", response.headers.valuesOf("Set-Cookie")
+        .find(cookie => cookie.split(";")[0].split("=")[0] === "refreshToken").split(";")[0].split("=")[1]
+    );
+    client.log("global 쿠키: accessToken="+client.global.get("accessToken") + "\n          refreshToken="+ client.global.get("refreshToken"));
+%}
+
+###연동 의뢰 등록 화면 조회(page)
+
+GET {{api-service}}/api/req/rbs/api-requests
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+###연동 의뢰 단일 조회
+
+GET {{api-service}}/api/req/rbs/api-requests/F172/202601237075050
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+###연동 의뢰 검색
+
+POST {{api-service}}/api/req/rbs/api-requests/search
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+{
+  "requestDataFrom": "2026-02-01",
+  "requestDataTo": "2026-03-09",
+  "rgstCd": "RGST_UW"
+}
+
+###연동 의뢰 실 등록
+POST {{api-service}}/api/req/rbs/api-requests/register
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+{
+  "apiRequestIds": [
+    "aa0019c2-dd06-4a88-a1fa-203b4dc9caa0",
+    "e6c9476f-f5de-467c-88ca-d0a56f7469a9",
+    "2a26807c-46da-4427-967c-22613ca95ad5"
+  ]
+}

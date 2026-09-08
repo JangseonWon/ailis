@@ -1,0 +1,194 @@
+### 청구 baseline 순서 2026.08.30
+### 3. LabRegInfo          → rbs_patient
+### 8. LabRegOrder         → rbs_tst_item (INSERT)
+### 10. LabRegTest          → rbs_tst_item (UPDATE)
+### 6. ProgCompPriceExtra  → scs_cust_charge
+
+### 19. ProgCompBankBook    → sbl_colledger (원장)
+### 20. ProgCompDemand      → sbl_demand (청구)
+### 21. ProgMoneyAccount    → sbl_colbill + sbl_colbill_detail (수금)
+
+### mssql-ct-sync-service 어드민 API
+### sales_scm.scs_cust_mst 의 api-key 초기 한번 맞춰야됨 [ 백업테이블 - > 운영테이블 ]
+### [마이그 종료 후 제거 대상 테이블]
+###   - base_scm._mig_cco_user_full_bak  (cco_user 백업)
+###   - sales_scm.ct_appr_no_map         (승인 매핑)
+###   - base_scm.ct_sync_control         (CT 동기화 제어)
+### 변수 설정
+@baseUrl = https://aris-boapi.gcgenome.com/ct-sync
+@adminToken = MkE1M0FGNjAtQUQ5Qi00QzBBLTk2RTQtQjk1MDIxM0U2QkI1
+
+###
+### ──────────────── 조회 API ────────────────
+
+###
+### 동기화 상태 전체 조회 (ct_sync_control)
+GET {{baseUrl}}/admin/sync/status
+Authorization: Bearer {{adminToken}}
+
+###
+### 현재 베이스라인 실행 중인 테이블 조회
+GET {{baseUrl}}/admin/baseline/status
+Authorization: Bearer {{adminToken}}
+
+
+###
+### ──────────────── 베이스라인 실행 (순서 중요) ────────────────
+### Tier 1: 선행 의존 없음 — 먼저 실행
+
+### 1. baseline 설정 이후 api key 맞추고,   select *from sales_scm.scs_cust_mst where bzoffi_cd is null 항목들 update 진행필요
+### 오픈할 때 여기는 base뜨지말자 [ 거래처마스터 , 맞출게 너무많다 , 테스트데이터 좀 있으면 어떠리 ]
+### [ "91800100"	"91800000" ] Genome 영업소
+### 1. ProgCompCode → scs_cust_mst (거래처 마스터)
+### POST {{baseUrl}}/admin/baseline/ProgCompCode
+### Authorization: Bearer {{adminToken}}
+
+###
+### 2. LabTestCode → bts_item, bts_item_sub, bts_item_dept, rbs_spcm (팬아웃 4핸들러)
+POST {{baseUrl}}/admin/baseline/LabTestCode
+Authorization: Bearer {{adminToken}}
+
+###
+### 3. LabRegInfo → rbs_patient
+POST {{baseUrl}}/admin/baseline/LabRegInfo
+Authorization: Bearer {{adminToken}}
+
+###
+### ──────────────── Tier 2: Tier 1 완료 후 실행 ────────────────
+
+### 오픈할 때 여기는 base뜨지말자 [ 거래처마스터 , 맞출게 너무많다 , 테스트데이터 좀 있으면 어떠리 ]
+### 4. ProgCompSubCode → scs_cust_mst (ProgCompCode 이후)
+### POST {{baseUrl}}/admin/baseline/ProgCompSubCode
+### Authorization: Bearer {{adminToken}}
+
+###
+### 5. LabTransMatchCode → scs_cust_match (ProgCompCode + LabTestCode 이후)
+POST {{baseUrl}}/admin/baseline/LabTransMatchCode
+Authorization: Bearer {{adminToken}}
+
+###
+### 6. ProgCompPriceExtra → scs_cust_charge (ProgCompCode 이후)
+POST {{baseUrl}}/admin/baseline/ProgCompPriceExtra
+Authorization: Bearer {{adminToken}}
+
+###
+### 7. ProgCompOrderChange → scs_cust_tst_price (ProgCompCode 이후)
+POST {{baseUrl}}/admin/baseline/ProgCompOrderChange
+Authorization: Bearer {{adminToken}}
+
+###
+### 8. LabRegOrder → rbs_tst_req (LabRegInfo 이후)
+POST {{baseUrl}}/admin/baseline/LabRegOrder
+Authorization: Bearer {{adminToken}}
+
+###
+### ──────────────── Tier 3: 순서 무관 ────────────────
+
+###
+### 9. LabRegSample → rbs_spcm
+POST {{baseUrl}}/admin/baseline/LabRegSample
+Authorization: Bearer {{adminToken}}
+
+###
+### 10. LabRegTest → rbs_tst_item
+POST {{baseUrl}}/admin/baseline/LabRegTest
+Authorization: Bearer {{adminToken}}
+
+###
+### 11. LabRegResult (CopyManager, 20.5M)
+POST {{baseUrl}}/admin/baseline/LabRegResult
+Authorization: Bearer {{adminToken}}
+
+###
+### 12. LabTransTotalCustomData (CopyManager, 5.7M)
+POST {{baseUrl}}/admin/baseline/LabTransTotalCustomData
+Authorization: Bearer {{adminToken}}
+
+###
+### 13. LabRegFile → tbs_tst_report + csy_atch_file (멀티타겟)
+POST {{baseUrl}}/admin/baseline/LabRegFile
+Authorization: Bearer {{adminToken}}
+
+###
+### 13-1. LabRegInfoFile → csy_atch_file (REQ_DOC) + rbs_patient.atch_file_grup_id (LabRegInfo 이후) [ 2026.07.01  이번주 labreginfo - > labreginfofile  작업해야됨 ]
+POST {{baseUrl}}/admin/baseline/LabRegInfoFile
+Authorization: Bearer {{adminToken}}
+
+###
+### 14. LabRegUrl → tbs_tst_url
+POST {{baseUrl}}/admin/baseline/LabRegUrl
+Authorization: Bearer {{adminToken}}
+
+###
+### 15. GeneDataResult (CopyManager, 869K) → gene_tst_rst
+POST {{baseUrl}}/admin/baseline/GeneDataResult
+Authorization: Bearer {{adminToken}}
+
+###
+### 16. LabOrderPrice → rbs_tst_req_price
+POST {{baseUrl}}/admin/baseline/LabOrderPrice
+Authorization: Bearer {{adminToken}}
+
+###
+### 17. LabReportCustom → bts_item_ref
+POST {{baseUrl}}/admin/baseline/LabReportCustom
+Authorization: Bearer {{adminToken}}
+
+###
+### 18. ProgSendTotalSMSLog → rbs_sms_snd_log
+POST {{baseUrl}}/admin/baseline/ProgSendTotalSMSLog
+Authorization: Bearer {{adminToken}}
+
+###
+### ──────────────── 승인 이력 베이스라인 ────────────────
+
+### 18-1. ProgCompOrderChangeApprovalLog → scs_appr_info (~72K)
+### 선행: ProgCompOrderChange(7번) 베이스라인 완료 후 실행
+### 후행: sql/appr_info_update.sql 수동 실행 (rbs_amt_chg.appr_info_no 갱신)
+POST {{baseUrl}}/admin/baseline/ProgCompOrderChangeApprovalLog
+Authorization: Bearer {{adminToken}}
+
+###
+### ──────────────── 사용자 마스터 베이스라인 (1회성, baseline 후 disabled) ────────────────
+
+### 22. ProgMember → cco_user (~350건, 베이스라인 전용)
+### MSSQL CT 활성화 필요: ALTER TABLE dbo.ProgMember ENABLE CHANGE_TRACKING
+### 선행: 없음
+### 후행: sql/cco_user_restore.sql 수동 실행 (TOBE 전용 계정 복원)
+### 후행: ct_sync_control에서 enabled=false 유지 (증분 폴링 안 함)
+POST {{baseUrl}}/admin/baseline/ProgMember
+Authorization: Bearer {{adminToken}}
+
+###
+### ──────────────── 청구/수금/원장 베이스라인 (1회성, baseline 후 disabled) ────────────────
+
+### 19. ProgCompBankBook → sbl_colledger (원장, 12.8K) — 1st
+POST {{baseUrl}}/admin/baseline/ProgCompBankBook
+Authorization: Bearer {{adminToken}}
+
+###
+### 20. ProgCompDemand → sbl_demand (청구, 10.4K) — 2nd
+POST {{baseUrl}}/admin/baseline/ProgCompDemand
+Authorization: Bearer {{adminToken}}
+
+###
+### 21. ProgMoneyAccount → sbl_colbill + sbl_colbill_detail (수금, 5.4K) — 3rd
+POST {{baseUrl}}/admin/baseline/ProgMoneyAccount
+Authorization: Bearer {{adminToken}}
+
+###
+### ──────────────── 거래처 연락처 베이스라인 (독립, CT 미연동) ────────────────
+
+### 23. CustContact → scs_cust_contact (ProgCompCode + ProgCompSubCode 담당자)
+### TRUNCATE 후 INSERT (~5K건, 수초)
+### 선행: ProgCompCode(1번), ProgCompSubCode(4번) 베이스라인 완료
+POST {{baseUrl}}/admin/baseline/CustContact
+Authorization: Bearer {{adminToken}}
+
+###
+### ──────────────── 테스트 ────────────────
+
+###
+### [토큰 오류 테스트] 401 기대
+POST {{baseUrl}}/admin/baseline/LabRegInfo
+Authorization: Bearer wrong-token

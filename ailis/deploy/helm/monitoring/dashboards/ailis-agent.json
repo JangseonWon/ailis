@@ -1,0 +1,296 @@
+{
+  "uid": "ailis-agent",
+  "title": "AILIS / 관제 에이전트 — 분석 보고",
+  "description": "관제 에이전트(AI)가 낸 분석 보고의 전문. Teams 요약의 링크가 이 화면으로 온다(사건이 미리 선택된 상태).",
+  "tags": [
+    "ailis",
+    "agent"
+  ],
+  "timezone": "Asia/Seoul",
+  "editable": true,
+  "graphTooltip": 1,
+  "schemaVersion": 39,
+  "version": 7,
+  "refresh": "1m",
+  "time": {
+    "from": "now-7d",
+    "to": "now"
+  },
+  "timepicker": {
+    "refresh_intervals": [
+      "30s",
+      "1m",
+      "5m"
+    ]
+  },
+  "links": [
+    {
+      "title": "개요로 돌아가기",
+      "type": "link",
+      "icon": "dashboard",
+      "url": "/d/ailis-overview",
+      "targetBlank": false,
+      "tooltip": "",
+      "asDropdown": false,
+      "includeVars": false,
+      "keepTime": true,
+      "tags": []
+    },
+    {
+      "title": "파드 일람",
+      "type": "link",
+      "icon": "dashboard",
+      "url": "/d/ailis-pods",
+      "targetBlank": false,
+      "tooltip": "kubectl get pods 관점",
+      "asDropdown": false,
+      "includeVars": false,
+      "keepTime": false,
+      "tags": []
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "loki",
+        "label": "로그 데이터소스",
+        "type": "datasource",
+        "query": "loki",
+        "hide": 2,
+        "current": {},
+        "refresh": 1,
+        "regex": "",
+        "options": [],
+        "includeAll": false,
+        "multi": false,
+        "skipUrlSync": false
+      },
+      {
+        "name": "inc",
+        "label": "사건",
+        "type": "query",
+        "datasource": {
+          "type": "loki",
+          "uid": "${loki}"
+        },
+        "query": "label_values({job=\"ops-agent-analysis\"}, incident)",
+        "refresh": 2,
+        "sort": 4,
+        "includeAll": true,
+        "allValue": ".*",
+        "multi": false,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "options": [],
+        "regex": "",
+        "skipUrlSync": false
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 2,
+      "type": "logs",
+      "title": "속보 — 무슨 일인가 (1단 상관관계 · $inc)",
+      "description": "사건 묶음 · 인과 사슬 · 데이터 신뢰도 경고. 항목 클릭으로 펼침.",
+      "datasource": {
+        "type": "loki",
+        "uid": "${loki}"
+      },
+      "gridPos": {
+        "h": 16,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "{job=\"ops-agent-analysis\", stage=\"속보\", incident=~\"$inc\"}",
+          "queryType": "range"
+        }
+      ],
+      "options": {
+        "showTime": true,
+        "showLabels": false,
+        "wrapLogMessage": true,
+        "prettifyLogMessage": false,
+        "enableLogDetails": true,
+        "dedupStrategy": "none",
+        "sortOrder": "Descending"
+      }
+    },
+    {
+      "id": 3,
+      "type": "logs",
+      "title": "상보 — 뭘 할 것인가 (2단 심층 + 3단 반대 · $inc)",
+      "description": "원인 가설 순위 · 권장 조치 · 반박 원문 JSON. 항목 클릭으로 펼침.",
+      "datasource": {
+        "type": "loki",
+        "uid": "${loki}"
+      },
+      "gridPos": {
+        "h": 16,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "{job=\"ops-agent-analysis\", stage=~\"상보|실패\", incident=~\"$inc\"}",
+          "queryType": "range"
+        }
+      ],
+      "options": {
+        "showTime": true,
+        "showLabels": false,
+        "wrapLogMessage": true,
+        "prettifyLogMessage": false,
+        "enableLogDetails": true,
+        "dedupStrategy": "none",
+        "sortOrder": "Descending"
+      }
+    },
+    {
+      "id": 6,
+      "type": "row",
+      "title": "도움말 · 사건 목록 (펼쳐서 보기)",
+      "collapsed": true,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 16
+      },
+      "panels": [
+        {
+          "id": 1,
+          "type": "text",
+          "title": "이 화면 읽는 법",
+          "gridPos": {
+            "h": 9,
+            "w": 12,
+            "x": 0,
+            "y": 17
+          },
+          "options": {
+            "mode": "markdown",
+            "content": "# 보는 순서\n\n1. 아래 **사건 목록**에서 시각을 확인하고, 상단 **사건** 드롭다운에서 선택한다\n   - 이름 규칙: `0820-1622_ailis-dev` = **8/20 16:22 시작, 주 영향 ailis-dev**\n   - Teams 링크로 왔다면 이미 선택돼 있다\n2. 좌(**속보** = 무슨 일인가) → 우(**상보** = 뭘 할 것인가) 순서로 읽는다\n3. 항목을 **클릭하면 전문**이 펼쳐진다\n\n# 주의\n\n- ⚠️ AI 판정은 **제안**이다. 조치 전 `확인:` 항목을 먼저 실행할 것\n- ⚠️ `이견 있음` 표시가 있으면 상보의 **반박 내용**을 반드시 읽을 것\n- Teams 는 같은 사건·단계당 24시간 1회만 재알림, 여기는 실행마다 쌓임 — 개수 차이 정상"
+          }
+        },
+        {
+          "id": 5,
+          "type": "table",
+          "title": "사건 목록",
+          "description": "여기서 시각을 보고 상단 '사건' 드롭다운에서 선택하면 아래 패널이 그 사건만 보여준다.",
+          "datasource": {
+            "type": "loki",
+            "uid": "${loki}"
+          },
+          "gridPos": {
+            "h": 9,
+            "w": 12,
+            "x": 12,
+            "y": 17
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "sum by (incident, stage) (count_over_time({job=\"ops-agent-analysis\"}[$__range]))",
+              "queryType": "instant"
+            }
+          ],
+          "transformations": [
+            {
+              "id": "organize",
+              "options": {
+                "excludeByName": {
+                  "Time": true
+                },
+                "renameByName": {
+                  "incident": "사건",
+                  "stage": "단계",
+                  "Value": "보고 수"
+                }
+              }
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "custom": {
+                "align": "left",
+                "filterable": true
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "showHeader": true,
+            "sortBy": [
+              {
+                "displayName": "사건",
+                "desc": true
+              }
+            ],
+            "footer": {
+              "show": false,
+              "reducer": [
+                "sum"
+              ],
+              "fields": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "row",
+      "title": "원본 증거 — 알림 시점 클러스터 스냅샷 (펼쳐서 보기)",
+      "collapsed": true,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 26
+      },
+      "panels": [
+        {
+          "id": 4,
+          "type": "logs",
+          "title": "블랙박스 스냅샷 (10분 간격, 알림이 떠 있는 동안만 저장)",
+          "description": "AI 보고의 근거가 된 원본 데이터. AI 판정이 의심될 때 같은 시각의 원본과 대조한다. 알림이 없을 때는 쌓이지 않는다.",
+          "datasource": {
+            "type": "loki",
+            "uid": "${loki}"
+          },
+          "gridPos": {
+            "h": 12,
+            "w": 24,
+            "x": 0,
+            "y": 27
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "{namespace=\"monitoring\", app=\"ops-agent\"}",
+              "queryType": "range"
+            }
+          ],
+          "options": {
+            "showTime": true,
+            "showLabels": false,
+            "wrapLogMessage": true,
+            "prettifyLogMessage": false,
+            "enableLogDetails": true,
+            "dedupStrategy": "none",
+            "sortOrder": "Descending"
+          }
+        }
+      ]
+    }
+  ]
+}

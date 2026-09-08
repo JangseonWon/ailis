@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>EstimateController · Backend API 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; --accent-soft:#e6f3f2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; --accent-soft:#16302d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 6px; font-size:1.5rem; }
+.route { font-family:ui-monospace,Consolas,monospace; font-size:0.95rem; color:var(--accent); margin-bottom:18px; }
+.badge { font-size:0.7rem; background:var(--accent-soft); color:var(--accent); padding:1px 6px; border-radius:4px; margin-left:8px; vertical-align:middle; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; margin:6px 0 0; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:4px; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+.m { display:inline-block; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:4px; color:#fff; margin-right:8px; vertical-align:middle; }
+.m-get{background:#2f855a} .m-post{background:#2b6cb0} .m-put{background:#b7791f} .m-delete{background:#c53030} .m-patch{background:#0f6e6e}
+.path{font-family:ui-monospace,Consolas,monospace; font-size:0.92rem; vertical-align:middle;}
+.opname{float:right; color:var(--muted); font-size:0.8rem;}
+.req{color:#c53030; font-weight:600;}
+.opt{color:var(--muted);}
+.sub{margin:14px 0 4px;font-weight:600;font-size:0.82rem;color:var(--muted);}
+.note{font-size:0.82rem; color:var(--muted); margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">API 목록</a> <span class="sep">›</span> sales-service <span class="sep">›</span> <span>EstimateController</span></div>
+  <h1>EstimateController</h1>
+  <div class="route">/api/estimates — 견적서 관리 API (Estimate)</div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/estimates</span><span class="opname">createEstimate</span></div>
+    <p class="desc">견적서 생성 — 견적서/거래명세서 생성 (응답 상태 201 Created)</p>
+    <p class="sub">Request Body — CreateEstimateCommand</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>docType</td><td>String ("EST": 견적서 / "TRN": 거래명세서)</td><td class="req">필수</td><td>문서 유형</td></tr>
+      <tr><td>regDt</td><td>LocalDate</td><td class="req">필수</td><td>등록일</td></tr>
+      <tr><td>title</td><td>String</td><td class="req">필수</td><td>제목</td></tr>
+      <tr><td>receiver / reference / writerEmpNo / deptCd / remark / note</td><td>String?</td><td class="opt">선택</td><td>수신처/참조/작성자/부서/비고/메모</td></tr>
+      <tr><td>items</td><td>List&lt;EstimateItemCommand&gt;?</td><td class="opt">선택</td><td>항목 (item, qnty, unitPrice, supval, addtax)</td></tr>
+    </table>
+    <p class="sub">Response — EstimateResponse</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>estimateId / docType / docNo</td><td>String</td><td>견적서 ID/문서유형/문서번호</td></tr>
+      <tr><td>regDt</td><td>LocalDate</td><td>등록일</td></tr>
+      <tr><td>title</td><td>String</td><td>제목</td></tr>
+      <tr><td>receiver / reference / writerEmpNo / deptCd / remark / note</td><td>String?</td><td>상세 정보</td></tr>
+      <tr><td>items</td><td>List&lt;EstimateItemResponse&gt;</td><td>항목 목록 (estimateDtlId, seq, item, qnty, unitPrice, supval, addtax, demandCharge 등)</td></tr>
+      <tr><td>totalSupval / totalAddtax / totalAmt</td><td>BigDecimal</td><td>합계 공급가액/부가세/총액</td></tr>
+      <tr><td>creator / createDtime</td><td>String / LocalDateTime</td><td>등록 정보</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-put">PUT</span><span class="path">/api/estimates/{estimateId}</span><span class="opname">updateEstimate</span></div>
+    <p class="desc">견적서 수정 — 견적서/거래명세서 수정</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>estimateId</td><td>String</td><td class="req">필수</td><td>견적서 ID</td></tr></table>
+    <p class="sub">Request Body — UpdateEstimateCommand (title, receiver, reference, writerEmpNo, deptCd, remark, note, items)</p>
+    <p class="sub">Response — EstimateResponse</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-delete">DELETE</span><span class="path">/api/estimates/{estimateId}</span><span class="opname">deleteEstimate</span></div>
+    <p class="desc">견적서 삭제 — 견적서/거래명세서 삭제</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>estimateId</td><td>String</td><td class="req">필수</td><td>견적서 ID</td></tr></table>
+    <p class="sub">Response — DeleteEstimateResponse (estimateId, deleted)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/estimates</span><span class="opname">getEstimateList</span></div>
+    <p class="desc">견적서 목록 조회 — 견적서 및 거래명세서 목록 조회</p>
+    <p class="sub">Query Parameters — EstimateSearchParam</p>
+    <table>
+      <tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>startDt / endDt</td><td>LocalDate</td><td class="req">필수</td><td>조회 기간</td></tr>
+      <tr><td>docType</td><td>String? ("EST"/"TRN")</td><td class="opt">선택</td><td>문서 유형</td></tr>
+      <tr><td>receiver / reference</td><td>String?</td><td class="opt">선택</td><td>수신처/참조</td></tr>
+    </table>
+    <p class="sub">Response — Flow&lt;EstimateResponse&gt; (위와 동일)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/estimates/{estimateId}</span><span class="opname">getEstimateDetail</span></div>
+    <p class="desc">견적서 상세 조회 — 견적서/거래명세서 상세 정보 조회</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>estimateId</td><td>String</td><td class="req">필수</td><td>견적서 ID</td></tr></table>
+    <p class="sub">Response — EstimateResponse</p>
+  </div>
+</div>
+</body>
+</html>

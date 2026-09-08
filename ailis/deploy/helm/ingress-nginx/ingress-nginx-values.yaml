@@ -1,0 +1,4 @@
+controller:
+  service:
+    externalIPs:
+      - 172.19.208.113

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>검사결과보고서 · AILIS 화면 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:900px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 18px; font-size:1.5rem; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; }
+.screenshot { max-width:100%; border:1px solid var(--border); border-radius:6px; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">화면 목록</a> <span class="sep">›</span> 검사결과 <span class="sep">›</span> <span>검사결과보고서</span></div>
+  <h1>검사결과보고서</h1>
+  <div class="card"><h2>화면 설명</h2><p class="desc">완료된 검사결과를 조회하고 결과지를 확인·재전송하는 화면. 좌측 목록에서 건을 선택하면 우측에 결과보고서 내용이 표시된다.</p></div>
+  <div class="card"><h2>스크린샷</h2><img class="screenshot" src="../assets/bo-401.jpg" alt="검사결과보고서 화면"></div>
+  <div class="card"><h2>검색 필터</h2><table><tr><th>검사일자</th><td>기간 검색</td></tr><tr><th>보고일</th><td>날짜 검색</td></tr><tr><th>거래처</th><td>검색</td></tr><tr><th>재수탁거래처</th><td>검색</td></tr><tr><th>의뢰#</th><td>범위 검색</td></tr><tr><th>검사종목</th><td>검색</td></tr><tr><th>검사부서</th><td>드롭다운 선택</td></tr><tr><th>수진자명</th><td>텍스트 검색</td></tr><tr><th>차트번호</th><td>텍스트 검색</td></tr><tr><th>배포여부</th><td>드롭다운 선택</td></tr><tr><th>워크코드</th><td>드롭다운 선택</td></tr></table></div>
+  <div class="card"><h2>버튼</h2><table><tr><th>버튼명</th><th>설명</th></tr><tr><th>초기화</th><td>조건 초기화</td></tr><tr><th>조회</th><td>조건으로 목록 검색</td></tr><tr><th>Excel 아이콘</th><td>결과 목록 엑셀 다운로드</td></tr><tr><th>결과재전송</th><td>선택 건 결과 재전송</td></tr></table></div>
+  <div class="card"><h2>그리드 / 목록</h2><p class="desc">좌측 그리드: 상태, 의뢰일자, 의뢰#, 수진자, 차트번호, 검사코드, 검사명, 거래처, 재수탁거래처, 타기관 등. 우측: 선택한 건의 검사결과 보고서 상세 뷰어(미선택 시 "검사결과를 선택하세요").</p></div>
+</div>
+</body>
+</html>

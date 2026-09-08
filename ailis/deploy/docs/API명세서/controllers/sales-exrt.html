@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>ExrtController · Backend API 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; --accent-soft:#e6f3f2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; --accent-soft:#16302d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 6px; font-size:1.5rem; }
+.route { font-family:ui-monospace,Consolas,monospace; font-size:0.95rem; color:var(--accent); margin-bottom:18px; }
+.badge { font-size:0.7rem; background:var(--accent-soft); color:var(--accent); padding:1px 6px; border-radius:4px; margin-left:8px; vertical-align:middle; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; margin:6px 0 0; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:4px; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+.m { display:inline-block; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:4px; color:#fff; margin-right:8px; vertical-align:middle; }
+.m-get{background:#2f855a} .m-post{background:#2b6cb0} .m-put{background:#b7791f} .m-delete{background:#c53030} .m-patch{background:#0f6e6e}
+.path{font-family:ui-monospace,Consolas,monospace; font-size:0.92rem; vertical-align:middle;}
+.opname{float:right; color:var(--muted); font-size:0.8rem;}
+.req{color:#c53030; font-weight:600;}
+.opt{color:var(--muted);}
+.sub{margin:14px 0 4px;font-weight:600;font-size:0.82rem;color:var(--muted);}
+.note{font-size:0.82rem; color:var(--muted); margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">API 목록</a> <span class="sep">›</span> sales-service <span class="sep">›</span> <span>ExrtController</span></div>
+  <h1>ExrtController</h1>
+  <div class="route">/api/custs/exrt — 환율 Controller</div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/custs/exrt</span><span class="opname">getExrtList (params=page)</span></div>
+    <p class="desc">환율 목록 조회 (페이징) — 쿼리에 page 파라미터가 있을 때 매칭</p>
+    <p class="sub">Query Parameters — ExrtSearchParam (hidden) + Pageable (기본 page=0, size=15)</p>
+    <table>
+      <tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>stndDtFrom / stndDtTo</td><td>LocalDate?</td><td class="opt">선택</td><td>기준일 범위</td></tr>
+      <tr><td>crcyCd</td><td>String?</td><td class="opt">선택</td><td>통화코드</td></tr>
+    </table>
+    <p class="sub">Response — Page&lt;ExrtListResponse&gt;</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>stndDt</td><td>LocalDate</td><td>기준일자</td></tr>
+      <tr><td>crcyCd</td><td>String</td><td>통화코드</td></tr>
+      <tr><td>stndExrt</td><td>BigDecimal</td><td>기준환율</td></tr>
+      <tr><td>creator / createDtime / updater / updateDtime</td><td>String / LocalDateTime</td><td>등록/수정 정보</td></tr>
+      <tr><td>exrtId</td><td>Long?</td><td>환율 ID</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/custs/exrt</span><span class="opname">getExrtsBy</span></div>
+    <p class="desc">환율 목록 조건 조회 (page 파라미터 없을 때 매칭)</p>
+    <p class="sub">Query Parameters</p>
+    <table>
+      <tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>stndDt</td><td>String? (yyyy-MM-dd)</td><td class="opt">선택</td><td>기준일자</td></tr>
+      <tr><td>crcyCd</td><td>String?</td><td class="opt">선택</td><td>통화코드</td></tr>
+    </table>
+    <p class="sub">Response — List&lt;ExrtResponse&gt;</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>exrtId</td><td>Long?</td><td>환율 ID</td></tr>
+      <tr><td>stndDt / crcyCd / stndExrt</td><td>LocalDate / String / BigDecimal</td><td>기준일자/통화코드/기준환율</td></tr>
+      <tr><td>creator / createDtime / updater / updateDtime</td><td>String / LocalDateTime</td><td>등록/수정 정보</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/custs/exrt/{exrtId}</span><span class="opname">getExrtDetail</span></div>
+    <p class="desc">환율 상세 조회</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>exrtId</td><td>Long</td><td class="req">필수</td><td>환율 ID</td></tr></table>
+    <p class="sub">Response — ExrtResponse (위와 동일)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/custs/exrt</span><span class="opname">createExrt</span></div>
+    <p class="desc">환율 등록</p>
+    <p class="sub">Request Body — ExrtCommand</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>stndDt</td><td>LocalDate</td><td class="req">필수</td><td>기준일자</td></tr>
+      <tr><td>crcyCd</td><td>String</td><td class="req">필수</td><td>통화코드</td></tr>
+      <tr><td>stndExrt</td><td>BigDecimal</td><td class="req">필수</td><td>기준환율</td></tr>
+    </table>
+    <p class="sub">Response — ExrtResponse</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-put">PUT</span><span class="path">/api/custs/exrt/{exrtId}</span><span class="opname">updateExrt</span></div>
+    <p class="desc">환율 수정</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>exrtId</td><td>Long</td><td class="req">필수</td><td>환율 ID</td></tr></table>
+    <p class="sub">Request Body — ExrtUpdateCommand</p>
+    <table><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>stndExrt</td><td>BigDecimal</td><td class="req">필수</td><td>기준환율</td></tr></table>
+    <p class="sub">Response — ExrtResponse</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-delete">DELETE</span><span class="path">/api/custs/exrt/{exrtId}</span><span class="opname">deleteExrt</span></div>
+    <p class="desc">환율 삭제</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>exrtId</td><td>Long</td><td class="req">필수</td><td>환율 ID</td></tr></table>
+  </div>
+</div>
+</body>
+</html>

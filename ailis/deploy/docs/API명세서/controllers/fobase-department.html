@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>DepartmentController · Backend API 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; --accent-soft:#e6f3f2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; --accent-soft:#16302d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 6px; font-size:1.5rem; }
+.route { font-family:ui-monospace,Consolas,monospace; font-size:0.95rem; color:var(--accent); margin-bottom:18px; }
+.badge { font-size:0.7rem; background:var(--accent-soft); color:var(--accent); padding:1px 6px; border-radius:4px; margin-left:8px; vertical-align:middle; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; margin:6px 0 0; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:4px; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+.m { display:inline-block; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:4px; color:#fff; margin-right:8px; vertical-align:middle; }
+.m-get{background:#2f855a} .m-post{background:#2b6cb0} .m-put{background:#b7791f} .m-delete{background:#c53030} .m-patch{background:#0f6e6e}
+.path{font-family:ui-monospace,Consolas,monospace; font-size:0.92rem; vertical-align:middle;}
+.opname{float:right; color:var(--muted); font-size:0.8rem;}
+.req{color:#c53030; font-weight:600;}
+.opt{color:var(--muted);}
+.sub{margin:14px 0 4px;font-weight:600;font-size:0.82rem;color:var(--muted);}
+.note{font-size:0.82rem; color:var(--muted); margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">API 목록</a> <span class="sep">›</span> fo-base-service <span class="sep">›</span> <span>DepartmentController</span></div>
+  <h1>DepartmentController <span class="note" style="display:inline">(@Tag: "부서 Controller")</span></h1>
+  <div class="route">/api/departments</div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/departments</span><span class="opname">findAllDepartmentsAsTree</span></div>
+    <p class="desc">findAllDepartmentsAsTree — 부서 트리 목록 조회</p>
+    <p class="sub">Response — List&lt;DepartmentTreeResponse&gt; (deptCd, deptNm, useYn, sortOrder, deptLvl, children: List&lt;DepartmentTreeResponse&gt; 재귀)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/departments/search</span><span class="opname">searchDepartmentsAsList</span></div>
+    <p class="desc">searchDepartmentsAsList — 부서 목록 리스트 조회</p>
+    <p class="sub">Query Parameters — DepartmentSearchParam</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>deptCd, deptNm, upDeptCd, deptTypeCd</td><td>String?</td><td class="opt">선택</td><td>부서코드/명/상위부서코드/부서유형코드</td></tr></table>
+    <p class="sub">Response — Flow&lt;DepartmentListResponse&gt; (deptCd, deptNm, deptHeadNm?, useYn, deptTypes?: List&lt;DeptTypeResponse&gt;{deptTypeCd, deptTypeNm}, branchBcd?, upDeptCd?)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/departments/{departmentId}</span><span class="opname">findDepartmentById</span></div>
+    <p class="desc">findDepartmentById — 부서 상세 조회</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>departmentId</td><td>String</td><td class="req">필수</td><td>부서 ID</td></tr></table>
+    <p class="sub">Response — DepartmentDetailResponse (deptCd, upDeptCd?, deptNm, deptAbbrNm?, deptEngNm?, deptEngAbbrNm?, deptLvl, sortOrder, deptheadId?, deptTypes?, locDivCd?, deptOpenDt?, deptCloseDt?, telNo?, faxNo?, zipcd?, addr1?, addr2?, bzoffiCd?, useYn, barcodeStartNo?, barcodeEndNo?, branchBcd?)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/departments/{departmentId}/users</span><span class="opname">findUsersByDepartmentId</span></div>
+    <p class="desc">findUsersByDepartmentId — 부서별 사용자 목록 조회</p>
+    <p class="sub">Path Parameters / Query Parameters — UserSearchParam + Pageable (기본 page=0, size=15)</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>departmentId</td><td>String</td><td class="req">필수</td><td>부서 ID</td></tr></table>
+    <p class="sub">Response — Page&lt;UserResponse&gt; (필드는 <a href="fobase-user.html">UserController</a> 참고)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/departments</span><span class="opname">registerDepartment</span></div>
+    <p class="desc">registerDepartment — 부서 등록 (<code>@Valid</code>, 201 Created)</p>
+    <p class="sub">Request Body — DepartmentRegisterCommand</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>deptCd, deptNm</td><td>String</td><td class="req">필수 (@NotBlank)</td><td>부서코드/명</td></tr>
+      <tr><td>upDeptCd, deptheadId</td><td>String?</td><td class="opt">선택</td><td>상위부서코드/부서장ID</td></tr>
+      <tr><td>deptLvl, sortOrder</td><td>Int</td><td class="req">필수 (@NotNull)</td><td>부서레벨/정렬순서</td></tr>
+      <tr><td>deptTypes</td><td>List&lt;String&gt;</td><td class="req">필수 (@NotEmpty)</td><td>부서유형 코드 리스트</td></tr>
+      <tr><td>deptAbbrNm, deptEngNm, deptEngAbbrNm</td><td>String?</td><td class="opt">선택</td><td>부서 약어명/영문명/영문약어명</td></tr>
+      <tr><td>deptOpenDt, deptCloseDt</td><td>LocalDate?</td><td class="opt">선택</td><td>개설일/폐쇄일</td></tr>
+      <tr><td>useYn</td><td>Boolean</td><td class="req">필수 (@NotNull)</td><td>사용 여부</td></tr>
+      <tr><td>telNo, faxNo, zipcd, addr1, addr2, bzoffiCd, barcodeStartNo, barcodeEndNo</td><td>String?</td><td class="opt">선택</td><td>전화/팩스/우편번호/주소1·2/사업자코드/바코드시작·종료번호</td></tr>
+    </table>
+    <p class="sub">Response — Department (domain model)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-put">PUT</span><span class="path">/api/departments/{departmentId}</span><span class="opname">updateDepartment</span></div>
+    <p class="desc">updateDepartment — 부서 수정 (<code>@Valid</code>)</p>
+    <p class="sub">Path Parameters / Request Body — DepartmentUpdateCommand (deptCd 제외 등록과 유사 필드 + locDivCd: String?)</p>
+    <p class="sub">Response — Department</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-delete">DELETE</span><span class="path">/api/departments/{departmentId}</span><span class="opname">deleteDepartment</span></div>
+    <p class="desc">deleteDepartment — 부서 삭제 (204 No Content)</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>departmentId</td><td>String</td><td class="req">필수</td><td>부서 ID</td></tr></table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/departments/simple-list</span><span class="opname">getSimpleDepartments</span></div>
+    <p class="desc">getSimpleDepartments — 부서 목록 리스트 조회 (검색 조건 부서 select box 데이터 조회용)</p>
+    <p class="sub">Query Parameters — DepartmentSimpleSearchParam</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>deptCd, deptNm, upDeptCd, deptTypeCd</td><td>String?</td><td class="opt">선택</td><td>부서코드/명/상위부서코드/부서유형코드</td></tr><tr><td>deptLvls</td><td>List&lt;Int&gt;</td><td class="opt">선택 (기본 빈 목록)</td><td>부서 레벨 목록</td></tr></table>
+    <p class="sub">Response — Flow&lt;DepartmentListSimpleResponse&gt; (deptCd, deptNm, upDeptCd?, deptLvl, sortOrder, branchBcd?)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/departments/autocomplete</span><span class="opname">getTestDepartmentAutoComplete</span></div>
+    <p class="desc">getTestDepartmentAutoComplete — 검사 부서 자동완성 검색</p>
+    <p class="sub">Query Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>keyword</td><td>String</td><td class="req">필수</td><td>검색어</td></tr></table>
+    <p class="sub">Response — List&lt;DeptAutoCompleteResponse&gt; (deptCd, deptNm)</p>
+  </div>
+</div>
+</body>
+</html>

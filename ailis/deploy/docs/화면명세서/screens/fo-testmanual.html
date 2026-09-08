@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>검사편람조회 · AILIS 화면 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:1000px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 4px; font-size:1.5rem; }
+.route { font-size:0.8rem; color:var(--muted); font-family:monospace; margin-bottom:18px; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; }
+.screenshot { max-width:100%; border:1px solid var(--border); border-radius:6px; }
+.shots { display:flex; flex-wrap:wrap; gap:16px; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">화면 목록</a> <span class="sep">›</span> FO-UI <span class="sep">›</span> <span>검사편람조회</span></div>
+  <h1>검사편람조회</h1>
+  <div class="route">/TestManual</div>
+  <div class="card"><h2>화면 설명</h2><p class="desc">검사 카탈로그(검사방법·수가·채취량·보관·임상적의의·검사유전자 등)를 조회하는 화면. 좌측 메뉴에는 노출되지 않고 직접 URL로만 접근 가능(숨김 메뉴).</p></div>
+  <div class="card"><h2>스크린샷 (국내 / 해외 비교)</h2><div class="shots"><div style="flex:1 1 320px;"><div class="desc" style="margin-bottom:6px;">국내 계정</div><img class="screenshot" src="../assets/fo-testmanual-list.jpg" alt="검사편람조회 - 국내 계정"></div><div style="flex:1 1 320px;"><div class="desc" style="margin-bottom:6px;">국내 — 항목 선택 시 상세</div><img class="screenshot" src="../assets/fo-testmanual-detail.jpg" alt="검사편람조회 - 국내 — 항목 선택 시 상세"></div></div></div>
+  <div class="card"><h2>검색 필터</h2><table><tr><th>분류</th><td>드롭다운 2단 선택</td></tr><tr><th>검사명</th><td>텍스트 검색</td></tr></table></div>
+  <div class="card"><h2>버튼</h2><table><tr><th>버튼명</th><th>설명</th></tr><tr><th>조회</th><td>조건으로 검색</td></tr></table></div>
+  <div class="card"><h2>그리드 / 목록</h2><p class="desc">좌측: 유전자명 목록(아코디언, 43,711건). 가운데: GC지놈/GC녹십자의료재단 탭 + 검사코드/보험코드/검사명/검사일/소요일 그리드. 우측(항목 선택 시): 검사방법, 검사일, 소요일, 검사수가, 보험코드, 분류번호, 채취량, 검체보관, 안정성, 주의사항, 검체정보, 임상적의의, 참고사항, 검사유전자(알파벳 필터).</p></div>
+</div>
+</body>
+</html>

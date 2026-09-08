@@ -1,0 +1,13 @@
+yamlApplicationConfig:
+  kafka:
+    clusters:
+      - name: kafka-prod
+        bootstrapServers: kafka-cluster-kafka-bootstrap.kafka-prod.svc.cluster.local:9092
+      - name: kafka-dev
+        bootstrapServers: kafka-cluster-kafka-bootstrap.kafka-dev.svc.cluster.local:9092
+  auth:
+    type: disabled
+  management:
+    health:
+      ldap:
+        enabled: false

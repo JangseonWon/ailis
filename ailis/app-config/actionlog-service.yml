@@ -1,0 +1,66 @@
+server:
+  port: 8410
+
+management:
+  endpoint:
+    health:
+      group:
+        liveness:
+          # 컨슈머 파이프라인이 끊기면 k8s가 파드를 재기동하도록 liveness에 포함시킨다.
+          # 기본 liveness 그룹에는 livenessState만 들어가서, 이 줄이 없으면 지시자를 만들어도
+          # /actuator/health/liveness에는 반영되지 않는다(= 컨슈머가 죽어도 재기동 안 됨).
+          #
+          # readiness에는 넣지 않는다. LB 전환 스크립트(switchingLb.sh)가 readyReplicas를
+          # 무한 루프로 기다리기 때문에, 컨슈머가 못 뜨면 배포 잡이 영원히 안 끝난다.
+          #
+          # 이름은 빈 이름에서 HealthIndicator 접미사를 뗀 것. HealthContributorNameTest로 고정해 둠.
+          include: livenessState, actionLogConsumer
+
+spring:
+  ssl:
+    bundle:
+      pem:
+        elasticsearch:
+          truststore:
+            # ES가 자체 서명 CA를 써서 JVM 기본 트러스트스토어에 없다. 이 인증서를 신뢰하도록 등록한다.
+            certificate: "classpath:http_ca.crt"
+
+elasticsearch:
+  username: ${ES_USERNAME:action-log-app}
+  # 아래 셋은 기본값을 두지 않는다. 미설정 시 기동 단계에서 바로 실패해야 한다.
+  #
+  # endpoint/write-alias에 기본값을 두면, 환경 설정을 빠뜨린 채 띄웠을 때 조용히 다른 환경의
+  # 인덱스에 색인된다. 문서 ID가 {partition}-{offset}이라 토픽이 다른 환경끼리 ID가 겹치고,
+  # 겹친 문서는 409(이미 존재)로 성공 처리되어 아무 흔적 없이 사라진다.
+  # 그래서 환경별 yml에서 반드시 명시하도록 강제한다.
+  endpoint: ${ES_ENDPOINT}
+  password: ${ES_PASSWORD}
+  write-alias: ${ES_WRITE_ALIAS}
+  # 조회는 write-alias가 아니라 인덱스 패턴으로 해야 한다. write-alias는 ILM이 현재 쓰는
+  # 인덱스 하나만 가리켜서, 그것만 보면 rollover된 과거 로그가 통째로 안 보인다.
+  search-index: ${ES_SEARCH_INDEX}
+
+actionlog:
+  resilience:
+    # 한 번의 외부 호출(ES, base-service)을 몇 번까지 시도할지. 최초 시도 포함.
+    max-attempts: 3
+    initial-backoff: 500ms
+    backoff-multiplier: 2.0
+    # ES는 단일 노드라 유지보수 다운타임이 예정되어 있다. 응답 못 하는 대상에 계속 요청을 보내지 않도록
+    # 실패가 쌓이면 서킷을 열어 호출 자체를 잠시 끊는다.
+    failure-rate-threshold: 50
+    sliding-window-size: 10
+    minimum-number-of-calls: 5
+    wait-duration-in-open-state: 30s
+    permitted-calls-in-half-open-state: 2
+    # 장애가 이어지는 동안 배치를 보류한 채 다시 시도하는 최대 간격.
+    max-batch-retry-backoff: 60s
+    # bulk 응답에서 문서 단위로 실패한 것을 다시 보내기 전 대기 시간.
+    document-retry-backoff: 1s
+
+  consumer:
+    batch:
+      # 배치 하나당 base-service 사용자 조회 1회 + ES bulk 색인 1회가 수행된다.
+      # 너무 작으면 조회가 잦아지고 너무 크면 컨슈머 렉이 생기므로, 실제 트래픽 확인 후 조정 필요(초기값).
+      max-size: 500
+      max-wait: 5s

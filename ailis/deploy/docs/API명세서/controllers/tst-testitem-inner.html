@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>TestItemInnerController · Backend API 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; --accent-soft:#e6f3f2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; --accent-soft:#16302d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 6px; font-size:1.5rem; }
+.route { font-family:ui-monospace,Consolas,monospace; font-size:0.95rem; color:var(--accent); margin-bottom:18px; }
+.badge { font-size:0.7rem; background:var(--accent-soft); color:var(--accent); padding:1px 6px; border-radius:4px; margin-left:8px; vertical-align:middle; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; margin:6px 0 0; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:4px; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+.m { display:inline-block; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:4px; color:#fff; margin-right:8px; vertical-align:middle; }
+.m-get{background:#2f855a} .m-post{background:#2b6cb0} .m-put{background:#b7791f} .m-delete{background:#c53030} .m-patch{background:#0f6e6e}
+.path{font-family:ui-monospace,Consolas,monospace; font-size:0.92rem; vertical-align:middle;}
+.opname{float:right; color:var(--muted); font-size:0.8rem;}
+.req{color:#c53030; font-weight:600;}
+.opt{color:var(--muted);}
+.sub{margin:14px 0 4px;font-weight:600;font-size:0.82rem;color:var(--muted);}
+.note{font-size:0.82rem; color:var(--muted); margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">API 목록</a> <span class="sep">›</span> tst-service <span class="sep">›</span> <span>TestItemInnerController</span></div>
+  <h1>TestItemInnerController <span class="badge">내부 API</span></h1>
+  <div class="route">검사 아이템 관리 내부(inner) API — ⚠ 미확인 (@RequestMapping 미지정, 메서드별 전체 경로 /api/inner/bts/* 지정)</div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/inner/bts/item</span><span class="opname">findTestItemByTestCode</span></div>
+    <p class="desc">검사 종목 inner 조회</p>
+    <p class="sub">Query Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>cds</td><td>String (콤마 구분 검사코드 목록)</td><td class="req">필수</td><td>검사코드 목록</td></tr></table>
+    <p class="sub">Response — Flow&lt;TestItemSimpleResponse&gt; (tstCd, tstNm)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/inner/bts/item/all</span><span class="opname">findTestItemAll</span></div>
+    <p class="desc">검사 종목 inner 전체 조회</p>
+    <p class="sub">Query Parameters — TestItemAllSearchParam</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>useYn / reqPossYn</td><td>Boolean?</td><td class="opt">선택</td><td>사용/의뢰가능 여부</td></tr></table>
+    <p class="sub">Response — Flow&lt;TestItemSimpleResponse&gt;</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/inner/bts/item/specimens</span><span class="opname">getSpecimensByTstCds</span></div>
+    <p class="desc">검사 코드별 검체 조회</p>
+    <p class="sub">Query Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>cds</td><td>String (콤마 구분)</td><td class="req">필수</td><td>검사코드 목록</td></tr></table>
+    <p class="sub">Response — Flow&lt;TestItemSpecimensResponse&gt; (tstCd, specimens: List&lt;SpecimenSimple&gt;{spcmCd, spcmNm?})</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/inner/bts/item/ref-items</span><span class="opname">getRefItemsByTstCds</span></div>
+    <p class="desc">검사 코드별 참조항목 조회</p>
+    <p class="sub">Query Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>cds</td><td>String (콤마 구분)</td><td class="req">필수</td><td>검사코드 목록</td></tr></table>
+    <p class="sub">Response — Flow&lt;TestItemRefItemsResponse&gt; (tstCd, refItems: List&lt;RefItemSimple&gt;{refCd, refNm})</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/inner/bts/item/ref-items/detail</span><span class="opname">getRefItemsDetailByTstCds</span></div>
+    <p class="desc">검사 코드별 참조항목 상세 조회</p>
+    <p class="sub">Query Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>cds</td><td>String (콤마 구분)</td><td class="req">필수</td><td>검사코드 목록</td></tr></table>
+    <p class="sub">Response — Flow&lt;TestItemRefDetailItemsResponse&gt; (tstCd, refItems: List&lt;RefItemDetail&gt;{refCd, refNm, refEngNm?, estlYn, dataFormat?})</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/inner/bts/item/stnd-charge</span><span class="opname">getStandardCharges</span></div>
+    <p class="desc">검사 최저수가 inner 조회</p>
+    <p class="sub">Query Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>tstCd</td><td>String</td><td class="req">필수</td><td>검사 코드</td></tr></table>
+    <p class="sub">Response — StandardChargeResponse? (필드는 <a href="tst-testitem.html">TestItemController</a> 참고)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/inner/bts/item/base/{tstCd}</span><span class="opname">getItem</span></div>
+    <p class="desc">검사 검사종목 기본정보 조회</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>tstCd</td><td>String</td><td class="req">필수</td><td>검사 코드</td></tr></table>
+    <p class="sub">Response — TestItemResponse (필드는 <a href="tst-testitem.html">TestItemController</a> 참고)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/inner/bts/ref-item</span><span class="opname">getRefItemsByTstCd</span></div>
+    <p class="desc">검사 검사종목 참조항목 목록</p>
+    <p class="sub">Query Parameters — TestItemRefRequest (refCateCd?, tstCd)</p>
+    <p class="sub">Response — Flow&lt;TestItemRefResponse&gt; (필드는 <a href="tst-testitem.html">TestItemController</a> 참고)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/inner/bts/spcm</span><span class="opname">getSpecimensByTest</span></div>
+    <p class="desc">검사 검사종목 검체 목록</p>
+    <p class="sub">Query Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>tstCd</td><td>String</td><td class="req">필수</td><td>검사 코드</td></tr></table>
+    <p class="sub">Response — Flow&lt;TestItemSpecimenListResponse&gt; (필드는 <a href="tst-testitem.html">TestItemController</a> 참고)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/inner/bts/ref</span><span class="opname">getRefValidationInfo</span></div>
+    <p class="desc">참조항목 validation 정보 조회 (refCd 기준)</p>
+    <p class="sub">Query Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>refCds</td><td>String (콤마 구분)</td><td class="req">필수</td><td>참조코드 목록</td></tr></table>
+    <p class="sub">Response — Flow&lt;RefValidationInfo&gt; (refCd, refType, dataFormat, refSize, rangeChkYn, refMinVal, refMaxVal)</p>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>TstItemController · Backend API 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; --accent-soft:#e6f3f2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; --accent-soft:#16302d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 6px; font-size:1.5rem; }
+.route { font-family:ui-monospace,Consolas,monospace; font-size:0.95rem; color:var(--accent); margin-bottom:18px; }
+.badge { font-size:0.7rem; background:var(--accent-soft); color:var(--accent); padding:1px 6px; border-radius:4px; margin-left:8px; vertical-align:middle; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; margin:6px 0 0; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:4px; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+.m { display:inline-block; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:4px; color:#fff; margin-right:8px; vertical-align:middle; }
+.m-get{background:#2f855a} .m-post{background:#2b6cb0} .m-put{background:#b7791f} .m-delete{background:#c53030} .m-patch{background:#0f6e6e}
+.path{font-family:ui-monospace,Consolas,monospace; font-size:0.92rem; vertical-align:middle;}
+.opname{float:right; color:var(--muted); font-size:0.8rem;}
+.req{color:#c53030; font-weight:600;}
+.opt{color:var(--muted);}
+.sub{margin:14px 0 4px;font-weight:600;font-size:0.82rem;color:var(--muted);}
+.note{font-size:0.82rem; color:var(--muted); margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">API 목록</a> <span class="sep">›</span> req-service <span class="sep">›</span> <span>TstItemController</span></div>
+  <h1>TstItemController</h1>
+  <div class="route">/api/rbs/tst-items — 검사항목 Controller</div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/rbs/tst-items</span><span class="opname">getTstItemPage (getTstItemList)</span></div>
+    <p class="desc">접수 검사목록 조회</p>
+    <p class="sub">Query Parameters — TstItemSearchParam (hidden) + Pageable (기본 page=0, size=15)</p>
+    <p class="note">⚠ 미확인 — TstItemSearchParam 상세 필드 (검색 필터가 매우 다양할 것으로 추정)</p>
+    <p class="sub">Response — Page&lt;TstItemListResponse&gt;</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>tstItemId</td><td>String</td><td>검사항목 ID</td></tr>
+      <tr><td>reqDivCd / reqStatCd / reqStatNm</td><td>String?</td><td>의뢰구분/상태 코드·명</td></tr>
+      <tr><td>tstReqDt / tstReqNo</td><td>String / Long</td><td>등록일자/번호</td></tr>
+      <tr><td>genomeRegNo</td><td>String?</td><td>타기관등록번호</td></tr>
+      <tr><td>custCd, custNm, directAcctCd, directAcctNm</td><td>-</td><td>고객/거래처 정보</td></tr>
+      <tr><td>patNm, patAge, patGenderCd, patBday, hospChartNo</td><td>-</td><td>수진자 정보</td></tr>
+      <tr><td>spcmCd, spcmNm, tstCd, tstNm, mediSbjtNm, memo</td><td>-</td><td>검체/검사/진료과 정보</td></tr>
+      <tr><td>stndPrice, demandCharge, supval, addtax, changedPrice</td><td>Int / Int? </td><td>기준수가/청구수가/공급가액/부가세/변경수가</td></tr>
+      <tr><td>chargeChangeCd, insuCd, relTstReqNo, relTstReqDt</td><td>-</td><td>변경사유/보험코드/관련의뢰</td></tr>
+      <tr><td>apprStep, apprDtime, apprStatCd</td><td>String?</td><td>승인단계/일자/상태</td></tr>
+      <tr><td>creator / createDtime</td><td>String? / LocalDateTime?</td><td>등록 정보</td></tr>
+      <tr><td>tstTatDt, agmtRegYn, reqRegYn</td><td>-</td><td>결과예정일/동의서·의뢰서 유무</td></tr>
+      <tr><td>limsRcvDtime / limsTatDt</td><td>LocalDateTime? / LocalDate?</td><td>검사종료일/지놈예정일</td></tr>
+      <tr><td>awbNo / awbComNm</td><td>String?</td><td>운송번호/운송사명</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/rbs/tst-items/excel</span><span class="opname">downloadTstItemExcel</span></div>
+    <p class="desc">검사의뢰 목록 Excel 다운로드 (검사항목 기준) — <strong>바이너리 스트림 응답</strong> (JSON 아님)</p>
+    <p class="sub">Query Parameters — TstItemSearchParam (hidden, 위와 동일, + JWT 인증정보)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/rbs/tst-items/{tstReqDt}/{tstReqNo}</span><span class="opname">getTstItemsByPatient</span></div>
+    <p class="desc">의뢰일자, 의뢰번호로 검사항목 목록 조회</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>tstReqDt / tstReqNo</td><td>LocalDate / Long</td><td class="req">필수</td><td>의뢰일자/번호</td></tr></table>
+    <p class="sub">Response — List&lt;TstItemResponse&gt; (tstCd, tstNm, spcmCd?, spcmNm?, awbNo?, awbCom?, creator, createDtime)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-patch">PATCH</span><span class="path">/api/rbs/tst-items/retst</span><span class="opname">bulkUpdateRetstStatus</span></div>
+    <p class="desc">재검 처리 (tst_req_stat_cd → RQST_R, retst_num +1) / RQST_C·CLCD_Y 항목 skip. <code>@Valid</code> 적용</p>
+    <p class="sub">Request Body — TstItemRetstCommand</p>
+    <table><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>tstItemIds</td><td>List&lt;String&gt;</td><td class="req">필수 (@NotEmpty)</td><td>검사항목 ID 목록</td></tr></table>
+    <p class="sub">Response — TstItemRetstResponse (processedCount, skippedTstCds)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-patch">PATCH</span><span class="path">/api/rbs/tst-items/{tstItemId}/closing-memo</span><span class="opname">updateTstItemClosingMemo</span></div>
+    <p class="desc">검사항목 마감메모 수정 (마감 상태에 관계없이 수정 가능)</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>tstItemId</td><td>String</td><td class="req">필수</td><td>검사항목 ID</td></tr></table>
+    <p class="sub">Request Body — UpdateTstItemClosingMemoCommand (closingMemo: String?)</p>
+    <p class="sub">Response — UpdateTstItemClosingMemoResponse (tstItemId, closingMemo?)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-delete">DELETE</span><span class="path">/api/rbs/tst-items/{tstReqDt}/{tstReqNo}</span><span class="opname">deleteTstItemsAndSpcmsByTstReqDtAndTstReqNoAndTstCds</span></div>
+    <p class="desc">의뢰일자, 의뢰번호 검사항목 및 검체 삭제 (<code>@Valid</code> 적용)</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>tstReqDt / tstReqNo</td><td>LocalDate / Long</td><td class="req">필수</td><td>의뢰일자/번호</td></tr></table>
+    <p class="sub">Request Body — TstItemDeleteCommand</p>
+    <table><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>tstItems</td><td>List&lt;TstItemDeleteInfo&gt;</td><td class="req">필수 (@NotEmpty)</td><td>삭제 대상 (tstCd, spcmCd)</td></tr></table>
+  </div>
+</div>
+</body>
+</html>

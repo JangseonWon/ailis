@@ -1,0 +1,106 @@
+{
+  "title": "결과조회",
+  "search": {
+    "requestStatus": "의뢰번호",
+    "requestNoPlaceholder": "의뢰번호 입력",
+    "sendDate": "일자",
+    "requestDate": "의뢰일자",
+    "resultDate": "결과일자",
+    "testItem": "검사항목",
+    "allItems": "전체 검사항목",
+    "expandFilter": "추가 검색조건",
+    "section": {
+      "period": "기간구분",
+      "condition": "검색조건",
+      "settings": "검색설정"
+    },
+    "quickDate": {
+      "today": "당일",
+      "3days": "3일",
+      "1week": "1주일",
+      "1month": "1개월",
+      "3months": "3개월"
+    },
+    "patNm": "수진자명",
+    "hospChartNo": "차트번호",
+    "patBday": "생년월일",
+    "drNm": "담당의사",
+    "insuCd": "보험코드",
+    "mediSbjtNm": "진료과명",
+    "pageSize": "수진자수",
+    "pageSizeUnit": "명"
+  },
+  "col": {
+    "regDate": "등록일자",
+    "patientName": "수진자명",
+    "status": "상태",
+    "chartNo": "차트번호",
+    "birthDate": "생년월일",
+    "gender": "성별",
+    "department": "진료과명"
+  },
+  "col3": {
+    "tstSubCd": "부속검사코드",
+    "tstRst": "검사결과",
+    "beforeTstYn": "이전검사여부",
+    "beforeTstDt": "이전검사일",
+    "beforeTstRst": "이전검사결과"
+  },
+  "col2": {
+    "insuranceCode": "보험코드",
+    "testName": "검사항목명",
+    "status": "상태",
+    "result": "검사결과",
+    "reference": "참고치",
+    "unit": "단위",
+    "specimenName": "검체명",
+    "tstCd": "검사코드",
+    "tstNm": "검사명",
+    "download": "다운로드",
+    "detailTitle": "항목",
+    "detailValue": "결과값"
+  },
+  "detail": {
+    "title": "검사결과",
+    "customer": "거래처명",
+    "department": "진료과명",
+    "doctor": "담당의사",
+    "chartNo": "차트번호",
+    "patientName": "수진자명",
+    "birthDate": "생년월일",
+    "regNo": "등록번호",
+    "midReport": "중간보고",
+    "finalReport": "최종보고",
+    "printType": "출력구분",
+    "findings": "검사소견",
+    "noData": "데이터가 없습니다.",
+    "noSelected": "항목을 선택해주세요.",
+    "masterTitle": "검사 항목",
+    "detailTitle": "상세 결과"
+  },
+  "printItems": {
+    "background": "배경출력",
+    "selective": "선택출력",
+    "screen": "화면출력"
+  },
+  "btn": {
+    "excelDownload": "결과엑셀 다운로드",
+    "batchDownload": "결과 일괄 다운로드",
+    "csvDownload": "결과 CSV 다운로드"
+  },
+  "csv": {
+    "headerReqDate": "의뢰일자",
+    "headerHospRegNo": "병원등록번호",
+    "headerSpecimenNo": "검체번호",
+    "headerPatNm": "환자명",
+    "headerTstCd": "검사코드",
+    "headerTstNm": "검사명",
+    "headerSeqDiv": "연속구분",
+    "headerTstRst": "검사결과",
+    "fileNameWithCode": "{{code}}_O{{code}} 결과 다운로드({{start}}-{{end}}).csv",
+    "fileName": "결과 다운로드({{start}}-{{end}}).csv"
+  },
+  "msg": {
+    "downloadFail": "파일을 찾을 수 없거나 다운로드에 실패했습니다."
+  }
+}

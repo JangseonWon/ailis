@@ -1,0 +1,13 @@
+{
+  "title": "검사항목조회",
+  "testName": "검사명",
+  "testCode": "검사코드",
+  "col": {
+    "testCode": "검사코드",
+    "testName": "검사명",
+    "specimenCode": "검체코드"
+  },
+  "search": "조회",
+  "cancel": "취소",
+  "confirm": "확인"
+}

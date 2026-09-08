@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: base-svc
+  namespace: ailis-REPLACE_PROFILE
+  # 관측 스택의 ServiceMonitor가 이 라벨로 스크랩 대상을 찾는다(selector: monitoring=ailis).
+  # spec.selector와 달리 트래픽 라우팅과는 무관한, 이 Service 자체의 이름표다.
+  labels:
+    monitoring: ailis
+
+spec:
+  selector:
+    app: base-app
+    deploy: REPLACE_TAG
+  ports:
+    - name: http
+      port: 8200
+      protocol: TCP
+      targetPort: 8200
+  type: ClusterIP

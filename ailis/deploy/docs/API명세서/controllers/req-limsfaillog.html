@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>LimsFailLogController · Backend API 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; --accent-soft:#e6f3f2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; --accent-soft:#16302d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 6px; font-size:1.5rem; }
+.route { font-family:ui-monospace,Consolas,monospace; font-size:0.95rem; color:var(--accent); margin-bottom:18px; }
+.badge { font-size:0.7rem; background:var(--accent-soft); color:var(--accent); padding:1px 6px; border-radius:4px; margin-left:8px; vertical-align:middle; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; margin:6px 0 0; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:4px; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+.m { display:inline-block; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:4px; color:#fff; margin-right:8px; vertical-align:middle; }
+.m-get{background:#2f855a} .m-post{background:#2b6cb0} .m-put{background:#b7791f} .m-delete{background:#c53030} .m-patch{background:#0f6e6e}
+.path{font-family:ui-monospace,Consolas,monospace; font-size:0.92rem; vertical-align:middle;}
+.opname{float:right; color:var(--muted); font-size:0.8rem;}
+.req{color:#c53030; font-weight:600;}
+.opt{color:var(--muted);}
+.sub{margin:14px 0 4px;font-weight:600;font-size:0.82rem;color:var(--muted);}
+.note{font-size:0.82rem; color:var(--muted); margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">API 목록</a> <span class="sep">›</span> req-service <span class="sep">›</span> <span>LimsFailLogController</span></div>
+  <h1>LimsFailLogController</h1>
+  <div class="route">/api/rbs/lims-fail-logs — LIMS 전송 실패 로그 Controller</div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/rbs/lims-fail-logs</span><span class="opname">getLimsFailLogPage</span></div>
+    <p class="desc">LIMS 전송 실패 로그 목록 조회</p>
+    <p class="sub">Query Parameters — LimsFailLogSearchParam (hidden) + Pageable (기본 page=0, size=20)</p>
+    <table>
+      <tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>startReqDt / endReqDt / startSendDt / endSendDt</td><td>String?</td><td class="opt">선택</td><td>의뢰일자/전송일자 범위</td></tr>
+      <tr><td>tstReqNo</td><td>Long?</td><td class="opt">선택</td><td>의뢰번호</td></tr>
+      <tr><td>tstCd</td><td>String?</td><td class="opt">선택</td><td>검사코드</td></tr>
+      <tr><td>hasNullField</td><td>String? ("HAS_NULL"/"NO_NULL"/null=전체)</td><td class="opt">선택</td><td>필수값 누락 필터</td></tr>
+    </table>
+    <p class="sub">Response — Page&lt;LimsFailLogResponse&gt;</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>limsFailId / tstItemId</td><td>String</td><td>실패로그 ID/검사항목 ID</td></tr>
+      <tr><td>tstReqDt / tstReqNo / tstCd</td><td>LocalDate / Long / String</td><td>의뢰일자/번호/검사코드</td></tr>
+      <tr><td>sendJson / errorResponse</td><td>String?</td><td>전송 JSON/에러 응답</td></tr>
+      <tr><td>httpStatus</td><td>Int?</td><td>HTTP 상태 코드</td></tr>
+      <tr><td>nullFields</td><td>List&lt;NullFieldInfo&gt;? (field, label)</td><td>누락된 필드 목록</td></tr>
+      <tr><td>resolvedYn</td><td>Boolean</td><td>해결 여부</td></tr>
+      <tr><td>createDtime</td><td>LocalDateTime</td><td>등록일시</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/rbs/lims-fail-logs/retry-count</span><span class="opname">getRetryCount</span></div>
+    <p class="desc">재전송 대상 건수 조회 (전체 재전송 confirm 용)</p>
+    <p class="sub">Query Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>startReqDt / endReqDt</td><td>String</td><td class="req">필수</td><td>의뢰일자 범위</td></tr></table>
+    <p class="sub">Response — Long (미해결 건수)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/rbs/lims-fail-logs/retry</span><span class="opname">retryLimsFailLogs</span></div>
+    <p class="desc">LIMS 실패 건 재전송 (선택 또는 전체)</p>
+    <p class="sub">Request Body — LimsFailRetryCommand</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>limsFailIds</td><td>List&lt;String&gt;</td><td class="opt">선택 (기본 빈 리스트, 선택 재전송용)</td><td>실패로그 ID 목록</td></tr>
+      <tr><td>startReqDt / endReqDt</td><td>String?</td><td class="opt">선택 (전체 재전송 시)</td><td>의뢰일자 범위</td></tr>
+    </table>
+    <p class="note">응답 본문 없음</p>
+  </div>
+</div>
+</body>
+</html>

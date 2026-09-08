@@ -1,0 +1,43 @@
+### ===================================================
+### 검사 조회 API (Service)
+### ===================================================
+
+@apiKey = Bearer MDQwMDA0MjktOTEzMy00MjMyLUFEQzAtQTE2MjM2M0IwQkE5
+
+### 검사 검색 - 전체 조회
+POST {{baseUrl}}/labs/services/search
+Authorization: {{apiKey}}
+Accept: application/vnd.gcgenome.v1+json
+Content-Type: application/json; charset=utf-8
+
+{}
+
+### 검사 검색 - 코드로 검색
+POST {{baseUrl}}/labs/services/search
+Authorization: {{apiKey}}
+Accept: application/vnd.gcgenome.v1+json
+Content-Type: application/json; charset=utf-8
+
+{
+  "code": "L436"
+}
+
+### 검사 검색 - 검사명으로 검색
+POST {{baseUrl}}/labs/services/search
+Authorization: {{apiKey}}
+Accept: application/vnd.gcgenome.v1+json
+Content-Type: application/json; charset=utf-8
+
+{
+  "name_kr": "G-NIPT"
+}
+
+### 검사 검색 - serial로 검색
+POST {{baseUrl}}/labs/services/search
+Authorization: {{apiKey}}
+Accept: application/vnd.gcgenome.v1+json
+Content-Type: application/json; charset=utf-8
+
+{
+  "serial": "L001"
+}

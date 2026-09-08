@@ -1,0 +1,27 @@
+# 개발용 업로드 스토리지 PVC
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ailis-upload-pvc
+  namespace: ailis-dev
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: nfs-ailis-sc
+---
+# 운영용 업로드 스토리지 PVC
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ailis-upload-pvc
+  namespace: ailis-prod
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: nfs-ailis-sc

@@ -1,0 +1,94 @@
+# 클러스터 밖 서버들을 Prometheus 스크랩 대상에 추가한다.
+# 서버 추가 시 targets 에 "IP:9100" 과 server 라벨을 한 쌍으로 늘리면 된다.
+#
+# ⚠️ release 라벨은 장식이 아니다. Prometheus 의 scrapeConfigSelector 가
+#    이 라벨이 붙은 ScrapeConfig 만 줍는다 (2026-08-28 실물 확인).
+#    빼면 apply 는 성공하는데 타겟이 조용히 안 생긴다.
+#
+# 대시보드·알림 규칙은 job 이 아니라 server 라벨을 기준으로 잡는다.
+# (job 이름은 오퍼레이터가 "scrapeConfig/monitoring/external-servers" 로 자동 생성)
+#
+# aries: Dell 물리 / Rocky 9.5 / KVM 호스트(Worker13 VM — AILIS 무관 확인).
+#   타겟은 br0 의 고정 IP. 같은 서버의 .103 은 DHCP 보조 주소라 쓰면 안 된다.
+#   node_exporter 쪽은 systemd IPAddressAllow 로 k3s-monitoring(172.19.207.217)만
+#   허용해 두었다. 스크랩이 갑자기 막히면 aries 의
+#   /etc/systemd/system/node_exporter.service.d/ipallow.conf 부터 볼 것.
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: ScrapeConfig
+metadata:
+  name: external-servers
+  namespace: monitoring
+  labels:
+    release: kube-prometheus-stack
+spec:
+  scrapeInterval: 30s
+  staticConfigs:
+    # 서버 5대 (2026-08-31 확산). lims 는 팀장 호칭 "Lims1", 호스트명은 lims.
+    - targets:
+        - "172.19.208.101:9100"
+      labels:
+        server: aries
+    - targets:
+        - "172.19.208.102:9100"
+      labels:
+        server: taurus
+    - targets:
+        - "172.19.208.171:9100"
+      labels:
+        server: gemini
+    - targets:
+        - "172.19.208.172:9100"
+      labels:
+        server: pisces
+    - targets:
+        - "172.19.210.215:9100"
+      labels:
+        server: lims
+---
+# 외부 서버의 '로그 수집기 자체' 지표 (fluent-bit :2020, podman/Quadlet 상주)
+#
+# 이걸 긁는 순간 기존 규칙 두 개가 자동으로 aries 를 덮는다 — 신규 규칙 불필요:
+#   로그유실   sum(rate(fluentbit_output_dropped_records_total[10m])) — 필터 없는 전체 합산
+#   TargetDown 수집기 다운
+#
+# 🔴 이 CR 이름에 "fluent-bit" 을 넣으면 안 된다.
+#    로그수집중단 규칙이 job=~".*fluent-bit.*" 의 합을 노드 수(5)와 비교한다.
+#    job 이름은 scrapeConfig/monitoring/<이 CR 이름> 으로 생성되므로, 이름에
+#    fluent-bit 이 들어가면 외부 수집기가 그 합산에 섞여 6이 되고 —
+#    클러스터 수집기 하나가 죽어도 5 < 5 가 되어 규칙이 침묵한다.
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: ScrapeConfig
+metadata:
+  name: external-servers-logging
+  namespace: monitoring
+  labels:
+    release: kube-prometheus-stack
+spec:
+  scrapeInterval: 30s
+  metricsPath: /api/v1/metrics/prometheus
+  staticConfigs:
+    - targets:
+        - "172.19.208.101:2020"
+      labels:
+        server: aries
+        component: fluent-bit
+    - targets:
+        - "172.19.208.102:2020"
+      labels:
+        server: taurus
+        component: fluent-bit
+    - targets:
+        - "172.19.208.171:2020"
+      labels:
+        server: gemini
+        component: fluent-bit
+    - targets:
+        - "172.19.208.172:2020"
+      labels:
+        server: pisces
+        component: fluent-bit
+    - targets:
+        - "172.19.210.215:2020"
+      labels:
+        server: lims
+        component: fluent-bit

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>결과조회 · AILIS 화면 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:1000px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 4px; font-size:1.5rem; }
+.route { font-size:0.8rem; color:var(--muted); font-family:monospace; margin-bottom:18px; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; }
+.screenshot { max-width:100%; border:1px solid var(--border); border-radius:6px; }
+.shots { display:flex; flex-wrap:wrap; gap:16px; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">화면 목록</a> <span class="sep">›</span> FO-UI <span class="sep">›</span> <span>결과조회</span></div>
+  <h1>결과조회</h1>
+  <div class="route">/TestResult</div>
+  <div class="card"><h2>화면 설명</h2><p class="desc">완료된 검사 결과를 조회하고 결과지를 다운로드하는 화면.</p></div>
+  <div class="card"><h2>스크린샷 (국내 / 해외 비교)</h2><div class="shots"><div style="flex:1 1 320px;"><div class="desc" style="margin-bottom:6px;">국내 계정</div><img class="screenshot" src="../assets/fo-testresult.jpg" alt="결과조회 - 국내 계정"></div><div style="flex:1 1 320px;"><div class="desc" style="margin-bottom:6px;">해외 계정</div><img class="screenshot" src="../assets/fo-testresult-overseas.jpg" alt="결과조회 - 해외 계정"></div></div></div>
+  <div class="card"><h2>검색 필터</h2><table><tr><th>의뢰번호 / Request No.</th><td>텍스트 검색</td></tr><tr><th>의뢰일자 / 결과일자 (Request Date / Result Date)</th><td>라디오 선택 + 기간 검색</td></tr><tr><th>펼치기 화살표</th><td>추가 필터 확장</td></tr></table></div>
+  <div class="card"><h2>버튼</h2><table><tr><th>버튼명</th><th>설명</th></tr><tr><th>조회 / Search</th><td>조건으로 목록 검색</td></tr><tr><th>결과 일괄다운로드 / Batch Download</th><td>선택 건 결과지 일괄 다운로드</td></tr><tr><th>결과 CSV 다운로드 / CSV Download</th><td>결과 목록 CSV 다운로드</td></tr></table></div>
+  <div class="card"><h2>그리드 / 목록</h2><p class="desc">좌측 그리드: 등록일자/수진자명/상태/차트번호/생년월일/성별/진료과명. 우측(행 선택 시): 검사결과 상세(거래처명, 진료과명, 담당의사, 차트번호, 수진자명, 생년월일, 등록번호, 최종보고) + 검사항목 그리드(검사코드/검사명, 해외는 다운로드 아이콘 포함) + 상세결과.</p></div>
+  <div class="card"><h2>다운로드 동작 확인</h2><p class="desc">"결과 CSV 다운로드" 클릭 시 새 화면 전환 없이 <code style="font-family:monospace;background:rgba(128,128,128,0.15);padding:1px 5px;border-radius:4px;">GET /api/tst/result/csv?startDt=...&endDt=...&dateType=REQUEST</code> 요청으로 파일이 바로 다운로드됨을 네트워크 로그로 확인. "결과 일괄다운로드"와 검사항목 그리드의 개별 다운로드 아이콘도 동일하게 별도 화면 없이 직접 파일 다운로드 방식으로 동작한다.</p></div>
+</div>
+</body>
+</html>

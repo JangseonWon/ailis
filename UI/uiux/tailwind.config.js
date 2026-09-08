@@ -1,0 +1,56 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    './index.html',
+    './node_modules/primereact/**/*.{js,ts,jsx,tsx}',
+    './src/**/*.{js,ts,jsx,tsx}',
+  ],
+  theme: {
+    screens: {
+      desktop: '1920px',
+    },
+    extend: {
+      colors: {
+        // brand
+        'blue-10': '#011D33',
+        'blue-30': '#002B49',
+        'blue-50': '#003863',
+        'blue-60': '#0E4B79',
+        'blue-70': '#0E6DB4',
+        'blue-90': '#96AFCF',
+        'blue-140': '#E1EFFE',
+        'blue-150': '#EFF6FF',
+        'blue-160': '#F2F7FB',
+        'blue-170': '#FBFCFE',
+        'green-30': '#238238',
+        'green-40': '#4FAD0F',
+        'green-70': '#99C22B',
+        'green-100': '#97D700',
+        'green-140': '#E0F3B3',
+        'green-160': '#F0F9D9',
+        'red-10': '#8D2323',
+        'red-30': '#B32C2C',
+        'red-50': '#EB4747',
+        'red-140': '#FFF2F2',
+        // gray
+        'gray-10': '#111111',
+        'gray-20': '#242424',
+        'gray-30': '#333333',
+        'gray-40': '#424242',
+        'gray-50': '#545454',
+        'gray-60': '#616161',
+        'gray-70': '#707070',
+        'gray-80': '#828282',
+        'gray-90': '#969696',
+        'gray-100': '#BDBDBD',
+        'gray-110': '#D2D2D2',
+        'gray-120': '#E0E0E0',
+        'gray-130': '#EBEBEB',
+        'gray-140': '#F0F0F0',
+        'gray-150': '#F6F6F6',
+        'gray-160': '#FAFAFA',
+      },
+    },
+  },
+  plugins: [],
+}

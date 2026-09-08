@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>에러 처리 · 공통 응답 포맷 · 인터페이스 설계서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; --accent-soft:#e6f3f2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; --accent-soft:#16302d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 6px; font-size:1.5rem; }
+.route { font-family:ui-monospace,Consolas,monospace; font-size:0.95rem; color:var(--accent); margin-bottom:18px; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; margin:6px 0 0; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:4px; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+code { background:var(--accent-soft); padding:1px 5px; border-radius:3px; font-size:0.88rem; }
+.note{font-size:0.82rem; color:var(--muted); margin-top:6px;}
+.sub{margin:14px 0 4px;font-weight:600;font-size:0.82rem;color:var(--muted);}
+pre { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:16px 20px; font-family:ui-monospace,Consolas,monospace; font-size:0.85rem; line-height:1.6; overflow-x:auto; margin:8px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">인터페이스 목록</a> <span class="sep">›</span> 공통 <span class="sep">›</span> <span>에러 처리 · 공통 응답 포맷</span></div>
+  <h1>에러 처리 · 공통 응답 포맷</h1>
+  <div class="route">GlobalExceptionHandler · 모든 인바운드 응답에 공통 적용</div>
+
+  <div class="card">
+    <h2>에러 응답 JSON 스키마</h2>
+    <pre>{
+  "status": 400,
+  "path": "/api/lims/reports/202607229714999/S001/result-text",
+  "error": "rstShort must be less than 4000 characters",
+  "code": "BAD_REQUEST",
+  "fieldErrors": [
+    {
+      "field": "rstShort",
+      "message": "must be less than 4000 characters"
+    }
+  ],
+  "traceId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+}</pre>
+    <p class="sub">필드 설명</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>status</td><td>Int</td><td>HTTP 상태 코드</td></tr>
+      <tr><td>path</td><td>String</td><td>요청 경로</td></tr>
+      <tr><td>error</td><td>String</td><td>에러 메시지</td></tr>
+      <tr><td>code</td><td>String</td><td>에러 코드 (BAD_REQUEST, NOT_FOUND, CONFLICT 등)</td></tr>
+      <tr><td>fieldErrors</td><td>List?</td><td>필드 단위 유효성 오류 (field, message). 없으면 빈 배열 또는 생략</td></tr>
+      <tr><td>traceId</td><td>String</td><td>추적 ID (UUID)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>예외 유형별 매핑</h2>
+    <table>
+      <tr><th>예외 클래스</th><th>HTTP Status</th><th>code</th><th>설명</th></tr>
+      <tr><td>ServerWebInputException</td><td>400</td><td>BAD_REQUEST</td><td>JSON 파싱 오류, 필수 필드 누락</td></tr>
+      <tr><td>IllegalArgumentException</td><td>400</td><td>BAD_REQUEST</td><td>비즈니스 유효성 검증 실패</td></tr>
+      <tr><td>NotFoundException (GcgnException)</td><td>404</td><td>NOT_FOUND</td><td>대상 리소스 미존재</td></tr>
+      <tr><td>ConflictException (GcgnException)</td><td>409</td><td>CONFLICT</td><td>리소스 충돌 (예: 연결된 의뢰가 있는 기관 삭제)</td></tr>
+      <tr><td>ExternalServiceException (GcgnException)</td><td>해당 status</td><td>해당 code</td><td>외부 서비스 호출 실패</td></tr>
+      <tr><td>ResponseStatusException</td><td>해당 status</td><td>해당 code</td><td>Spring 기본 예외</td></tr>
+      <tr><td>Exception (기타)</td><td>500</td><td>INTERNAL_SERVER_ERROR</td><td>미처리 예외</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>인바운드별 에러 처리 특이사항</h2>
+    <table>
+      <tr><th>인터페이스</th><th>특이사항</th></tr>
+      <tr><td>LIMS (bypassMode=true)</td><td>예외 발생 시에도 200 OK 반환 (에러 무시). 개발/테스트 환경 전용 설정</td></tr>
+      <tr><td>Partner (Content-Type)</td><td>미지원 Content-Type(<code>application/vnd.request.v1+json</code> 또는 <code>v2+json</code> 외) 시 406 Not Acceptable</td></tr>
+      <tr><td>Labs (인증)</td><td>Bearer 접두어 없는 API Key → 401 Unauthorized</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>HTTP 상태 코드 요약</h2>
+    <table>
+      <tr><th>Status</th><th>사용처</th><th>설명</th></tr>
+      <tr><td>200 OK</td><td>조회, 수정 성공</td><td>응답 본문에 데이터 포함</td></tr>
+      <tr><td>201 Created</td><td>신규 등록 성공</td><td>Labs 의뢰/기관 최초 등록 시</td></tr>
+      <tr><td>204 No Content</td><td>처리 완료, 응답 없음</td><td>상태 변경, 재전송, i-MED 업로드</td></tr>
+      <tr><td>400 Bad Request</td><td>유효성 검증 실패</td><td>JSON 파싱 오류, 필수값 누락, 범위 초과</td></tr>
+      <tr><td>401 Unauthorized</td><td>인증 실패</td><td>API Key 누락/무효/비정상 고객 상태</td></tr>
+      <tr><td>404 Not Found</td><td>리소스 미존재</td><td>의뢰/보고서/파일 없음</td></tr>
+      <tr><td>406 Not Acceptable</td><td>미지원 Content-Type</td><td>Partner API의 v1/v2 이외 타입</td></tr>
+      <tr><td>409 Conflict</td><td>리소스 충돌</td><td>의뢰가 연결된 기관 삭제 시도</td></tr>
+      <tr><td>500 Internal Server Error</td><td>서버 내부 오류</td><td>미처리 예외</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>WebClient 타임아웃 설정</h2>
+    <p class="desc">아웃바운드 호출(내부 서비스, GCLabs) 시 공통 적용</p>
+    <table>
+      <tr><th>설정</th><th>값</th><th>설명</th></tr>
+      <tr><td>Connection Timeout</td><td>5초</td><td>TCP 연결 대기</td></tr>
+      <tr><td>Response Timeout</td><td>20초</td><td>첫 응답 바이트 대기</td></tr>
+      <tr><td>Read Timeout</td><td>20초</td><td>소켓 읽기 대기</td></tr>
+      <tr><td>Write Timeout</td><td>20초</td><td>소켓 쓰기 대기</td></tr>
+    </table>
+    <p class="note">보고서 조회(GET /api/inner/rbs/tst-reports)는 404 시 3회 재시도(300ms 간격) — ASIS 마이그레이션 지원</p>
+  </div>
+
+</div>
+</body>
+</html>

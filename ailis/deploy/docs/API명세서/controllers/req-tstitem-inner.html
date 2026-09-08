@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>TstItemInnerController · Backend API 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; --accent-soft:#e6f3f2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; --accent-soft:#16302d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 6px; font-size:1.5rem; }
+.route { font-family:ui-monospace,Consolas,monospace; font-size:0.95rem; color:var(--accent); margin-bottom:18px; }
+.badge { font-size:0.7rem; background:var(--accent-soft); color:var(--accent); padding:1px 6px; border-radius:4px; margin-left:8px; vertical-align:middle; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; margin:6px 0 0; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:4px; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+.m { display:inline-block; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:4px; color:#fff; margin-right:8px; vertical-align:middle; }
+.m-get{background:#2f855a} .m-post{background:#2b6cb0} .m-put{background:#b7791f} .m-delete{background:#c53030} .m-patch{background:#0f6e6e}
+.path{font-family:ui-monospace,Consolas,monospace; font-size:0.92rem; vertical-align:middle;}
+.opname{float:right; color:var(--muted); font-size:0.8rem;}
+.req{color:#c53030; font-weight:600;}
+.opt{color:var(--muted);}
+.sub{margin:14px 0 4px;font-weight:600;font-size:0.82rem;color:var(--muted);}
+.note{font-size:0.82rem; color:var(--muted); margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">API 목록</a> <span class="sep">›</span> req-service <span class="sep">›</span> <span>TstItemInnerController</span></div>
+  <h1>TstItemInnerController <span class="badge">내부 API</span></h1>
+  <div class="route">/api/inner/rbs/tst-items — 검사항목 Inner API Controller (for sales-service, ex-gateway LIMS, data-coll-service)</div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/inner/rbs/tst-items/unbilled-demands</span><span class="opname">getUnbilledDemandSummary</span></div>
+    <p class="desc">미청구 수요 집계 조회 (Inner API for sales-service)</p>
+    <p class="sub">Request Body — UnbilledDemandSearchParam</p>
+    <table><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>startDt / endDt</td><td>LocalDate</td><td class="req">필수</td><td>조회 기간</td></tr><tr><td>custCds</td><td>List&lt;String&gt;?</td><td class="opt">선택</td><td>고객코드 목록</td></tr></table>
+    <p class="sub">Response — Flow&lt;UnbilledDemandSummary&gt;</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>custCd / demandType</td><td>String</td><td>고객코드/청구구분(10:일반, 30:선수금)</td></tr>
+      <tr><td>stndPrice, supval, addtax, demandCharge</td><td>BigDecimal</td><td>기준가/공급가액/부가세/청구수가 합계</td></tr>
+      <tr><td>requestCount</td><td>Int</td><td>의뢰 건수</td></tr>
+      <tr><td>tstReqDivCd / crcyCd</td><td>String?</td><td>의뢰구분/통화 코드</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/inner/rbs/tst-items/closed-demands</span><span class="opname">getClosedDemandSummary</span></div>
+    <p class="desc">마감완료 수요 집계 조회 (Inner API for sales-service 재마감)</p>
+    <p class="sub">Request Body — ClosedDemandSearchParam (startDt, endDt, custCds?)</p>
+    <p class="sub">Response — Flow&lt;UnbilledDemandSummary&gt; (위와 동일)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/inner/rbs/tst-items/billing-requests</span><span class="opname">getBillingRequests</span></div>
+    <p class="desc">청구 대상 의뢰내역 조회 (Inner API for sales-service)</p>
+    <p class="sub">Query Parameters — BillingRequestSearchParam</p>
+    <table>
+      <tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>startDt / endDt</td><td>LocalDate</td><td class="req">필수</td><td>의뢰 기간</td></tr>
+      <tr><td>custCds</td><td>List&lt;String&gt;</td><td class="req">필수</td><td>거래처코드 목록 (대표+부속)</td></tr>
+      <tr><td>closingCd / tstReqDivCd / crcyCd</td><td>String?</td><td class="opt">선택</td><td>마감코드/의뢰구분/통화코드</td></tr>
+    </table>
+    <p class="sub">Response — Flow&lt;BillingRequestDetail&gt;</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>tstItemId</td><td>String?</td><td>검사항목 ID</td></tr>
+      <tr><td>tstReqDt / tstReqNo / tstReqDivCd</td><td>LocalDate / Long / String?</td><td>의뢰일자/번호/구분</td></tr>
+      <tr><td>custCd, patNm, hospChartNo, tstMediumCateCd</td><td>String?</td><td>고객/환자/차트/분류</td></tr>
+      <tr><td>tstCd / tstNm</td><td>String / String?</td><td>검사코드/명</td></tr>
+      <tr><td>stndPrice, supval, addTax, demandCharge</td><td>BigDecimal</td><td>기준가/공급가액/부가세/청구수가</td></tr>
+      <tr><td>crcyCd, exrtPrice, closingCd, closingSupval, closingAddtax, closingSpecialCharge, discountRate</td><td>-</td><td>통화/환율/마감 정보</td></tr>
+      <tr><td>creator / createDtime / closingMemo</td><td>String / LocalDateTime / String?</td><td>등록 정보/마감메모</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/inner/rbs/tst-items/closing</span><span class="opname">updateClosingInfo</span></div>
+    <p class="desc">검사항목 마감 처리 (Inner API for sales-service)</p>
+    <p class="sub">Header / Request Body</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>X-Closing-User</td><td>String (header)</td><td class="req">필수</td><td>마감 처리자</td></tr></table>
+    <p class="sub">Request Body — TstItemClosingRequest</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>custCds</td><td>List&lt;String&gt;</td><td class="req">필수</td><td>직접거래처코드 목록 (billingKey + 구성 병원 custCd)</td></tr>
+      <tr><td>startDt / endDt</td><td>LocalDate</td><td class="req">필수</td><td>의뢰 기간</td></tr>
+      <tr><td>exrtId / stndExrt / closingMemo / tstReqDivCd / crcyCd</td><td>-</td><td class="opt">선택</td><td>환율/마감메모/그룹필터/통화필터</td></tr>
+    </table>
+    <p class="sub">Response — TstItemClosingResponse (updatedCount)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/inner/rbs/tst-items/closing/release</span><span class="opname">releaseClosingInfo</span></div>
+    <p class="desc">검사항목 마감 해제 (Inner API for sales-service)</p>
+    <p class="sub">Header — X-Updater (필수)</p>
+    <p class="sub">Request Body — TstItemClosingReleaseRequest (custCds, startDt, endDt, tstReqDivCd?, crcyCd?)</p>
+    <p class="sub">Response — TstItemClosingReleaseResponse (releasedCount)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/inner/rbs/tst-items/{tstReqDtNo}/{tstCd}/status</span><span class="opname">getTstItemStatus</span></div>
+    <p class="desc">검사항목 의뢰상태 조회 (Inner API for ex-gateway LIMS)</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>tstReqDtNo / tstCd</td><td>String / String</td><td class="req">필수</td><td>의뢰일자번호/검사코드</td></tr></table>
+    <p class="sub">Response — TstItemStatusResponse (tstReqStatCd?, closingCd?; 없으면 둘 다 null)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-patch">PATCH</span><span class="path">/api/inner/rbs/tst-items/{tstReqDtNo}/{tstCd}/status</span><span class="opname">updateTstItemStatus</span></div>
+    <p class="desc">검사항목 의뢰상태 변경 (Inner API for ex-gateway LIMS, 응답 상태 204 No Content)</p>
+    <p class="sub">Path Parameters (위와 동일)</p>
+    <p class="sub">Request Body — TstItemStatusPatchCommand (statusCd, updater)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-patch">PATCH</span><span class="path">/api/inner/rbs/tst-items/{tstReqDtNo}/{tstCd}/tat</span><span class="opname">updateTstItemTat</span></div>
+    <p class="desc">검사항목 tat 변경 (Inner API for ex-gateway LIMS, 응답 상태 204 No Content)</p>
+    <p class="sub">Path Parameters (위와 동일)</p>
+    <p class="sub">Request Body — TstItemTatPatchCommand (tat: LocalDate, updater: String)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/inner/rbs/tst-items/lims-draft</span><span class="opname">getLimsDraftItems</span></div>
+    <p class="desc">LIMS 미전송 검사항목 조회 (Inner API for data-coll-service batch)</p>
+    <p class="sub">Response — Flow&lt;LimsDraftItemInfo&gt; (tstItemId, tstReqDt, tstReqNo, tstCd, tstReqStatCd?, limsTatDt?, tstNm?, spcmNm? 등)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/inner/rbs/tst-items/lims-draft-by-ids</span><span class="opname">getLimsDraftItemsByIds</span></div>
+    <p class="desc">LIMS 재전송 대상 검사항목 조회 (Inner API for data-coll-service retry)</p>
+    <p class="sub">Request Body — List&lt;String&gt; (tstItemId 목록)</p>
+    <p class="sub">Response — Flow&lt;LimsDraftItemInfo&gt;</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-patch">PATCH</span><span class="path">/api/inner/rbs/tst-items/lims-apply</span><span class="opname">bulkUpdateLimsApplyCd</span></div>
+    <p class="desc">LIMS 적용 코드 벌크 업데이트 (Inner API for data-coll-service batch, 응답 상태 204 No Content)</p>
+    <p class="sub">Header — X-Updater (필수)</p>
+    <p class="sub">Request Body — LimsApplyBulkCommand</p>
+    <table><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>updates</td><td>List&lt;LimsApplyItem&gt;</td><td class="req">필수</td><td>업데이트 목록 (tstItemId, limsApplyCd: LACD_SEND=전송완료/LACD_FAIL=전송실패)</td></tr></table>
+  </div>
+</div>
+</body>
+</html>

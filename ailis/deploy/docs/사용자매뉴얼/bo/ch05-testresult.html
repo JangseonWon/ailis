@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>검사결과 확인 · BO 관리자 매뉴얼</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/manual.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">사용자 매뉴얼</a> <span class="sep">›</span> <a href="index.html">BO 관리자 매뉴얼</a> <span class="sep">›</span> <span>5장 검사결과 확인</span></div>
+  <h1>5장. 검사결과 확인</h1>
+  <p class="subtitle">왼쪽 메뉴 <b>검사결과</b> 하위에는 <b>검사결과보고서</b> 화면 하나뿐입니다. 4장 검사의뢰가 "접수·진행 상태"를 다룬다면, 이 화면은 실험실에서 검사가 끝난 뒤 등록된 <b>결과 내용</b>(보고서 파일, 판독 텍스트, 외부 결과 링크)을 확인하는 화면입니다.</p>
+
+  <div class="card">
+    <h2>검사결과보고서</h2>
+    <p class="desc">특정 의뢰 건의 검사가 완료되어 결과가 시스템에 등록된 뒤, 그 결과를 조회·확인할 때 씁니다. 병원 문의 대응, 결과 재확인, 보고서 재출력 등에 가장 많이 쓰는 화면입니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-testresult-empty.jpg" alt="검사결과보고서 화면 (검색 결과 없음)">
+    <ol class="steps">
+      <li>검사일자·보고일·거래처·의뢰#·검사종목·검사부서·수진자명·차트번호·배포여부·워크코드로 조회합니다.</li>
+      <li>목록에서 원하는 건을 클릭하면 화면 오른쪽에 그 건의 결과 상세가 4개 탭으로 나타납니다.</li>
+    </ol>
+    <div class="callout tip"><span class="callout-label">팁</span><b>거래처</b>·<b>재수탁거래처</b> 필드는 목록에서 값을 선택하지 않고 코드나 명칭 일부만 입력한 채로 조회해도 됩니다. 목록에서 선택하면 그 건만 정확히 조회되고, 텍스트만 입력하고 조회하면 입력한 글자를 포함하는 모든 건이 조회됩니다.</div>
+
+    <h3>오른쪽 — 결과 상세 (4개 탭)</h3>
+    <p class="desc">목록에서 건을 선택하면 오른쪽에 <b>보고서 · 결과(단문) · 결과(장문) · 결과(URL)</b> 4개 탭이 뜹니다. 결과가 어떤 형태로 등록되었는지는 검사 종류마다 달라서, 탭마다 내용이 있을 수도 없을 수도 있습니다(내용이 없으면 "OO 결과가 없습니다"로 표시됩니다).</p>
+    <img class="screenshot" src="../assets/bo/bo-testresult-report.jpg" alt="검사결과보고서 화면 - 보고서 탭(PDF 미리보기)">
+    <ol class="steps">
+      <li><b>보고서</b> 탭은 PDF·이미지 형태의 정식 결과보고서를 업로드하고 미리보는 곳입니다. <b>대표/일반</b>으로 문서 구분을 나누며, 화면 안에서 페이지 넘김·확대 등 PDF 뷰어 기능을 그대로 씁니다.</li>
+      <li><b>결과(단문)</b>은 판독 결과를 짧게 요약한 텍스트, <b>결과(장문)</b>은 Reason for Referral·Result·변이(Gene/DNA change/Zygosity 등) 표·Interpretation까지 포함한 상세 판독문입니다. 두 탭 모두 검사실 시스템에서 자동 연동되어 채워집니다.</li>
+      <li><b>결과(URL)</b>은 NIPT 등 외부 결과 포털에서 결과를 확인해야 하는 검사에서, 그 외부 링크를 보여주는 탭입니다.</li>
+    </ol>
+    <img class="screenshot" src="../assets/bo/bo-testresult-longtext.jpg" alt="검사결과보고서 화면 - 결과(장문) 탭">
+    <div class="callout tip"><span class="callout-label">팁</span>화면 우측 상단의 <b>엑셀</b> 아이콘으로 조회된 목록을 다운로드할 수 있고, <b>결과재전송</b>으로 이미 등록된 결과를 거래처(병원) 시스템에 다시 전송할 수 있습니다 — 4장 <b>LIMS결과관리</b>에서 보던 "실패 후 재전송"과 비슷한 개념으로, 결과가 정상 등록됐는데도 상대 시스템에 반영이 안 됐을 때 씁니다.</div>
+    <p class="desc">목록의 <b>배포여부</b> 컬럼은 그 결과가 고객(병원)에게 실제로 공개된 상태인지를 나타냅니다. 결과가 등록되어도 배포 전이면 병원 쪽 화면(FO)에서는 아직 보이지 않을 수 있습니다.</p>
+  </div>
+
+  <div class="chapter-nav"><a href="ch04-testrequest.html">← 이전: 4장 검사의뢰 처리</a><a href="ch06-billing.html">다음: 6장 청구·수금 →</a></div>
+</div>
+</body>
+</html>

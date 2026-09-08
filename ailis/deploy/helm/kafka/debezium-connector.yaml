@@ -1,0 +1,32 @@
+# debezium-connector.yaml
+# Strimzi KafkaConnector CR - MSSQL CDC → Kafka topic produce
+# kafka-connect-cluster.yaml 적용 후 실행
+
+apiVersion: kafka.strimzi.io/v1beta2
+kind: KafkaConnector
+metadata:
+  name: mssql-gcgenome-connector
+  namespace: kafka-prod
+  labels:
+    strimzi.io/cluster: debezium-connect
+spec:
+  class: io.debezium.connector.sqlserver.SqlServerConnector
+  tasksMax: 1
+  config:
+    database.hostname: "172.19.208.202"
+    database.port: "14032"
+    database.user: "sa"
+    database.password: "${env:MSSQL_SA_PASSWORD}"
+    database.names: "LC32_GCGENOME"
+    topic.prefix: "mssql-gcgenome"
+    table.include.list: "dbo.labregresult,dbo.LabRegOrder,dbo.LabRegSample,dbo.LabTransTotalCustomData,dbo.LabRegInfo,dbo.ProgCompOrderChange,dbo.genedataresult,dbo.LabOrderPrice,dbo.LabTestCode,dbo.LabReportCustom,dbo.LabTransMatchCode,dbo.ProgCompCode,dbo.progcompsubcode,dbo.PROGCOMPPRICEEXTRA,dbo.labregfile,dbo.progsendtotalsmslog,dbo.LabRegTest,dbo.LabRegUrl"
+    database.encrypt: "false"
+    snapshot.mode: "initial"
+    decimal.handling.mode: "double"
+    time.precision.mode: "connect"
+    snapshot.fetch.size: "20000"
+    max.queue.size: "81920"
+    max.batch.size: "20480"
+    producer.override.compression.type: "lz4"
+    schema.history.internal.kafka.bootstrap.servers: "kafka-cluster-kafka-bootstrap:9092"
+    schema.history.internal.kafka.topic: "schema-history.mssql-gcgenome"

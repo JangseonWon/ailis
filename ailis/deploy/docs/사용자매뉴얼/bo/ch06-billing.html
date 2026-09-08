@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>청구·수금 · BO 관리자 매뉴얼</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/manual.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">사용자 매뉴얼</a> <span class="sep">›</span> <a href="index.html">BO 관리자 매뉴얼</a> <span class="sep">›</span> <span>6장 청구·수금</span></div>
+  <h1>6장. 청구·수금</h1>
+  <p class="subtitle">검사 결과가 나간 건들을 거래처에 청구하고(국내/해외), 실제 입금을 받아 대사하고, 세금계산서·거래명세서 등 부속 서류와 결제수단 정보를 관리하는 화면들입니다. 왼쪽 메뉴 <b>청구수금</b> 하위 7개 화면을 다룹니다.</p>
+
+  <div class="card">
+    <h2>국내거래처청구관리</h2>
+    <p class="desc">국내 거래처(병원 등)에 대해 한 달 동안 나간 검사결과를 모아 청구서를 만들 때 씁니다. 매출 마감 후 매달 반복하는 핵심 업무입니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-billing-domestic-list.jpg" alt="국내거래처청구관리 화면">
+    <ol class="steps">
+      <li><b>청구구분</b>(마감전/마감완료)·<b>청구기간</b>·거래처코드/명·영업소로 조회합니다. <b>마감전</b>은 아직 청구서로 확정하지 않은 건, <b>마감완료</b>는 이미 청구서가 생성되어 확정된 건입니다.</li>
+      <li>청구리스트에서 건을 선택하면 아래 <b>의뢰내역</b>에 그 청구에 포함된 개별 검사의뢰 건들이 검사코드·수가·할인율 단위로 펼쳐집니다.</li>
+      <li>내용을 확인한 뒤 우측 상단 <b>청구서생성</b>으로 정식 청구서를 발행합니다. 엑셀 아이콘으로 리스트를 다운로드할 수 있습니다.</li>
+    </ol>
+    <div class="callout tip"><span class="callout-label">참고</span>리스트의 <b>기준수가·공급가액·부가세액·청구수가</b>는 검사수가에서 할인율을 적용한 뒤 계산된 값이며, 맨 아래 행은 조회된 전체 건의 합계입니다. <b>SAP고객코드</b>·<b>계산서</b>(세금계산서 발행 대상 여부) 컬럼은 회계 연동 확인용입니다.</div>
+    <div class="callout tip"><span class="callout-label">참고</span><b>청구구분</b>을 <b>마감완료</b>로 바꿔서 조회하면(=청구서생성으로 이미 확정된 건), 상단 버튼이 <b>청구수가재계산·청구서취소·매출전표생성</b>으로 바뀌고 우측에 <b>출력옵션</b> 패널과 <b>청구서미리보기·청구서출력</b> 버튼이 나타납니다. <b>마감전</b>에는 아직 확정 전이라 이 패널이 보이지 않습니다 — 해외거래처청구관리도 동일하게 동작합니다.</div>
+  </div>
+
+  <div class="card">
+    <h2>해외거래처청구관리</h2>
+    <p class="desc">해외 거래처는 국내와 통화·환율·계약단가가 달라 별도 화면에서 청구합니다. 기본 구조는 국내거래처청구관리와 같고, 리스트 컬럼에 통화코드·해외청구수가가 추가됩니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-billing-overseas-empty.jpg" alt="해외거래처청구관리 화면 (마감전, 검색 결과 없음)">
+    <ol class="steps">
+      <li>청구구분·청구기간·거래처코드/명·영업소로 조회하는 방식은 국내와 동일합니다. <b>마감전</b> 상태에서는 청구리스트만 확인하고, 우측 상단 <b>청구서생성</b>으로 청구서를 확정합니다.</li>
+      <li>건을 선택하면 아래 <b>의뢰내역</b>에 검사항목별 계약단가·공급가액·저용환율·마감 환율(원화) 환산 금액까지 함께 표시됩니다.</li>
+      <li>청구구분을 <b>마감완료</b>로 바꿔 조회하면 아래처럼 화면이 바뀝니다: 상단 버튼이 <b>청구수가재계산·청구서취소·매출전표생성</b>으로 바뀌고, 우측에 <b>출력옵션</b> 패널(의뢰기간·의뢰코드·0원 표시·기준수가·소계합계·안내사항)과 <b>청구서미리보기·청구서출력</b> 버튼이 나타납니다.</li>
+    </ol>
+    <h3>마감완료 상태</h3>
+    <img class="screenshot" src="../assets/bo/bo-billing-overseas-closed.jpg" alt="해외거래처청구관리 화면 (마감완료, 출력옵션 패널 표시)">
+    <ol class="steps">
+      <li>출력옵션에서 의뢰기간·0원 표시 여부·기준수가 등을 선택해 <b>청구서미리보기</b>·<b>청구서출력</b>으로 문서를 뽑습니다. 하단 <b>환율적용기준일</b>·통화코드로 적용 환율을 확인/조정할 수 있습니다.</li>
+    </ol>
+    <div class="callout tip"><span class="callout-label">팁</span>환율은 <b>환율적용기준일</b> 기준으로 자동 조회되며, 정보가 없으면 "환율 정보가 없습니다"로 표시됩니다 — 해외 청구서가 이상하게 나오면 이 기준일부터 확인하세요.</div>
+  </div>
+
+  <div class="card">
+    <h2>거래처 입출금 관리</h2>
+    <p class="desc">청구한 금액에 대해 실제로 입금이 들어왔을 때 그 입금을 등록하고, 거래처별 청구·입금·잔고를 대사하는 화면입니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-billing-deposit-empty.jpg" alt="거래처 입출금 관리 화면 (검색 결과 없음)">
+    <ol class="steps">
+      <li>마감구분·입금일·고객코드·영업소로 <b>입금목록</b>을 조회합니다. 우측 <b>거래내역</b>에는 그 조건에 해당하는 거래처의 청구액·입금액·잔고 흐름이 표시됩니다.</li>
+      <li>새 입금은 <b>입금등록</b> 영역에서 고객코드·입금구분·입금일자·입금액·선수금여부를 입력한 뒤 <b>저장</b>합니다. 입금구분이 카드/통장이면 그 아래 <b>카드수금정보</b>·<b>통장수금정보</b>에 승인번호·카드사·계좌 등 결제 상세를 함께 입력합니다.</li>
+      <li>등록된 입금은 하단 <b>입금목록</b> 그리드에 국내/해외·거래처·입금구분별로 쌓이며, 행 끝의 돋보기 아이콘으로 <b>세부내역</b>을 확인할 수 있습니다.</li>
+    </ol>
+    <div class="callout tip"><span class="callout-label">참고</span><b>선수금여부</b>는 아직 청구서가 나가지 않은 상태에서 미리 받은 입금인지 구분하는 값입니다 — 청구·입금 시점이 어긋나는 거래처를 관리할 때 특히 중요합니다.</div>
+  </div>
+
+  <div class="card">
+    <h2>견적서 및 거래명세서</h2>
+    <p class="desc">청구서와 별개로, 거래처에 보낼 견적서·거래명세서 같은 부속 문서를 직접 작성해 관리하는 화면입니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-billing-estimate-empty.jpg" alt="견적서 및 거래명세서 화면 (검색 결과 없음)">
+    <ol class="steps">
+      <li>등록일자 범위·수신·참조로 기존 문서를 조회합니다.</li>
+      <li>우측 <b>상세정보</b>에서 <b>신규등록</b>으로 문서유형(견적서/거래명세서)·제목·수신·참조·작성자·부서·비고·특이사항을 입력하고, 하단 표에서 <b>항목추가</b>로 품목별 수량·단가·공급가액·세액을 입력한 뒤 저장합니다.</li>
+      <li>완성된 문서는 좌측 목록에 등록일자·문서유형·합계 금액과 함께 쌓이며, 다시 선택해 수정하거나 <b>삭제</b>·<b>출력</b>할 수 있습니다.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>신용카드정보</h2>
+    <p class="desc">입금 등록 시 <b>카드수금정보</b>에서 선택할 카드사 목록(카드사명·관리코드·사용여부)을 관리하는 기준정보 화면입니다. 실제 카드 결제 정보(카드번호 등)가 아니라 카드사 마스터입니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-billing-cardinfo.jpg" alt="신용카드마스터 화면">
+    <ol class="steps">
+      <li>카드사명·관리코드·사용여부가 나열된 표를 그대로 확인합니다. 셀을 클릭해 직접 값을 수정할 수 있고(연필 아이콘), <b>행 추가</b>로 새 카드사를 등록한 뒤 <b>저장</b>합니다.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>은행계좌정보</h2>
+    <p class="desc">입금 등록 시 <b>통장수금정보</b>에서 선택할 회사 자체 수금 계좌 목록(계좌번호·은행명·은행코드·사용여부)을 관리합니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-billing-bankinfo.jpg" alt="은행계좌 화면">
+    <ol class="steps">
+      <li>등록된 계좌 목록을 확인하고, 셀을 클릭해 값을 수정하거나 <b>행 추가</b>로 새 계좌를 등록한 뒤 <b>저장</b>합니다.</li>
+    </ol>
+    <div class="callout warn"><span class="callout-label">주의</span>여기 등록된 계좌번호는 실제 회사 수금 계좌이므로 함부로 수정·삭제하지 않도록 주의하세요.</div>
+  </div>
+
+  <div class="card">
+    <h2>청구수금현황</h2>
+    <p class="desc">거래처별·월별 청구·수금 흐름을 한눈에 보는 대시보드입니다. 특정 거래처의 미수금이 쌓이고 있는지, 월별 청구/수금 추이가 정상인지 확인할 때 씁니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-billing-status-empty.jpg" alt="청구수금현황 화면 (데이터 로딩 중)">
+    <ol class="steps">
+      <li>상단 <b>청구수금 월별현황</b> 표에서 거래처별로 연도·월마다 수금/청구 금액을 나란히 비교합니다.</li>
+      <li>좌하단 <b>청구수금월별현황</b> 꺾은선 그래프로 전체 청구·수금 금액의 월별 추이를 확인합니다.</li>
+      <li>우하단 <b>청구 수금 잔고</b> 표에서 거래처별 청구금액·수금금액·미수잔액·외화잔액을 확인합니다 — <b>미수잔액</b>이 계속 쌓이는 거래처는 후속 조치가 필요합니다.</li>
+    </ol>
+  </div>
+
+  <div class="chapter-nav"><a href="ch05-testresult.html">← 이전: 5장 검사결과</a><a href="ch07-sales.html">다음: 7장 매출 관리 →</a></div>
+</div>
+</body>
+</html>

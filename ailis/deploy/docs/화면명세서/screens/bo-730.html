@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>업무기준코드데이터조회 · AILIS 화면 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:900px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 18px; font-size:1.5rem; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; }
+.screenshot { max-width:100%; border:1px solid var(--border); border-radius:6px; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">화면 목록</a> <span class="sep">›</span> 시스템관리 <span class="sep">›</span> 코드관리 <span class="sep">›</span> <span>업무기준코드데이터조회</span></div>
+  <h1>업무기준코드데이터조회</h1>
+  <div class="card"><h2>화면 설명</h2><p class="desc">업무기준코드(703에서 정의한 스키마)에 대한 실제 데이터를 등록·조회하는 화면. 예: 템플릿업무관리 선택 시 SMS/메일 템플릿 목록이 표시된다.</p></div>
+  <div class="card"><h2>스크린샷</h2><img class="screenshot" src="../assets/bo-730.jpg" alt="업무기준코드데이터조회 화면"></div>
+  
+  <div class="card"><h2>버튼</h2><table><tr><th>버튼명</th><th>설명</th></tr><tr><th>+ 행 추가</th><td>선택 코드의 데이터 행 추가</td></tr><tr><th>저장</th><td>변경사항 저장</td></tr></table></div>
+  <div class="card"><h2>그리드 / 목록</h2><p class="desc">좌측: 업무기준코드 목록(NO/업무구분/분류코드/코드명/사용여부). 우측: 선택 코드의 실제 데이터 그리드 (컬럼은 703에서 정의한 스키마에 따라 동적으로 구성됨).</p></div>
+</div>
+</body>
+</html>

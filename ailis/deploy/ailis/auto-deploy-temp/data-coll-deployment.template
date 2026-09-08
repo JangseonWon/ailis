@@ -1,0 +1,178 @@
+# 1. 
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: data-coll-REPLACE_TAG-deployment
+  namespace: ailis-REPLACE_PROFILE
+  labels:
+    app: data-coll-dep
+    deploy: REPLACE_TAG
+
+# 2. Deployment Spec
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: data-coll-app
+      deploy: REPLACE_TAG
+
+# 3. Pod Template
+  template:
+    metadata:
+      labels:
+        app: data-coll-app
+        deploy: REPLACE_TAG
+    spec:
+      serviceAccountName: leader-elec-account
+      containers:
+      - name: data-coll-service
+        image: image-registry.apps.gcgenome.com/aris/data-coll-service:REPLACE_BUILD_VERSION_NUMBER
+        command: ["java"]
+        args: 
+          - "-Djava.security.egd=file:/dev/./urandom"
+          - "-Dspring.profiles.active=REPLACE_PROFILE"
+          - "-Dkotlinx.coroutines.debug"
+          - "-Duser.timezone=Asia/Seoul"
+          - "-XX:+UseContainerSupport"
+          - "-XX:+UseG1GC"
+          - "-XX:G1HeapRegionSize=8m"
+          - "-XX:MaxGCPauseMillis=200"
+          - "-XX:MetaspaceSize=256m"
+          - "-XX:MaxMetaspaceSize=512m"
+          - "-XX:MinRAMPercentage=50"
+          - "-XX:MaxRAMPercentage=60"
+          - "-XX:InitiatingHeapOccupancyPercent=40"
+          - "-XshowSettings:all"
+          - "-jar"
+          - "/app.jar"
+        ports:
+        - containerPort: 8400
+          name: http
+        env:
+        - name: CONFIG_SERVER
+          value: "config-svc.ailis-REPLACE_PROFILE.svc.cluster.local"
+
+        - name: MASTER_DB_ENDPOINT
+          valueFrom:
+            configMapKeyRef:
+              name: ailis-config
+              key: mstdb-endpoint
+        - name: SLAVE_DB_ENDPOINT
+          valueFrom:
+            configMapKeyRef:
+              name: ailis-config
+              key: slvdb-endpoint
+        - name: DB_NAME
+          valueFrom:
+            configMapKeyRef:
+              name: ailis-config
+              key: db-name
+        - name: DB_USERNAME
+          valueFrom:
+            configMapKeyRef:
+              name: ailis-config
+              key: db-username
+        - name: DB_PASSWORD
+          valueFrom:
+            configMapKeyRef:
+              name: ailis-config
+              key: db-pwd
+
+        - name: KAFKA_ENDPOINT
+          valueFrom:
+            configMapKeyRef:
+              name: ailis-config
+              key: kafka-endpoint
+
+        - name: NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace  # 현재 네임스페이스 자동 주입
+
+        - name: JWT_SECRET_KEY
+          valueFrom:
+            configMapKeyRef:
+              name: ailis-config
+              key: jwt-secret-key
+
+        - name: HIRA_HOSP_BASIS_URL
+          valueFrom:
+            configMapKeyRef:
+              name: ailis-config
+              key: hira-hosp-basis-url
+        - name: HIRA_DGSBJT_INFO_URL
+          valueFrom:
+            configMapKeyRef:
+              name: ailis-config
+              key: hira-dgsbjt-info-url
+        - name: HIRA_MED_OFT_INFO_URL
+          valueFrom:
+            configMapKeyRef:
+              name: ailis-config
+              key: hira-med-oft-info-url
+        - name: HIRA_CLOSE_AT_INFO_URL
+          valueFrom:
+            configMapKeyRef:
+              name: ailis-config
+              key: hira-close-at-info-url
+        - name: HIRA_SERVICE_KEY
+          valueFrom:
+            configMapKeyRef:
+              name: ailis-config
+              key: hira-service-key
+        - name: EXIM_API_KEY
+          valueFrom:
+            configMapKeyRef:
+              name: ailis-config
+              key: exim-api-key
+        - name: LIMS_API_URL
+          valueFrom:
+            configMapKeyRef:
+              name: ailis-config
+              key: lims-api-url
+
+        volumeMounts:
+        - name: tz-utc
+          mountPath: /etc/localtime
+          readOnly: true
+
+        imagePullPolicy: Always
+        resources:
+          requests:
+            memory: "1Gi"
+            cpu: "130m"
+          limits:
+            cpu: "1500m"
+            memory: "2Gi"
+
+        readinessProbe:
+          httpGet:
+            path: /actuator/health/readiness
+            port: 8400
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        livenessProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: 8400
+          initialDelaySeconds: 60
+          periodSeconds: 10
+
+      imagePullSecrets:
+      - name: gaia-registry
+
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: role
+                    operator: In
+                    values:
+                      - primary
+                      - secondary
+
+      volumes:
+      - name: tz-utc
+        hostPath:
+          path: /usr/share/zoneinfo/UTC

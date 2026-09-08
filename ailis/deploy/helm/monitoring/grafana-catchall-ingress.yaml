@@ -1,0 +1,35 @@
+# IP 직접 접속(호스트명 없는 요청)을 Grafana 로 보내는 캐치올 인그레스
+#
+# 왜 필요한가
+#   grafana.gcgenome.com 은 DNS 미등록(한도 소진)이라 hosts 파일로 해석하는데,
+#   아이패드 등 hosts 를 못 고치는 기기는 이름을 만들 수 없다. 이름 없이
+#   http://172.19.208.113 으로 오는 요청은 어떤 규칙에도 안 걸려 404 였다.
+#   host 를 지정하지 않은 이 규칙이 그 "이름 없는 요청"을 받아 Grafana 로 보낸다.
+#
+# 영향 범위
+#   - 이름이 일치하는 기존 요청(grafana/superset/kafka-ui/loki push)은 각자의
+#     규칙이 먼저 받으므로 변화 없음. 이 규칙은 어느 이름에도 안 걸린 요청 전용.
+#   - 사내망에서 IP 로 접근하면 404 대신 Grafana 로그인 화면이 보인다.
+#     Grafana 자체 인증(allow_sign_up=false)이 있어 수용한 노출이다.
+#   - 되돌리기: kubectl delete ingress -n monitoring grafana-catchall-ingress
+#
+# 한계: Grafana 가 생성하는 공유 링크는 root_url(grafana.gcgenome.com) 기반이라
+#   hosts 없는 기기에서는 링크의 호스트를 IP 로 바꿔 열어야 한다. 화면 사용은 정상.
+#   사내 DNS 등록이 성사되면 이 파일은 지워도 된다.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: grafana-catchall-ingress
+  namespace: monitoring
+spec:
+  ingressClassName: nginx
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: kube-prometheus-stack-grafana
+                port:
+                  number: 80

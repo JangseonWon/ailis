@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>매출 관리 · BO 관리자 매뉴얼</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/manual.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">사용자 매뉴얼</a> <span class="sep">›</span> <a href="index.html">BO 관리자 매뉴얼</a> <span class="sep">›</span> <span>7장 매출 관리</span></div>
+  <h1>7장. 매출 관리</h1>
+  <p class="subtitle">6장 청구·수금이 거래처 단위로 청구서를 만들고 입금을 대사하는 화면이라면, 이 장은 그렇게 쌓인 매출을 목표·검사항목·고객·지역 등 다양한 기준으로 집계해서 보는 대시보드 위주의 화면들입니다. 왼쪽 메뉴 <b>매출</b> 하위 6개 화면을 다룹니다.</p>
+
+  <div class="card">
+    <h2>매출목표및실적</h2>
+    <p class="desc">영업팀·영업사원별로 세운 매출 목표에 실제 실적이 얼마나 따라오고 있는지 확인하는 화면입니다. 월 마감 후 목표 대비 달성률을 점검할 때 씁니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-sales-target-empty.jpg" alt="매출목표및실적 화면 (데이터 로딩 중)">
+    <ol class="steps">
+      <li>상단 <b>전체</b>/<b>영업사원</b> 탭으로 팀 단위 집계와 개인별 집계를 전환합니다.</li>
+      <li><b>전체</b> 탭에서는 팀별 월별 목표·실적·달성률 표, 영업팀 목표 및 실적 막대그래프, 영업사원별 목표 및 실적 막대그래프·표를 함께 볼 수 있습니다.</li>
+    </ol>
+    <div class="callout tip"><span class="callout-label">참고</span>달성률(%)이 100%를 크게 밑도는 팀·개인이 있으면 이 화면에서 먼저 확인한 뒤, 4장 검사의뢰나 6장 청구 쪽에서 실제 접수·청구가 지연되고 있는 건 아닌지 원인을 찾아보는 식으로 씁니다.</div>
+  </div>
+
+  <div class="card">
+    <h2>검사항목별매출현황</h2>
+    <p class="desc">어떤 검사가 매출을 많이 내는지 검사대분류·중분류·개별 검사항목 단위로 확인하는 화면입니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-sales-byitem.jpg" alt="검사항목별매출현황 화면">
+    <ol class="steps">
+      <li>상단 <b>매출</b>/<b>의뢰건수</b> 탭으로 금액 기준과 건수 기준 집계를 전환합니다.</li>
+      <li>세 개의 도넛 차트(검사대분류·검사중분류·검사항목)에서 각 구성비를 확인합니다. 조각을 클릭하면 하위 분류로 드릴다운됩니다.</li>
+      <li>아래 <b>검사항목별 월별</b> 표에서 검사코드 단위로 월별 금액 추이와 합계(Total)를 확인합니다.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>고객매출현황</h2>
+    <p class="desc">거래처별로 매출이 얼마나 나오는지, 그중 어떤 검사가 주력인지 확인하는 화면입니다. 특정 거래처의 매출이 줄었는지 늘었는지 점검할 때 씁니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-sales-bycustomer-empty.jpg" alt="고객매출현황 화면 (데이터 로딩 중)">
+    <ol class="steps">
+      <li>상단 <b>국내거래처</b>/<b>해외거래처</b> 탭을 전환하고, <b>고객별 월 매출현황</b> 표에서 고객명·내분류(검진/신경검사 등)별 건수·매출을 월별로 확인합니다.</li>
+      <li>아래쪽 <b>매출</b>/<b>의뢰건수</b> 탭에서 <b>월 매출 추이</b> 꺾은선 그래프(카테고리별)와 <b>검사항목별 월 매출</b> 표를 함께 확인합니다.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>국내지역별매출현황</h2>
+    <p class="desc">거래처의 지역(시/도)별로 매출이 어떻게 분포하는지 보는 화면입니다. 지역별 영업 전략을 검토할 때 씁니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-sales-byregion-empty.jpg" alt="국내지역별매출현황 화면 (데이터 로딩 중)">
+    <ol class="steps">
+      <li>좌측 상단의 필터 아이콘(⇥)으로 지역·기간 등 조회 조건 사이드바를 펼치고 조건을 지정합니다.</li>
+      <li><b>지역별 매출</b>·<b>월별/지역별 매출</b> 차트로 큰 흐름을 보고, 아래 <b>대분류·중분류·검사항목·종별코드</b> 4개 패널에서 그 지역 매출을 더 세분화해서 확인합니다.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>환율조회</h2>
+    <p class="desc">6장 해외거래처청구관리에서 쓰는 통화별 기준환율을 조회·등록하는 화면입니다. 해외 청구서 금액이 이상하면 이 화면에서 해당 날짜의 환율부터 확인합니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-sales-exrate.jpg" alt="환율조회 화면">
+    <ol class="steps">
+      <li>기준일자 범위·통화코드로 등록된 환율 목록을 조회합니다.</li>
+      <li>셀을 클릭해 기준일자·통화코드·기준환율 값을 직접 수정할 수 있고(연필 아이콘), <b>추가</b>로 새 환율을 등록한 뒤 <b>저장</b>합니다. 필요 없는 행은 체크 후 <b>삭제</b>합니다.</li>
+    </ol>
+    <div class="callout tip"><span class="callout-label">참고</span><b>등록자</b>가 <code>BATCH_SYSTEM</code>인 행은 배치로 매일 자동 등록된 환율이고, 사람 계정(예: <code>TEST001</code>)이 등록자인 행은 수동으로 입력·수정한 값입니다. 자동 환율이 이상해 보이면 먼저 수동으로 덮어쓴 값이 있는지 확인하세요.</div>
+  </div>
+
+  <div class="card">
+    <h2>마감정산비교[Labs]</h2>
+    <p class="desc">외주 검사를 위탁하는 특정 거래처(Oclabs)와 자사(지놈) 시스템 간 의뢰 건별 금액이 서로 일치하는지 대사하는 화면입니다. 고객코드는 Oclabs로 고정되어 있습니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-sales-labsclosing-empty.jpg" alt="마감정산비교[Labs] 화면 (검색 결과 없음)">
+    <ol class="steps">
+      <li>의뢰일자 범위로 조회합니다. <b>Labs 동기화</b>로 외주처 시스템의 최신 의뢰 데이터를 가져올 수 있습니다.</li>
+      <li><b>월별목록</b>에서 재단의뢰일별로 외주의뢰금액·GENOME금액·차액(취소 제외/포함)을 비교합니다.</li>
+      <li><b>상세목록</b>에서 의뢰번호 단위로 품목·금액과 지놈 쪽 의뢰번호·종목·금액·취소 여부·차이·취소사유까지 나란히 비교해 어느 건에서 금액이 어긋났는지 확인합니다.</li>
+    </ol>
+    <div class="callout tip"><span class="callout-label">참고</span><b>차이</b> 컬럼이 0이 아닌 건은 외주처와 자사 시스템 간 데이터가 어긋난 건이므로, <b>취소사유</b>를 먼저 확인해 정상적인 취소 차이인지 실제 오류인지 구분하세요.</div>
+  </div>
+
+  <div class="chapter-nav"><a href="ch06-billing.html">← 이전: 6장 청구·수금</a><a href="ch08-system.html">다음: 8장 시스템 관리 →</a></div>
+</div>
+</body>
+</html>

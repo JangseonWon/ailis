@@ -1,0 +1,19 @@
+### ===================================================
+### BI 파일 등록/다운로드 API
+### id 형식: yyyyMMdd + 검사의뢰번호 (예: 202512311715003)
+### 업로드: BI팀이 SFTP에 직접 업로드 후 아래 등록 API 호출
+### SFTP 경로 규칙: {basePath}/{yyyyMMdd}/{id}{serviceCode}/{filename}
+### 예: /biresultfile/20251231/202512311715003S001/result.txt
+### ===================================================
+
+### 인증 없이 등록 (401 Unauthorized 예상)
+POST {{baseUrl}}/samples/202512311715003/services/S001/files/result.txt
+
+### 유효한 API Key로 등록 (SFTP에 파일 없으면 404, 있으면 200)
+POST {{baseUrl}}/samples/202607229714999/services/S001/files/test.pdf
+Authorization: Bearer REVEMTBDNDktNTdGMS00MzUwLTkwNUUtRDc4REI5OEM5NkJF
+Content-Type: application/json
+
+### 파일 다운로드
+GET {{baseUrl}}/samples/202607229714999/services/S001/files/test.pdf
+Authorization: Bearer REVEMTBDNDktNTdGMS00MzUwLTkwNUUtRDc4REI5OEM5NkJF

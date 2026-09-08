@@ -1,0 +1,61 @@
+server:
+  port: 8001
+
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: base-service
+              uri: ${uri.services[0].end-point}
+              predicates:
+                - Path=/api/base/**
+              filters:
+                - RewritePath=/api/base/(?<segment>.*),/api/$\{segment}
+            - id: sales-service
+              uri: ${uri.services[1].end-point}
+              predicates:
+                - Path=/api/sals/**
+              filters:
+                - RewritePath=/api/sals/(?<segment>.*),/api/$\{segment}
+            - id: tst-service
+              uri: ${uri.services[2].end-point}
+              predicates:
+                - Path=/api/tst/**
+              filters:
+                - RewritePath=/api/tst/(?<segment>.*),/api/$\{segment}
+            - id: req-service
+              uri: ${uri.services[4].end-point}
+              predicates:
+                - Path=/api/req/**
+              filters:
+                - RewritePath=/api/req/(?<segment>.*),/api/$\{segment}
+            # 사용자활동로그 조회. 적재는 Kafka로 하고 조회만 이 경로로 온다.
+            - id: actionlog-service
+              uri: ${uri.services[10].end-point}
+              predicates:
+                - Path=/api/actionlog/**
+              filters:
+                - RewritePath=/api/actionlog/(?<segment>.*),/api/$\{segment}
+
+frontend:
+  domain: ${FRONTEND_DOMAINS}
+
+# Server (cluster) - 권장
+redis:
+  mode: "cluster"
+  passwd: ${REDIS_PWD}
+  clusters:
+    - host: ${REDIS_CLUSTER_SERVER}
+      port: ${REDIS_CLUSTER_PORT:6379}
+
+superset:
+  url: "${SUPERSET_K8S_DOMAIN:http://superset.superset-dev.svc.cluster.local:8088}"
+  admin:
+    username: ${SUPERSET_ADMIN_USERNAME}
+    password: ${SUPERSET_ADMIN_PWD}
+  user:
+    username: ${SUPERSET_USERNAME}
+    firstname: ${SUPERSET_FIRSTNAME}
+    lastname: ${SUPERSET_LASTNAME}

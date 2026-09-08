@@ -1,0 +1,55 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: config-service
+
+security:
+  user:
+    name: configUser
+    password: configPassword
+    role: SYSTEM
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+  cloud:
+    config:
+      server:
+        git:
+          uri: ${CONFIG_REPO_URL}
+          username: ${CONFIG_REPO_ID}
+          password: ${CONFIG_REPO_PASSWORD}
+          ignore-local-ssh-settings: true
+          strict-host-key-checking: false
+          default-label: main
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+  cloud:
+    config:
+      server:
+        git:
+          uri: ${CONFIG_REPO_URL}
+          ignore-local-ssh-settings: true
+          strict-host-key-checking: false
+          default-label: main
+
+---
+spring:
+  config:
+    activate:
+      on-profile: native
+  cloud:
+    config:
+      server:
+        native:
+          #          search-locations: file:///Users/hong/git/gitlab/idrsystem/idrmall-config
+          #          search-locations: file:///C:\git\common\idrmall.app-config
+          search-locations: ${CONFIG_LOCAL_PATH}

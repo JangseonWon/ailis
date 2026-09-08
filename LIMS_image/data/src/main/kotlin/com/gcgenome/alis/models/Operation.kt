@@ -1,0 +1,12 @@
+package com.gcgenome.alis.models
+
+/**
+ * ALIS으로 전송할 Operation들.
+ * 특이사항 : CREATE_IMG_DIV, CREATE_IMG_DIV_PAR 의 경우 후자는 병렬적으로 ALIS 전송, 전자는 순차적으로 전송. 병렬적으로 보내는
+ * 경우 ALIS에서 순번 스스로 굉장히 그릇된 방법으로 만드는 문제가 있음.
+ *
+ * */
+enum class Operation {
+    CREATE_IMG_TOTAL,      SEND_PDF,      SEND_VARIANTS,      SEND_RESULT,      SEND_URL,      SEND_INTERPRETATION,      CREATE_IMG_DIV,      CREATE_IMG_DIV_PAR,      SEND_GENERAL,      GENERAL_FILE,      SEND_USER_FILE,      SEND_KANGBUK_SAMSUNG_CSV_FILE,
+    CREATE_IMG_TOTAL_ARIS, SEND_PDF_ARIS, SEND_VARIANTS_ARIS, SEND_RESULT_ARIS, SEND_URL_ARIS, SEND_INTERPRETATION_ARIS, CREATE_IMG_DIV_ARIS, CREATE_IMG_DIV_PAR_ARIS, SEND_GENERAL_ARIS, GENERAL_FILE_ARIS, SEND_USER_FILE_ARIS
+}

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>PartnerRequestController · Backend API 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; --accent-soft:#e6f3f2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; --accent-soft:#16302d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 6px; font-size:1.5rem; }
+.route { font-family:ui-monospace,Consolas,monospace; font-size:0.95rem; color:var(--accent); margin-bottom:18px; }
+.badge { font-size:0.7rem; background:var(--accent-soft); color:var(--accent); padding:1px 6px; border-radius:4px; margin-left:8px; vertical-align:middle; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; margin:6px 0 0; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:4px; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+.m { display:inline-block; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:4px; color:#fff; margin-right:8px; vertical-align:middle; }
+.m-get{background:#2f855a} .m-post{background:#2b6cb0} .m-put{background:#b7791f} .m-delete{background:#c53030} .m-patch{background:#0f6e6e}
+.path{font-family:ui-monospace,Consolas,monospace; font-size:0.92rem; vertical-align:middle;}
+.opname{float:right; color:var(--muted); font-size:0.8rem;}
+.req{color:#c53030; font-weight:600;}
+.opt{color:var(--muted);}
+.sub{margin:14px 0 4px;font-weight:600;font-size:0.82rem;color:var(--muted);}
+.note{font-size:0.82rem; color:var(--muted); margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">API 목록</a> <span class="sep">›</span> ex-gateway <span class="sep">›</span> <span>PartnerRequestController</span></div>
+  <h1>PartnerRequestController <span class="note" style="display:inline">(@Tag: "의뢰 CRUD API")</span></h1>
+  <div class="route">클래스 레벨 @RequestMapping 없음 — labs 이외 파트너 연동 API (건협 v1, GCCL/신촌세브란스 v2)</div>
+
+  <div class="card">
+    <div><span class="m m-put">PUT</span><span class="path">/api/samples/{sample-serial}/requests/{request-serial}</span><span class="opname">createRequest</span></div>
+    <p class="desc">의뢰 등록 — Content-Type 헤더가 v1/v2 미디어타입이 아니면 406 Not Acceptable. v1(건협)은 body의 <code>service</code>로 검사매핑, v2(GCCL/신촌세브란스)는 URL의 <code>request-serial</code>로 검사매핑</p>
+    <p class="sub">Path Parameters / Header / Request Body</p>
+    <table>
+      <tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>sample-serial, request-serial</td><td>String (path)</td><td class="req">필수</td><td>검체 식별자/요청 식별자</td></tr>
+      <tr><td>Content-Type</td><td>String? (header)</td><td class="req">필수</td><td>application/vnd.request.v1+json 또는 application/vnd.request.v2+json</td></tr>
+      <tr><td>rawBody</td><td>String (body)</td><td class="req">필수</td><td>파트너별 원문 JSON (버전에 따라 파싱 방식 상이)</td></tr>
+    </table>
+    <p class="sub">Response — ResponseEntity&lt;RequestResponseBySeverance&gt; (id, serial?, sample: SampleInfoBySeverance{serial?, patient, type?, age?, sampling?, id: Long}, extensions?: List&lt;ExtensionInfoBySeverance&gt;{id, value})</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/requests</span><span class="opname">searchRequests</span></div>
+    <p class="desc">의뢰 검색 (Content-Type 헤더가 v1 미디어타입 아니면 406 Not Acceptable)</p>
+    <p class="sub">Header / Query Parameters</p>
+    <table>
+      <tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>Content-Type</td><td>String? (header)</td><td class="req">필수</td><td>application/vnd.request.v1</td></tr>
+      <tr><td>request-date-from, request-date-to, report-date-from, report-date-to</td><td>LocalDate?</td><td class="opt">선택</td><td>의뢰/보고 시작·종료일</td></tr>
+      <tr><td>request-serial, sample-serial</td><td>String?</td><td class="opt">선택</td><td>요청/검체 식별자</td></tr>
+      <tr><td>reported</td><td>Boolean?</td><td class="opt">선택</td><td>보고 완료 여부</td></tr>
+    </table>
+    <p class="sub">Response — ResponseEntity&lt;List&lt;RequestSearchResponseBySeverance?&gt;&gt; (id, serial?, sample, extensions?, requestAt?, reportAt?, completeAt?: LocalDateTime, pdf?: String)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-delete">DELETE</span><span class="path">/api/samples/{sample-serial}/requests/{request-serial}</span><span class="opname">deleteRequest</span></div>
+    <p class="desc">의뢰 취소 (Content-Type 헤더가 v1 미디어타입 아니면 406 Not Acceptable)</p>
+    <p class="sub">Path Parameters / Header</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>sample-serial, request-serial</td><td>String (path)</td><td class="req">필수</td><td>검체 식별자/요청 식별자</td></tr><tr><td>Content-Type</td><td>String? (header)</td><td class="req">필수</td><td>application/vnd.request.v1</td></tr></table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/services</span><span class="opname">searchServices</span></div>
+    <p class="desc">검사 검색 — 계약된 검사 정보를 조회합니다 (Content-Type 헤더가 v1 미디어타입 아니면 406 Not Acceptable)</p>
+    <p class="sub">Header</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>Content-Type</td><td>String?</td><td class="req">필수</td><td>application/vnd.request.v1</td></tr></table>
+    <p class="sub">Response — ResponseEntity&lt;List&lt;PartnerServiceResponse&gt;&gt; (id, serial, name?, sampleTypes: List&lt;PartnerSampleTypeResponse&gt;{id, serial?, name}, extensions?: List&lt;PartnerExtensionResponse&gt;{id, description, required, regex?})</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/samples/{sample}/services/{service}/files/{file}</span><span class="opname">downloadReport</span></div>
+    <p class="desc">결과지 다운로드 — 조회된 결과지 주소를 다운로드 합니다 — <strong>Non-JSON</strong>: application/octet-stream 또는 application/vnd.report.v1, attachment Content-Disposition</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>sample, service, file</td><td>String</td><td class="req">필수</td><td>검체/검사/파일명 (file은 확장자 포함 와일드카드 매칭)</td></tr></table>
+    <p class="sub">Response — ResponseEntity&lt;ByteArray&gt; (바이너리)</p>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>AttachedFileController · Backend API 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; --accent-soft:#e6f3f2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; --accent-soft:#16302d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 6px; font-size:1.5rem; }
+.route { font-family:ui-monospace,Consolas,monospace; font-size:0.95rem; color:var(--accent); margin-bottom:18px; }
+.badge { font-size:0.7rem; background:var(--accent-soft); color:var(--accent); padding:1px 6px; border-radius:4px; margin-left:8px; vertical-align:middle; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; margin:6px 0 0; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:4px; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+.m { display:inline-block; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:4px; color:#fff; margin-right:8px; vertical-align:middle; }
+.m-get{background:#2f855a} .m-post{background:#2b6cb0} .m-put{background:#b7791f} .m-delete{background:#c53030} .m-patch{background:#0f6e6e}
+.path{font-family:ui-monospace,Consolas,monospace; font-size:0.92rem; vertical-align:middle;}
+.opname{float:right; color:var(--muted); font-size:0.8rem;}
+.req{color:#c53030; font-weight:600;}
+.opt{color:var(--muted);}
+.sub{margin:14px 0 4px;font-weight:600;font-size:0.82rem;color:var(--muted);}
+.note{font-size:0.82rem; color:var(--muted); margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">API 목록</a> <span class="sep">›</span> base-service <span class="sep">›</span> <span>AttachedFileController</span></div>
+  <h1>AttachedFileController</h1>
+  <div class="route">/api/attachements — 첨부파일 업로드 Controller</div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/attachements/upload/{fileType}</span><span class="opname">uploadAttachedFile</span></div>
+    <p class="desc">첨부파일 upload — <strong>multipart/form-data</strong> (JSON 아님)</p>
+    <p class="sub">Path / Multipart Parameters</p>
+    <table>
+      <tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>fileType</td><td>AttachedFileType (enum, path) — NOTICE/CUST/CUST_CONTRACT/TST_CONTENT/REQ_DOC/REQ_EXCEL/RST_DOC/LIMS_PDF/LIMS_PAGE_IMAGE/LIMS_MERGED_IMAGE/IMED_AGR/IMED_REQ/IMED_ETC/SPCM</td><td class="req">필수</td><td>첨부파일 유형</td></tr>
+      <tr><td>file</td><td>FilePart (multipart part "file")</td><td class="req">필수</td><td>업로드 파일</td></tr>
+      <tr><td>pathParams</td><td>Map&lt;String,String&gt; (query, hidden)</td><td class="opt">선택</td><td>동적 경로 파라미터 (예: tst_cd=LAB001)</td></tr>
+    </table>
+    <p class="sub">Response — AttachedFileDto (외부 라이브러리 타입, com.idrsys.reactive.upload)</p>
+    <p class="note">⚠ 미확인 필드 상세 — 외부 공용 라이브러리 DTO</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/attachements</span><span class="opname">saveAttachedFiles</span></div>
+    <p class="desc">첨부파일 그룹 생성 (기존 파일 재사용 + 새 파일 추가)</p>
+    <p class="sub">Request Body — AttachedFileGroupCreateCommand</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>attachedFileGroupId</td><td>String?</td><td class="opt">선택</td><td>기존 파일 그룹 ID (재사용시)</td></tr>
+      <tr><td>newFiles</td><td>List&lt;AttachedFileCreateCommand&gt;</td><td class="req">필수 (1개 이상)</td><td>새로 업로드된 파일 정보 목록</td></tr>
+    </table>
+    <p class="sub">AttachedFileCreateCommand</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>uploadType</td><td>String</td><td class="req">필수</td><td>업로드 타입</td></tr>
+      <tr><td>additionalInfoCd</td><td>String?</td><td class="opt">선택</td><td>추가정보코드(계약서/견적서/사업자등록증)</td></tr>
+      <tr><td>filePath</td><td>String</td><td class="req">필수</td><td>파일 저장 경로 (경로순회 문자 "..", 구분자 검증)</td></tr>
+      <tr><td>orgFileName</td><td>String</td><td class="req">필수</td><td>원본 파일명</td></tr>
+      <tr><td>realFileName</td><td>String</td><td class="req">필수</td><td>실제 저장된 파일명(UUID 등)</td></tr>
+      <tr><td>fileExtension</td><td>String?</td><td class="opt">선택</td><td>파일 확장자</td></tr>
+      <tr><td>fileSize</td><td>Long</td><td class="req">필수 (0 초과)</td><td>파일 크기 (bytes)</td></tr>
+      <tr><td>mimeType</td><td>String?</td><td class="opt">선택</td><td>MIME 타입</td></tr>
+      <tr><td>useYn</td><td>Boolean</td><td class="opt">선택 (기본 true)</td><td>사용 여부</td></tr>
+    </table>
+    <p class="sub">Response — AttachedFileResponse</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>attachedFileGroupId</td><td>String</td><td>생성/재사용된 첨부파일 그룹 ID</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/attachements/{id}</span><span class="opname">getAttachedFile</span></div>
+    <p class="desc">첨부파일 상세 조회</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>id</td><td>String</td><td class="req">필수</td><td>첨부파일 ID</td></tr></table>
+    <p class="sub">Response — AttachedFile</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>attachedFileId</td><td>String?</td><td>첨부파일 ID (UUID 자동생성)</td></tr>
+      <tr><td>attachedFileGroupId</td><td>String?</td><td>첨부파일 그룹 ID</td></tr>
+      <tr><td>fileType</td><td>AttachedFileType</td><td>첨부파일 유형</td></tr>
+      <tr><td>filePath / fileName / orgFileName</td><td>String</td><td>저장 경로 / 저장 파일명 / 원본 파일명</td></tr>
+      <tr><td>fileExtension</td><td>String?</td><td>확장자 (없으면 빈 문자열)</td></tr>
+      <tr><td>fileSize</td><td>Long</td><td>파일 크기</td></tr>
+      <tr><td>mimeType</td><td>String?</td><td>MIME 타입</td></tr>
+      <tr><td>additionalInfoCd</td><td>String?</td><td>추가정보코드</td></tr>
+      <tr><td>useYn</td><td>Boolean</td><td>사용 여부</td></tr>
+      <tr><td>creator / createDtime / updater / updateDtime</td><td>String / LocalDateTime</td><td>등록/수정 정보</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/attachements/byids</span><span class="opname">getAttachedFileListByIds</span></div>
+    <p class="desc">ids 첨부파일 목록 조회</p>
+    <p class="sub">Query Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>ids</td><td>List&lt;String&gt;</td><td class="req">필수</td><td>첨부파일 ID 리스트</td></tr></table>
+    <p class="sub">Response — List&lt;AttachedFile&gt; (필드는 위 AttachedFile 참고)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/attachements/by-groupid/{groupId}</span><span class="opname">getAttachedFilesByGroupId</span></div>
+    <p class="desc">첨부파일그룹아이디로 첨부파일 목록 조회</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>groupId</td><td>String</td><td class="req">필수</td><td>첨부파일 Group ID</td></tr></table>
+    <p class="sub">Response — List&lt;AttachedFileAddUserResponse&gt;</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>attachedFileId / attachedFileGroupId</td><td>String?</td><td>파일 ID / 그룹 ID</td></tr>
+      <tr><td>fileType</td><td>AttachedFileType</td><td>첨부파일 유형</td></tr>
+      <tr><td>filePath / fileName / orgFileName</td><td>String</td><td>경로 / 저장명 / 원본명</td></tr>
+      <tr><td>fileExtension</td><td>String?</td><td>확장자</td></tr>
+      <tr><td>fileSize</td><td>Long</td><td>크기</td></tr>
+      <tr><td>mimeType</td><td>String?</td><td>MIME 타입</td></tr>
+      <tr><td>additionalInfoCd</td><td>String?</td><td>추가정보코드</td></tr>
+      <tr><td>useYn</td><td>Boolean</td><td>사용 여부</td></tr>
+      <tr><td>creator / creatorNm</td><td>String</td><td>등록자 ID/명</td></tr>
+      <tr><td>createDtime</td><td>LocalDateTime</td><td>등록일시</td></tr>
+      <tr><td>updater / updaterNm</td><td>String</td><td>수정자 ID/명</td></tr>
+      <tr><td>updateDtime</td><td>LocalDateTime</td><td>수정일시</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/attachements/image/{id}</span><span class="opname">downloadImage</span></div>
+    <p class="desc">이미지 첨부파일 다운로드 — <strong>바이너리 스트림 응답</strong> (JSON 아님, Content-Type: image/png·gif·jpeg 등, inline)</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>id</td><td>String</td><td class="req">필수</td><td>첨부파일 ID</td></tr></table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/attachements/download/{id}</span><span class="opname">downloadFile</span></div>
+    <p class="desc">첨부파일 다운로드 — <strong>바이너리 스트림 응답</strong> (JSON 아님, Content-Type: application/octet-stream, attachment)</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>id</td><td>String</td><td class="req">필수</td><td>첨부파일 ID</td></tr></table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-delete">DELETE</span><span class="path">/api/attachements/{id}</span><span class="opname">deleteAttachedFile</span></div>
+    <p class="desc">첨부파일 삭제</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>id</td><td>String</td><td class="req">필수</td><td>삭제 대상 첨부파일 ID</td></tr></table>
+    <p class="note">응답 본문 없음</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/attachements/download/group/{groupId}</span><span class="opname">downloadFileByGroupId</span></div>
+    <p class="desc">그룹ID로 첨부파일 다운로드 (동의서·의뢰서 등 다른 프로세스로 인해 그룹ID로 다운로드) — <strong>바이너리 스트림 응답</strong></p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>groupId</td><td>String</td><td class="req">필수</td><td>첨부파일 그룹 ID</td></tr></table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/attachements/group-list</span><span class="opname">getAttachedFilesByGroupList</span></div>
+    <p class="desc">내부용 첨부파일그룹 ID 리스트로 파일 목록 조회</p>
+    <p class="sub">Query Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>groupList</td><td>List&lt;String&gt;</td><td class="req">필수</td><td>첨부파일 그룹 ID 리스트</td></tr></table>
+    <p class="sub">Response — List&lt;AttachedFileGroupResponse&gt;</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>atchFileGrupId</td><td>String</td><td>첨부파일 그룹 ID</td></tr>
+      <tr><td>files</td><td>List&lt;PatientAttachedFileResponse&gt;</td><td>파일 목록 (atchFileId, addInfoCd)</td></tr>
+    </table>
+  </div>
+</div>
+</body>
+</html>

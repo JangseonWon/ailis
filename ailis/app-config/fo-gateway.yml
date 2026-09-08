@@ -1,0 +1,34 @@
+server:
+  port: 8002
+
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: fo-base-service
+              uri: ${uri.services[7].end-point}
+              predicates:
+                - Path=/api/base/**
+              filters:
+                - RewritePath=/api/base/(?<segment>.*),/api/$\{segment}
+            - id: fo-tst-service
+              uri: ${uri.services[8].end-point}
+              predicates:
+                - Path=/api/tst/**
+              filters:
+                - RewritePath=/api/tst/(?<segment>.*),/api/$\{segment}
+            - id: fo-sales-service
+              uri: ${uri.services[9].end-point}
+              predicates:
+                - Path=/api/sals/**
+              filters:
+                - RewritePath=/api/sals/(?<segment>.*),/api/$\{segment}
+            - id: fo-ai
+              uri: ${uri.services[7].end-point}
+              predicates:
+                - Path=/api/ai/**
+
+frontend:
+  domain: ${FRONTEND_DOMAINS}

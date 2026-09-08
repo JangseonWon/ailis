@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>BzValController · Backend API 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; --accent-soft:#e6f3f2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; --accent-soft:#16302d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 6px; font-size:1.5rem; }
+.route { font-family:ui-monospace,Consolas,monospace; font-size:0.95rem; color:var(--accent); margin-bottom:18px; }
+.badge { font-size:0.7rem; background:var(--accent-soft); color:var(--accent); padding:1px 6px; border-radius:4px; margin-left:8px; vertical-align:middle; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; margin:6px 0 0; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:4px; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+.m { display:inline-block; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:4px; color:#fff; margin-right:8px; vertical-align:middle; }
+.m-get{background:#2f855a} .m-post{background:#2b6cb0} .m-put{background:#b7791f} .m-delete{background:#c53030} .m-patch{background:#0f6e6e}
+.path{font-family:ui-monospace,Consolas,monospace; font-size:0.92rem; vertical-align:middle;}
+.opname{float:right; color:var(--muted); font-size:0.8rem;}
+.req{color:#c53030; font-weight:600;}
+.opt{color:var(--muted);}
+.sub{margin:14px 0 4px;font-weight:600;font-size:0.82rem;color:var(--muted);}
+.note{font-size:0.82rem; color:var(--muted); margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">API 목록</a> <span class="sep">›</span> base-service <span class="sep">›</span> <span>BzValController</span></div>
+  <h1>BzValController</h1>
+  <div class="route">/api/bz-vals — 업무기준데이터 Controller</div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bz-vals</span><span class="opname">getBzValList</span></div>
+    <p class="desc">업무기준데이터 목록 조회</p>
+    <p class="sub">Query Parameters — BzValSearchParam + Pageable</p>
+    <table>
+      <tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>cateCd</td><td>String</td><td class="opt">선택</td><td>분류 코드</td></tr>
+      <tr><td>itemVal01 ~ itemVal10</td><td>String</td><td class="opt">선택</td><td>평탄화된 검색 필드 (최대 10개)</td></tr>
+      <tr><td>page, size, sort</td><td>Pageable</td><td class="opt">선택 (기본 page=0, size=20)</td><td>페이징 (page: 페이지번호, size: 사이즈, sort: 예 bzValId,asc)</td></tr>
+    </table>
+    <p class="sub">Response — Page&lt;BzValResponse&gt;</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>bzValId</td><td>String</td><td>업무기준데이터 ID</td></tr>
+      <tr><td>cateCd</td><td>String</td><td>분류 코드</td></tr>
+      <tr><td>itemVal01 ~ itemVal10</td><td>String?</td><td>항목값 1~10</td></tr>
+      <tr><td>useYn</td><td>Boolean</td><td>사용 여부</td></tr>
+      <tr><td>creator / createDtime / updater / updateDtime</td><td>String / LocalDateTime</td><td>등록/수정 정보</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bz-vals/{bzValId}</span><span class="opname">getBzValById</span></div>
+    <p class="desc">업무기준데이터 단건 조회</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>bzValId</td><td>String</td><td class="req">필수</td><td>업무기준데이터 ID</td></tr></table>
+    <p class="sub">Response — BzVal? (필드는 위 BzValResponse와 동일 구조)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bz-vals/category/{cateCd}</span><span class="opname">getBzValByCateCd</span></div>
+    <p class="desc">분류코드별 업무기준데이터 조회</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>cateCd</td><td>String</td><td class="req">필수</td><td>분류 코드</td></tr></table>
+    <p class="sub">Response — Flow&lt;BzVal&gt;</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bz-vals/count</span><span class="opname">countBzVal</span></div>
+    <p class="desc">업무기준데이터 개수 조회</p>
+    <p class="sub">Query Parameters — BzValSearchParam (hidden)</p>
+    <p class="sub">Response — Long (총 건수)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/bz-vals</span><span class="opname">createBzVal</span></div>
+    <p class="desc">업무기준데이터 생성 (응답 상태 201 Created)</p>
+    <p class="sub">Request Body — BzValCreateCommand</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>cateCd</td><td>String</td><td class="req">필수</td><td>분류 코드</td></tr>
+      <tr><td>itemVal01 ~ itemVal10</td><td>String?</td><td class="opt">선택</td><td>항목값 1~10</td></tr>
+    </table>
+    <p class="sub">Response — BzVal</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-put">PUT</span><span class="path">/api/bz-vals/{bzValId}</span><span class="opname">updateBzVal</span></div>
+    <p class="desc">업무기준데이터 수정</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>bzValId</td><td>String</td><td class="req">필수</td><td>업무기준데이터 ID</td></tr></table>
+    <p class="sub">Request Body — BzValUpdateCommand (필드는 BzValCreateCommand와 동일: cateCd, itemVal01~10)</p>
+    <p class="sub">Response — BzVal</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-delete">DELETE</span><span class="path">/api/bz-vals/{bzValId}</span><span class="opname">deleteBzVal</span></div>
+    <p class="desc">업무기준데이터 삭제</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>bzValId</td><td>String</td><td class="req">필수</td><td>업무기준데이터 ID</td></tr></table>
+    <p class="sub">Response — Boolean (삭제 성공 여부)</p>
+  </div>
+</div>
+</body>
+</html>

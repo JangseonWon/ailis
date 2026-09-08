@@ -1,0 +1,69 @@
+{
+  "title": "의뢰등록 상세",
+  "hospitalName": "병원명",
+  "subHospitalName": "하위병원명",
+  "col": {
+    "testCode": "검사코드",
+    "testName": "검사명",
+    "specimenCode": "검체코드",
+    "specimenName": "검체명",
+    "registrant": "등록자",
+    "regDate": "등록일시",
+    "carrier": "운송사",
+    "awbNo": "AWB NO."
+  },
+  "form": {
+    "orderDate": "의뢰일자",
+    "registrationNo": "의뢰번호",
+    "patientInfo": "수진자명",
+    "chartNo": "차트번호",
+    "birthDate": "생년월일",
+    "ageGender": "나이/성별",
+    "collectionDate": "검체체취일자",
+    "specimenQty": "검체수",
+    "orderCategory": "의뢰구분",
+    "department": "진료과목",
+    "ward": "병동",
+    "physician": "담당의사",
+    "testReport": "결과지",
+    "remarks": "메모",
+    "height": "키(cm)",
+    "gestationalAge": "임신주수",
+    "weight": "무게(kg)",
+    "fetalCount": "태아수",
+    "prenatalTest": "산전 검사",
+    "ivf": "체외수정 시술"
+  },
+  "section": {
+    "orderList": "의뢰검사목록",
+    "additionalInfo": "추가정보"
+  },
+  "btn": {
+    "list": "목록",
+    "modify": "수정"
+  },
+  "gender": {
+    "male": "남",
+    "female": "여"
+  },
+  "tstReqDiv": {
+    "RQDV_NR": "정상",
+    "RQDV_QO": "외부정도관리",
+    "RQDV_QI": "내부정도관리",
+    "RQDV_TS": "테스트",
+    "RQDV_NC": "시검",
+    "RQDV_RC": "결과지검증",
+    "RQDV_RD": "연구개발",
+    "RQDV_PR": "선수금",
+    "RQDV_OQ": "물질확인검사"
+  },
+  "reportLan": {
+    "LG_ZH-CN": "중국어(간체)",
+    "LG_EN": "영어",
+    "LG_ZH-TW": "중국어(번체)",
+    "LG_JP": "일어",
+    "LG_RU": "러시아",
+    "LG_KO": "한국어",
+    "LG_VI": "베트남"
+  }
+}

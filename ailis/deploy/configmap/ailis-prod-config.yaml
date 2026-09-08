@@ -1,0 +1,71 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ailis-config
+  namespace: ailis-prod
+
+data:
+  # before DB - 172.19.207.210:30432 (ailis)
+  mstdb-endpoint: gemini:5432
+  slvdb-endpoint: gemini:5432
+  db-username: ailis_user
+  db-pwd: ailis!2025
+
+  db-name: aris
+
+  config-repo-url: git@github.com:GC-Genome/ailis-app-config.git    # https://github.com/GC-Genome/ailis-app-config.git
+  config-repo-id: xxxx  # 의미없음 - 코드 호환성 위해 유지
+  config-repo-pwd: yyyy # 의미없음 - 코드 호환성 위해 유지
+
+  redis-pwd: "comm-on-2024"
+  redis-cluster-server: redis-cluster-leader.redis-ot.svc.cluster.local
+  redis-cluster-port: "6379"
+
+  # before kafka - kafka-cluster-kafka-bootstrap.kafka-prod.svc.cluster.local:9092
+  kafka-endpoint: "gemini:9092,pisces:9092,aries:9092,taurus:9092,libra:9092"
+
+  # actionlog-service 전용. dev와 같은 ES 인스턴스를 쓰고 alias로만 분리한다.
+  # ⚠️ write-alias를 dev와 같게 두면 문서 ID({partition}-{offset})가 겹쳐 409로 조용히 사라진다.
+  es-endpoint: "https://172.19.207.216:9200"
+  es-pwd: "snubi1004"
+  es-write-alias: "action-log-prod-write"
+
+  bo-frontend-domains: "https://aris.gcgenome.com"
+  fo-frontend-domains: "https://g-hub.gcgenome.com"
+
+  jwt-secret-key: 8Km0y27WOlG2nbCcXCjRpjFKToWkey4V3mQqJ8Sb5D6Kt1VXu2
+
+  hira-hosp-basis-url: https://apis.data.go.kr/B551182/hospInfoServicev2/getHospBasisList
+  hira-dgsbjt-info-url: https://apis.data.go.kr/B551182/MadmDtlInfoService2.7/getDgsbjtInfo2.7
+  hira-med-oft-info-url: https://apis.data.go.kr/B551182/MadmDtlInfoService2.7/getMedOftInfo2.7
+  hira-close-at-info-url: https://apis.data.go.kr/B551182/yadmOpCloInfoService2/getHospPharmacyOpCloList1
+  hira-service-key: ae2b3ea9c41caf1ab95183c2edd8ad46662984353015dab82939b371c414356a
+
+  exim-api-key: 1tCPh5GGp1dVTrOwJ6siJ3aR7fZgflf6
+
+  spcde-api-url: http://apis.data.go.kr/B090041/openapi/service/SpcdeInfoService/getRestDeInfo
+  spcde-service-key: 8a17f0d5652386d9bd7754049b22ec9e7301834f2894eb2d8cb6ee3434aa118f
+
+  lims-api-url: http://172.19.208.171:52656
+
+  superset-admin-pwd: cjsqo$2026
+  superset-admin-username: ailis
+  superset-firstname: AILIS
+  superset-lastname: User
+  superset-username: ailis_user
+  superset-k8s-domain: http://superset.superset-prod.svc.cluster.local:8088
+
+  sftp-bi-host: "172.19.208.203"
+  sftp-bi-port: "21029"
+  sftp-bi-username: "sftp_bi"
+  sftp-bi-password: "bi2026@snubi"
+  sftp-bi-base-path: "/"
+
+  gcgn-test-url: https://api-genome.nlis.gclabs.net/V2
+
+  sap-ashost: "172.16.2.30" # 180 - SAP TEST , 30 - SAP PROD
+  sap-sysnr: "01"
+  sap-client: "100"
+  sap-user: "rfcuser"
+  sap-lang: "KO"
+  sap-codepage: "8500"

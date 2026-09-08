@@ -1,0 +1,123 @@
+### ===================================================
+### 재단 제공 API
+### ===================================================
+
+
+### 검사결과 입력 : GenomeResult
+POST {{labsUrl}}/V2/GenomeResult
+Content-Type: application/json; charset=utf-8
+Accept: application/json
+
+{
+	"account": {
+		"id": "testuser",
+		"pwd": "1234"
+	},
+	"results": [
+		{
+			"reqno": "202505021241212",
+			"itemcd": "W211",
+			"textresult": "원본 텍스트 결과입니다",
+			"ctextresult": "가공된 결과입니다",
+			"inputdate": "20250502",
+			"inputid": "USER01",
+			"files": [
+				{
+					"filename": "202507281205229N2980114011.pdf",
+					"filedata": ""
+				}
+			],
+			"ngsfiles": [
+				{
+					"seqno": "1",
+					"gubun": "md5",
+					"filename": "xxxx.vcf.md5",
+					"filepath": "https://download.gcgenome.com/samples/xxx"
+				}
+			],
+			"extensions": [
+				{
+					"code": "A0001",
+					"name": "검체종류",
+					"value": "BM"
+				},
+				{
+					"code": "A0002",
+					"name": "Tier2 Gene",
+					"value": "TET2, DNMT3A, NPM1, FLT3"
+				}
+			]
+		}
+	]
+}
+
+
+### 파일결과 입력: GenomeFileResult
+POST {{labsUrl}}/V2/GenomeFileResult
+Content-Type: application/json; charset=utf-8
+Accept: application/json
+
+{
+  "account": {
+    "id": "test",
+    "pwd": "test"
+  },
+  "results": [
+    {
+      "reqno": "REQ202502120001",
+      "itemcd": "E403",
+      "seqno": "1",
+      "gubun": "PDF",
+      "filename": "E403_20250212_1.pdf",
+      "filepath": "/GE/2025/02/12/E403_20250212_1.pdf"
+    },
+    {
+      "reqno": "REQ202502120001",
+      "itemcd": "E403",
+      "seqno": "1",
+      "gubun": "PDF",
+      "filename": "E403_20250212_1.pdf",
+      "filepath": "/GE/2025/02/12/E403_20250212_1.pdf"
+    }
+  ]
+}
+
+### 파일결과 삭제: GenomeFileDelete
+POST {{labsUrl}}/V2/GenomeFileDelete
+Content-Type: application/json; charset=utf-8
+Accept: application/json
+
+{
+  "account": {
+    "id": "test",
+    "pwd": "test"
+  },
+  "results": [
+    {
+      "reqno": "REQ202502120001",
+      "itemcd": "E403",
+      "seqno": "1",
+      "gubun": "PDF",
+      "filename": "E403_20250212_1.pdf",
+      "filepath": "/GE/2025/02/12/E403_20250212_1.pdf"
+    },
+    {
+      "reqno": "REQ202502120001",
+      "itemcd": "E403",
+      "seqno": "1",
+      "gubun": "PDF",
+      "filename": "E403_20250212_1.pdf",
+      "filepath": "/GE/2025/02/12/E403_20250212_1.pdf"
+    }
+  ]
+}
+
+### 속성코드 조회: GenomeCodeList (전체)
+GET {{labsUrl}}/V2/GenomeCodeList
+Content-Type: application/json; charset=utf-8
+Accept: application/json
+
+### 속성코드 조회: GenomeCodeList (itemcd 지정)
+GET {{labsUrl}}/V2/GenomeCodeList?itemcd=L486
+Content-Type: application/json; charset=utf-8
+Accept: application/json

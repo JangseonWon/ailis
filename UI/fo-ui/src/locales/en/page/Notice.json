@@ -1,0 +1,21 @@
+{
+  "title": "Notice",
+  "search": {
+    "keyword": "Search",
+    "regDate": "Registration Date",
+    "all": "All"
+  },
+  "pagination": "{{currentPage}}/{{totalPages}} [Total {{totalRecords}}]",
+  "codes": {
+    "NT_GN": "General",
+    "NT_CR": "Important",
+    "NT_EM": "Urgent"
+  },
+  "col": {
+    "no": "NO",
+    "category": "Category",
+    "title": "Title",
+    "attachment": "Attachment",
+    "regDate": "Reg. Date"
+  }
+}

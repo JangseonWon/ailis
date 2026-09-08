@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>입출금관리 · AILIS 화면 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:900px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 18px; font-size:1.5rem; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; }
+.screenshot { max-width:100%; border:1px solid var(--border); border-radius:6px; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">화면 목록</a> <span class="sep">›</span> 청구수금 <span class="sep">›</span> <span>입출금관리</span></div>
+  <h1>입출금관리</h1>
+  <div class="card"><h2>화면 설명</h2><p class="desc">거래처별 입출금(수금)을 등록·관리하는 화면. 카드/통장 수금 정보를 연결하고 입금 목록과 거래내역(청구/수금/잔고)을 함께 확인한다.</p></div>
+  <div class="card"><h2>스크린샷</h2><img class="screenshot" src="../assets/bo-503.jpg" alt="입출금관리 화면"></div>
+  <div class="card"><h2>검색 필터</h2><table><tr><th>마감구분</th><td>드롭다운 선택</td></tr><tr><th>입금일</th><td>기간 검색</td></tr><tr><th>고객코드</th><td>텍스트 검색</td></tr><tr><th>영업소</th><td>드롭다운 선택</td></tr></table></div>
+  <div class="card"><h2>버튼</h2><table><tr><th>버튼명</th><th>설명</th></tr><tr><th>초기화</th><td>조건 초기화</td></tr><tr><th>조회</th><td>조건으로 목록 검색</td></tr><tr><th>신규등록</th><td>신규 입금 등록</td></tr><tr><th>저장</th><td>입금정보 저장</td></tr><tr><th>선택 (카드/통장)</th><td>카드·통장 수금정보 연결</td></tr><tr><th>삭제 / 전송</th><td>입금목록 삭제·전송</td></tr></table></div>
+  <div class="card"><h2>그리드 / 목록</h2><p class="desc">입금등록 폼(고객코드, 입금구분, 입출금일자, 입금금액, 선수금여부, 입금ID, 회계번호, 비고) + 카드수금정보/통장수금정보 폼 + 우측 거래내역 그리드(기준일자/고객코드/고객명/대표·부속/청구·수금/구분/청구액/입금액/잔고/수금항목명) + 하단 입금목록 그리드(국내/해외, 영업소, 고객코드, 고객명, 통합발행, 전송, 선수금여부, 마감여부, 입금일, 입금구분, 카드·계좌번호 등 다수 컬럼).</p></div>
+</div>
+</body>
+</html>

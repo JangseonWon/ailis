@@ -1,0 +1,97 @@
+### ===================================================
+### 의뢰 CRUD API (Request)
+### ===================================================
+
+### 변수 설정
+@apiKey = Bearer MDQwMDA0MjktOTEzMy00MjMyLUFEQzAtQTE2MjM2M0IwQkE5
+@labsServiceSerial = N164
+@labsSampleSerial = 202607281193804
+
+#labs = MDQwMDA0MjktOTEzMy00MjMyLUFEQzAtQTE2MjM2M0IwQkE5
+#신촌세브란스병원(BRCA) = NTk4N0I5MkUtNjM4QS00QkQ0LTgxNzctRDA5MkE0REY2MkUx
+#강남세브란스병원(개인) = RUEzRDc4MUMtMTA0OS00M0JFLUFFMjctMUQwQzc2RTA4MDk3
+PUT https://aris-ex.gcgenome.com/labs/requests/W087/202604221160083
+Authorization: Bearer MDQwMDA0MjktOTEzMy00MjMyLUFEQzAtQTE2MjM2M0IwQkE5
+
+### 의뢰 등록
+PUT {{baseUrl}}/labs/requests/{{labsServiceSerial}}/{{labsSampleSerial}}
+Authorization: Bearer MDQwMDA0MjktOTEzMy00MjMyLUFEQzAtQTE2MjM2M0IwQkE5
+Accept: application/vnd.gcgenome.v1+json
+Content-Type: application/json; charset=utf-8
+
+{"department":"","ward":"","physician":"","genome_price":754500,"labs_price":1012870,"memo":"","create_at":null,"organization":{"serial":"10924"},"patient":{"serial":"15006472","sex":"F","birth":"2021-02-02","name":"소가온","age":5},"sample":{"serial":"202607281193804","count":1,"age":0,"type":{"serial":"02"},"retest":{"prev_sample_serial":""}},"extensions":[{"code":"TA0093","value":""}]}
+
+### 의뢰 단건 조회
+GET {{baseUrl}}/labs/requests/{{labsServiceSerial}}/{{labsSampleSerial}}
+Authorization: {{apiKey}}
+Accept: application/vnd.gcgenome.v1+json
+
+### 의뢰 검색 - 기간으로 조회
+POST {{baseUrl}}/labs/requests/search
+Authorization: {{apiKey}}
+Accept: application/vnd.gcgenome.v1+json
+Content-Type: application/json; charset=utf-8
+
+{
+  "request_data_from": "2026-04-06",
+  "request_data_to": "2026-04-07"
+}
+
+### 의뢰 검색 - 복합 조건
+POST {{baseUrl}}/labs/requests/search
+Authorization: {{apiKey}}
+Accept: application/vnd.gcgenome.v1+json
+Content-Type: application/json; charset=utf-8
+
+{
+  "request_data_from": "2026-03-31",
+  "request_data_to": "2026-03-31",
+  "sample": {
+    "serial": "202603319715001"
+  },
+  "organization": {
+    "serial": "G010000"
+  }
+}
+
+### 의뢰 수정
+PATCH {{baseUrl}}/labs/requests/{{labsServiceSerial}}/{{labsSampleSerial}}
+Authorization: {{apiKey}}
+Accept: application/vnd.gcgenome.v1+json
+Content-Type: application/json; charset=utf-8
+
+{
+  "department": "내과",
+  "ward": "W02",
+  "physician": "나이팅게일",
+  "genome_price": 100000,
+  "labs_price": 90000,
+  "memo": "수정된 의뢰",
+  "organization": {
+    "serial": "L009979"
+  },
+  "patient": {
+    "serial": "P001",
+    "name": "홍길순",
+    "sex": "F",
+    "birth": "1990-01-01",
+    "age": 35
+  },
+  "sample": {
+    "count": 3,
+    "sampling_on": "2025-01-30",
+    "type": {
+      "serial": "ST001"
+    },
+    "retest": {
+      "prev_sample_serial": "202512131970051"
+    }
+  },
+  "extensions": [
+  ]
+}
+
+### 의뢰 조회 - 존재하지 않는 의뢰 (404 확인)
+GET {{baseUrl}}/labs/requests/NOTEXIST/NOTEXIST
+Authorization: {{apiKey}}
+Accept: application/vnd.gcgenome.v1+json

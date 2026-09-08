@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>사용자메뉴권한조회 · AILIS 화면 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:900px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 18px; font-size:1.5rem; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; }
+.screenshot { max-width:100%; border:1px solid var(--border); border-radius:6px; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">화면 목록</a> <span class="sep">›</span> 시스템관리 <span class="sep">›</span> 권한설정 <span class="sep">›</span> <span>사용자메뉴권한조회</span></div>
+  <h1>사용자메뉴권한조회</h1>
+  <div class="card"><h2>화면 설명</h2><p class="desc">사용자별로 실제 부여된 메뉴/API 접근 권한을 조회하는 읽기 전용 화면.</p></div>
+  <div class="card"><h2>스크린샷</h2><img class="screenshot" src="../assets/bo-708.jpg" alt="사용자메뉴권한조회 화면"></div>
+  <div class="card"><h2>검색 필터</h2><table><tr><th>사용자명</th><td>텍스트 검색</td></tr><tr><th>메뉴명</th><td>텍스트 검색</td></tr></table></div>
+  <div class="card"><h2>버튼</h2><table><tr><th>버튼명</th><th>설명</th></tr><tr><th>초기화</th><td>조건 초기화</td></tr><tr><th>조회</th><td>조건으로 목록 검색</td></tr></table></div>
+  <div class="card"><h2>그리드 / 목록</h2><p class="desc">그리드: NO, 사용자ID, 사용자명, 부서코드, 프로그램ID, 프로그램명, 메뉴명, 역할코드, 등록자, 등록일시.</p></div>
+</div>
+</body>
+</html>

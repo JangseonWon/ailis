@@ -1,0 +1,105 @@
+### 관리자 Login 요청
+POST {{api-service}}/api/auth/adminLogin
+Content-Type: application/json
+Accept: application/json
+
+{
+  "adminId": "217908",
+  "passwd": "test1234"
+}
+
+> {%
+    client.global.set("accessToken", response.headers.valuesOf("Set-Cookie")
+        .find(function(cookie) { return (cookie.split(";")[0].split("=")[0] === "accessToken"); } ).split(";")[0].split("=")[1]
+    );
+    client.global.set("refreshToken", response.headers.valuesOf("Set-Cookie")
+        .find(cookie => cookie.split(";")[0].split("=")[0] === "refreshToken").split(";")[0].split("=")[1]
+    );
+    client.log("global 쿠키: accessToken="+client.global.get("accessToken") + "\n          refreshToken="+ client.global.get("refreshToken"));
+%}
+
+
+
+
+### 새 메뉴 생성
+POST {{api-service}}/api/base/menus
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+{
+  "menuNm": "테스트용도 메뉴2",
+  "siteCd": "BO",
+  "upMenuId": null,
+  "menuDesc": "테스트용으로 생성된 새로운 메뉴2",
+  "depth": 1,
+  "sortOrder": 10,
+  "menuType": "ITEM",
+  "menuIcon": "icon-test",
+  "resourceId": 1
+}
+
+### 새 메뉴 생성
+POST {{api-service}}/api/base/menus
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+{
+  "menuNm": "테스트용도 메뉴2",
+  "siteCd": "BO",
+  "upMenuId": "25",
+  "menuDesc": "테스트용으로 생성된 새로운 메뉴2",
+  "depth": 2,
+  "sortOrder": 1,
+  "menuType": "ITEM",
+  "menuIcon": "icon-test",
+  "resourceId": 1
+}
+
+
+
+
+### 메뉴 트리 전체 조회
+GET {{api-service}}/api/base/menus
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+### 내 권한별 메뉴 트리 조회 (My Menu)
+GET {{api-service}}/api/base/menus/my-menu
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+### 메뉴 상세 조회
+GET {{api-service}}/api/base/menus/22
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+
+### 메뉴 정보 수정
+PUT {{api-service}}/api/base/menus/26
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+{
+  "menuNm": "수정된 메뉴3",
+  "siteCd": "BO",
+  "upMenuId": 25,
+  "menuDesc": "수정된 테스트 메뉴3",
+  "depth": 2,
+  "sortOrder": 11,
+  "menuType": "ITEM",
+  "menuIcon": "icon-modified",
+  "resourceId": 2,
+  "useYn": true
+}
+
+### 메뉴 삭제
+DELETE {{api-service}}/api/base/menus/26
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}

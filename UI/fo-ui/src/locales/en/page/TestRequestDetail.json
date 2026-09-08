@@ -1,0 +1,69 @@
+{
+  "title": "Register",
+  "hospitalName": "Hospital Name",
+  "subHospitalName": "Sub-hospital Name",
+  "col": {
+    "testCode": "Test Code",
+    "testName": "Test Name",
+    "specimenCode": "Specimen Code",
+    "specimenName": "Specimen Name",
+    "registrant": "Registrant",
+    "regDate": "Reg. Date",
+    "carrier": "Carrier",
+    "awbNo": "AWB NO."
+  },
+  "form": {
+    "orderDate": "Order Date",
+    "registrationNo": "Registration No.",
+    "patientInfo": "Patient Information",
+    "chartNo": "Medical Record Number",
+    "birthDate": "Date of Birth",
+    "ageGender": "Age / Gender",
+    "collectionDate": "Collection Date",
+    "specimenQty": "Sample Quantity",
+    "orderCategory": "Order Category",
+    "department": "Department",
+    "ward": "Ward",
+    "physician": "Physician",
+    "testReport": "Test Report",
+    "remarks": "Remarks",
+    "height": "Height (cm)",
+    "gestationalAge": "Gestational Age",
+    "weight": "Weight (kg)",
+    "fetalCount": "Number of Fetuses",
+    "prenatalTest": "History of Prenatal Testing",
+    "ivf": "IVF Procedure"
+  },
+  "section": {
+    "orderList": "Order List",
+    "additionalInfo": "Additional information"
+  },
+  "btn": {
+    "list": "List",
+    "modify": "Modify"
+  },
+  "gender": {
+    "male": "Male",
+    "female": "Female"
+  },
+  "tstReqDiv": {
+    "RQDV_NR": "Normal",
+    "RQDV_QO": "External QC",
+    "RQDV_QI": "Internal QC",
+    "RQDV_TS": "Test",
+    "RQDV_NC": "Pre-exam",
+    "RQDV_RC": "Report Verification",
+    "RQDV_RD": "R&D",
+    "RQDV_PR": "Advance Payment",
+    "RQDV_OQ": "Material Confirmation"
+  },
+  "reportLan": {
+    "LG_ZH-CN": "Chinese (Simplified)",
+    "LG_EN": "English",
+    "LG_ZH-TW": "Chinese (Traditional)",
+    "LG_JP": "Japanese",
+    "LG_RU": "Russian",
+    "LG_KO": "Korean",
+    "LG_VI": "Vietnamese"
+  }
+}

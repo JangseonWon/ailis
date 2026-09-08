@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>StatisticsController · Backend API 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; --accent-soft:#e6f3f2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; --accent-soft:#16302d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 6px; font-size:1.5rem; }
+.route { font-family:ui-monospace,Consolas,monospace; font-size:0.95rem; color:var(--accent); margin-bottom:18px; }
+.badge { font-size:0.7rem; background:var(--accent-soft); color:var(--accent); padding:1px 6px; border-radius:4px; margin-left:8px; vertical-align:middle; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; margin:6px 0 0; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:4px; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+.m { display:inline-block; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:4px; color:#fff; margin-right:8px; vertical-align:middle; }
+.m-get{background:#2f855a} .m-post{background:#2b6cb0} .m-put{background:#b7791f} .m-delete{background:#c53030} .m-patch{background:#0f6e6e}
+.path{font-family:ui-monospace,Consolas,monospace; font-size:0.92rem; vertical-align:middle;}
+.opname{float:right; color:var(--muted); font-size:0.8rem;}
+.req{color:#c53030; font-weight:600;}
+.opt{color:var(--muted);}
+.sub{margin:14px 0 4px;font-weight:600;font-size:0.82rem;color:var(--muted);}
+.note{font-size:0.82rem; color:var(--muted); margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">API 목록</a> <span class="sep">›</span> tst-service <span class="sep">›</span> <span>StatisticsController</span></div>
+  <h1>StatisticsController</h1>
+  <div class="route">/api/stat — 통계 API</div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/stat/wrklist-itm</span><span class="opname">search</span></div>
+    <p class="desc">워크리스트 항목별 이전자료 목록 조회</p>
+    <p class="sub">Query Parameters</p>
+    <table>
+      <tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>startDt / endDt</td><td>LocalDate? (ISO DATE)</td><td class="opt">선택</td><td>조회 기간</td></tr>
+      <tr><td>wrklistCd / tstCd / spcmCd</td><td>String?</td><td class="opt">선택</td><td>워크리스트/검사/검체 코드</td></tr>
+    </table>
+    <p class="sub">Response — Flux&lt;WorklistItemStatResponse&gt;</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>reqDt / tstReqNo</td><td>LocalDate? / Long?</td><td>등록일자/번호</td></tr>
+      <tr><td>custCd, custNm, patNm, patAge, patGender, patBday, chartNo</td><td>-</td><td>고객/환자 정보</td></tr>
+      <tr><td>statNm, tstCd, tstNm, deptNm, mngGroup, memo, remark</td><td>-</td><td>상태/검사/부서/관리그룹/메모</td></tr>
+      <tr><td>orderRegDtime / limsApplyDtime</td><td>LocalDateTime?</td><td>오더등록/림스전송 일시</td></tr>
+      <tr><td>subCustNm, otherInstRegNo, expectedDt</td><td>-</td><td>부속거래처/타기관등록번호/결과예정일</td></tr>
+      <tr><td>agreeYn / reqDocYn</td><td>Boolean?</td><td>동의서/의뢰서 유무</td></tr>
+      <tr><td>limsExpectedDt</td><td>LocalDate?</td><td>지놈예정일</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/stat/wrklist-itm/excel</span><span class="opname">downloadWorklistItemExcel</span></div>
+    <p class="desc">워크리스트 항목별 이전자료 엑셀 다운로드 — <strong>바이너리 스트림 응답</strong> (JSON 아님)</p>
+    <p class="sub">Query Parameters (위와 동일)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/stat/clinical-test-code</span><span class="opname">getClinicalTestCodes</span></div>
+    <p class="desc">임상검사코드 전체항목 목록 조회</p>
+    <p class="sub">Query Parameters</p>
+    <table>
+      <tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>tstCd / tstNm / partCd / tstStatCd</td><td>String?</td><td class="opt">선택</td><td>검사코드/명/부위코드/상태코드</td></tr>
+      <tr><td>useYn</td><td>Boolean?</td><td class="opt">선택</td><td>사용 여부</td></tr>
+      <tr><td>startDt / endDt</td><td>LocalDate? (ISO DATE)</td><td class="opt">선택</td><td>조회 기간</td></tr>
+    </table>
+    <p class="sub">Response — Flux&lt;ClinicalTestCodeResponse&gt;</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>tstCd / useYn / tstNm</td><td>String / Boolean / String</td><td>검사코드/사용여부/명</td></tr>
+      <tr><td>spcmInfo, partNm, tstMethodNm, tstStatNm, tstStatNm2, tstDayweek</td><td>String?</td><td>검체정보/부위명/검사방법명/상태명/요일</td></tr>
+      <tr><td>tatDay / tatHour</td><td>Int?</td><td>소요일/시간</td></tr>
+      <tr><td>outsourceYn</td><td>Boolean?</td><td>외주 여부</td></tr>
+      <tr><td>takeQnty, tstGuide</td><td>String?</td><td>채취량/검사가이드</td></tr>
+      <tr><td>stndPrice, supval, addtax</td><td>BigDecimal?</td><td>기준가/공급가액/부가세</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/stat/charge-change-approval</span><span class="opname">getChargeChangeApprovals</span></div>
+    <p class="desc">수가변경 승인처리 목록 조회</p>
+    <p class="sub">Query Parameters</p>
+    <table>
+      <tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>startDt / endDt</td><td>LocalDate? (ISO DATE)</td><td class="opt">선택</td><td>조회 기간</td></tr>
+      <tr><td>tstCd / custCd / changeKindCd</td><td>String?</td><td class="opt">선택</td><td>검사/고객/변경유형 코드</td></tr>
+    </table>
+    <p class="sub">Response — Flux&lt;ChargeChangeApprovalResponse&gt; (tstReqDt, tstReqNo, tstCd, changeKindNm?, memo?)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/stat/patient-tat</span><span class="opname">getPatientTatAnalysis</span></div>
+    <p class="desc">수진자별 TAT분석표 목록 조회</p>
+    <p class="sub">Query Parameters</p>
+    <table>
+      <tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>startDt / endDt</td><td>LocalDate (ISO DATE)</td><td class="req">필수</td><td>조회 기간</td></tr>
+      <tr><td>tstCd</td><td>String?</td><td class="opt">선택</td><td>검사 코드</td></tr>
+    </table>
+    <p class="sub">Response — Flux&lt;PatientTatAnalysisResponse&gt;</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>tstEndDtime / expectedDt</td><td>LocalDateTime? / LocalDate?</td><td>검사종료일시/결과예정일</td></tr>
+      <tr><td>tatDay / tatHour / exceedDay / exceedHour</td><td>Long?</td><td>소요일/시간, 초과일/시간</td></tr>
+      <tr><td>memo / limsExpectedDt</td><td>String? / LocalDate?</td><td>메모/지놈예정일</td></tr>
+    </table>
+  </div>
+</div>
+</body>
+</html>

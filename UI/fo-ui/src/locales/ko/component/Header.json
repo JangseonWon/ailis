@@ -1,0 +1,17 @@
+{
+  "menu": {
+    "testManual": "검사편람조회",
+    "testRequest": "검사의뢰등록",
+    "testRequestSub": "의뢰등록",
+    "testExcelUpload": "의뢰 엑셀 업로드",
+    "testResult": "결과조회",
+    "resultRegister": "결과등록",
+    "settings": "사용자설정",
+    "hospital": "병원등록"
+  },
+  "notice": "공지사항",
+  "userManual": "사용자 매뉴얼",
+  "logout": "로그아웃",
+  "login": "로그인",
+  "userSuffix": "님"
+}

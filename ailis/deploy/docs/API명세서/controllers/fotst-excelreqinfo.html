@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>ExcelReqInfoController · Backend API 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; --accent-soft:#e6f3f2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; --accent-soft:#16302d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 6px; font-size:1.5rem; }
+.route { font-family:ui-monospace,Consolas,monospace; font-size:0.95rem; color:var(--accent); margin-bottom:18px; }
+.badge { font-size:0.7rem; background:var(--accent-soft); color:var(--accent); padding:1px 6px; border-radius:4px; margin-left:8px; vertical-align:middle; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; margin:6px 0 0; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:4px; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+.m { display:inline-block; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:4px; color:#fff; margin-right:8px; vertical-align:middle; }
+.m-get{background:#2f855a} .m-post{background:#2b6cb0} .m-put{background:#b7791f} .m-delete{background:#c53030} .m-patch{background:#0f6e6e}
+.path{font-family:ui-monospace,Consolas,monospace; font-size:0.92rem; vertical-align:middle;}
+.opname{float:right; color:var(--muted); font-size:0.8rem;}
+.req{color:#c53030; font-weight:600;}
+.opt{color:var(--muted);}
+.sub{margin:14px 0 4px;font-weight:600;font-size:0.82rem;color:var(--muted);}
+.note{font-size:0.82rem; color:var(--muted); margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">API 목록</a> <span class="sep">›</span> fo-tst-service <span class="sep">›</span> <span>ExcelReqInfoController</span></div>
+  <h1>ExcelReqInfoController <span class="note" style="display:inline">(@Tag: "엑셀 접수 정보 Controller")</span></h1>
+  <div class="route">/api/req/rbs/excel-req-info</div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/req/rbs/excel-req-info</span><span class="opname">getExcelReqInfoList (getExcelReqInfoPage)</span></div>
+    <p class="desc">엑셀 접수 정보 관리 목록</p>
+    <p class="sub">Query Parameters — ExcelReqInfoSearchParam (hidden) + Pageable (기본 page=0, size=15)</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>keyword</td><td>String?</td><td class="opt">선택</td><td>검색어</td></tr></table>
+    <p class="sub">Response — Page&lt;ExcelReqInfoListResponse&gt; (excelReqInfoId: String)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/req/rbs/excel-req-info/files</span><span class="opname">getFilesByCustCd</span></div>
+    <p class="desc">고객코드로 파일 목록 조회</p>
+    <p class="sub">Query Parameters</p>
+    <table>
+      <tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>custCd</td><td>String</td><td class="req">필수</td><td>고객 코드</td></tr>
+      <tr><td>reqCreateYn</td><td>Boolean?</td><td class="opt">선택</td><td>의뢰생성 여부</td></tr>
+      <tr><td>fromDt / toDt</td><td>LocalDate?</td><td class="opt">선택</td><td>조회 시작/종료일</td></tr>
+    </table>
+    <p class="sub">Response — Flow&lt;ExcelInfoResponse&gt; (excelInfoId?, custCd, reqCreateYn, reqCreateDtime?, reqCreatorId?, uploadFileNm, uploadFilePath, saveFileNm, uploadDtime, uploadUserId, fileExt, fileSize, atchFileGrupId?, creator, createDtime, updater, updateDtime)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/req/rbs/excel-req-info/file/{excelInfoId}</span><span class="opname">getRowsByExcelInfoId</span></div>
+    <p class="desc">엑셀 파일 ID로 행 목록 조회</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>excelInfoId</td><td>String</td><td class="req">필수</td><td>엑셀정보 ID</td></tr></table>
+    <p class="sub">Response — List&lt;ExcelReqInfoRowInfo&gt; (excelReqInfoId, tstReqDt, rowNo, procStatCd, errMsg?, tstReqNo?, payload, creator, createDtime, updater, updateDtime, excelInfoId)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/req/rbs/excel-req-info/batch</span><span class="opname">batchSave</span></div>
+    <p class="desc">엑셀 행 일괄 저장 (staging)</p>
+    <p class="sub">Request Body — ExcelReqInfoBatchCommand</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>excelInfoId</td><td>String</td><td class="req">필수</td><td>엑셀정보 ID</td></tr>
+      <tr><td>rows</td><td>List&lt;ExcelReqInfoBatchRowCommand&gt;</td><td class="req">필수</td><td>행 목록 (rowNo: Int, tstReqDt?: LocalDate, payload: String)</td></tr>
+    </table>
+    <p class="sub">Response — List&lt;ExcelReqInfoRowInfo&gt;</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/req/rbs/excel-req-info/register</span><span class="opname">registerExcelRequest</span></div>
+    <p class="desc">엑셀 의뢰 등록 (확정, <code>@Valid</code> 적용)</p>
+    <p class="sub">Request Body — ExcelReqInfoRegisterCommand</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>excelInfoId, custCd, directAcctCd, patNm</td><td>String</td><td class="req">필수 (@NotBlank)</td><td>엑셀정보ID/고객코드/직거래처코드/환자명</td></tr>
+      <tr><td>hospChartNo, patGenderCd, patRrn1, patBday, mediSbjtNm, drNm, sikRoom, memo</td><td>String?</td><td class="opt">선택</td><td>차트번호/성별코드/주민번호1/생년월일/의뢰과목/의사명/진료실/메모</td></tr>
+      <tr><td>patAge</td><td>Int?</td><td class="opt">선택</td><td>나이</td></tr>
+      <tr><td>spcmTakeDt</td><td>LocalDate?</td><td class="opt">선택</td><td>검체채취일</td></tr>
+      <tr><td>tstReqDivCd</td><td>String</td><td class="req">필수 (@NotBlank, 기본 "RQDV_NR")</td><td>의뢰구분코드</td></tr>
+      <tr><td>tstReqStatCd</td><td>String</td><td class="req">필수 (@NotBlank, 기본 "RQST_S")</td><td>의뢰상태코드</td></tr>
+      <tr><td>reportLanCd</td><td>String</td><td class="req">필수 (@NotBlank, 기본 "LG_KO")</td><td>보고서언어코드</td></tr>
+      <tr><td>tstItems</td><td>List&lt;TstItemRegisterCommand&gt;</td><td class="req">필수 (@NotNull, @Valid)</td><td>검사항목 목록 (tstCd: @NotBlank, spcmCd?: String)</td></tr>
+      <tr><td>refItems</td><td>List&lt;RefItemRegisterCommand&gt;?</td><td class="opt">선택 (@Valid)</td><td>참조항목 목록 (refCd, refCont: @NotBlank)</td></tr>
+    </table>
+    <p class="sub">Response — TstRequestSaveResponse (patientId: String, tstReqDt: LocalDate, tstReqNo: Long)</p>
+  </div>
+</div>
+</body>
+</html>

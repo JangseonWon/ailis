@@ -1,0 +1,123 @@
+@charset "utf-8";
+
+@font-face {
+  font-display: swap;
+  font-family: Pretendard;
+  font-weight: 900;
+  src: local('Pretendard Black'),
+  url('../fonts/Pretendard-Black.woff2') format('woff2'),
+  url('../fonts/Pretendard-Black.woff') format('woff');
+}
+
+@font-face {
+  font-display: swap;
+  font-family: Pretendard;
+  font-weight: 800;
+  src: local('Pretendard Black'),
+  url('../fonts/Pretendard-ExtraBold.woff2') format('woff2'),
+  url('../fonts/Pretendard-ExtraBold.woff') format('woff');
+}
+
+@font-face {
+  font-display: swap;
+  font-family: Pretendard;
+  font-weight: 700;
+  src: local('Pretendard Black'),
+  url('../fonts/Pretendard-Bold.woff2') format('woff2'),
+  url('../fonts/Pretendard-Bold.woff') format('woff');
+}
+
+@font-face {
+  font-display: swap;
+  font-family: Pretendard;
+  font-weight: 600;
+  src: local('Pretendard Black'),
+  url('../fonts/Pretendard-SemiBold.woff2') format('woff2'),
+  url('../fonts/Pretendard-SemiBold.woff') format('woff');
+}
+
+@font-face {
+  font-display: swap;
+  font-family: Pretendard;
+  font-weight: 500;
+  src: local('Pretendard Black'),
+  url('../fonts/Pretendard-Medium.woff2') format('woff2'),
+  url('../fonts/Pretendard-Medium.woff') format('woff');
+}
+
+@font-face {
+  font-display: swap;
+  font-family: Pretendard;
+  font-weight: 400;
+  src: local('Pretendard Black'),
+  url('../fonts/Pretendard-Regular.woff2') format('woff2'),
+  url('../fonts/Pretendard-Regular.woff') format('woff');
+}
+
+@font-face {
+  font-display: swap;
+  font-family: Pretendard;
+  font-weight: 300;
+  src: local('Pretendard Black'),
+  url('../fonts/Pretendard-Light.woff2') format('woff2'),
+  url('../fonts/Pretendard-Light.woff') format('woff');
+}
+
+@font-face {
+  font-display: swap;
+  font-family: Pretendard;
+  font-weight: 200;
+  src: local('Pretendard Black'),
+  url('../fonts/Pretendard-ExtraLight.woff2') format('woff2'),
+  url('../fonts/Pretendard-ExtraLight.woff') format('woff');
+}
+
+@font-face {
+  font-display: swap;
+  font-family: Pretendard;
+  font-weight: 100;
+  src: local('Pretendard Black'),
+  url('../fonts/Pretendard-Thin.woff2') format('woff2'),
+  url('../fonts/Pretendard-Thin.woff') format('woff');
+}
+
+/* 로그인 화면을 BO와 동일하게 맞추기 위한 폰트 (로그인 화면 한정 사용) */
+@font-face {
+  font-family: 'NanumSquareNeo';
+  font-weight: 300;
+  font-display: swap;
+  src: url('../fonts/NanumSquareNeoTTF-aLt.woff') format('woff'),
+  url('../fonts/NanumSquareNeoTTF-aLt.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'NanumSquareNeo';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/NanumSquareNeoTTF-bRg.woff') format('woff'),
+  url('../fonts/NanumSquareNeoTTF-bRg.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'NanumSquareNeo';
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/NanumSquareNeoTTF-cBd.woff') format('woff'),
+  url('../fonts/NanumSquareNeoTTF-cBd.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'NanumSquareNeo';
+  font-weight: 800;
+  font-display: swap;
+  src: url('../fonts/NanumSquareNeoTTF-dEb.woff') format('woff'),
+  url('../fonts/NanumSquareNeoTTF-dEb.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'NanumSquareNeo';
+  font-weight: 900;
+  font-display: swap;
+  src: url('../fonts/NanumSquareNeoTTF-eHv.woff') format('woff'),
+  url('../fonts/NanumSquareNeoTTF-eHv.ttf') format('truetype');
+}

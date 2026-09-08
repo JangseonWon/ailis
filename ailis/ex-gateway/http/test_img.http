@@ -1,0 +1,462 @@
+### 변수 설정
+@tstReqDtNo = 202605189224545
+@tstCd = A003
+@limsApiKey = QkVBQkFBNjUtNjFGRC00RUFDLTgxRTktODA2Qzc5MjAxMjM2
+@transmissionId = 0002B832-9EFA-4AC1-8BF0-0B2FB0726212
+@basePath = C:/Users/gcgn/Downloads/handbook_files
+
+###
+### F-S001.png (1/19)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="F-S001.png"
+
+< C:/Users/gcgn/Downloads/handbook_files/F-S001.png
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+1
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+19
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### F-S002.png (2/19)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="F-S002.png"
+
+< C:/Users/gcgn/Downloads/handbook_files/F-S002.png
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+2
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+19
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### F-S003.png (3/19)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="F-S003.png"
+
+< C:/Users/gcgn/Downloads/handbook_files/F-S003.png
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+3
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+19
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### F-S004.png (4/19)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="F-S004.png"
+
+< C:/Users/gcgn/Downloads/handbook_files/F-S004.png
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+4
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+19
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### F-S005.png (5/19)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="F-S005.png"
+
+< C:/Users/gcgn/Downloads/handbook_files/F-S005.png
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+5
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+19
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### F-S006.png (6/19)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="F-S006.png"
+
+< C:/Users/gcgn/Downloads/handbook_files/F-S006.png
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+6
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+19
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### F-S007.png (7/19)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="F-S007.png"
+
+< C:/Users/gcgn/Downloads/handbook_files/F-S007.png
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+7
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+19
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### F-S008.png (8/19)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="F-S008.png"
+
+< C:/Users/gcgn/Downloads/handbook_files/F-S008.png
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+8
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+19
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### F-S009.png (9/19)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="F-S009.png"
+
+< C:/Users/gcgn/Downloads/handbook_files/F-S009.png
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+9
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+19
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### F-S010.png (10/19)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="F-S010.png"
+
+< C:/Users/gcgn/Downloads/handbook_files/F-S010.png
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+10
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+19
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### F-S100.png (11/19)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="F-S100.png"
+
+< C:/Users/gcgn/Downloads/handbook_files/F-S100.png
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+11
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+19
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### F-S101.png (12/19)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="F-S101.png"
+
+< C:/Users/gcgn/Downloads/handbook_files/F-S101.png
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+12
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+19
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### F-S102.png (13/19)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="F-S102.png"
+
+< C:/Users/gcgn/Downloads/handbook_files/F-S102.png
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+13
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+19
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### F-S103.png (14/19)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="F-S103.png"
+
+< C:/Users/gcgn/Downloads/handbook_files/F-S103.png
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+14
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+19
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### F-S104.png (15/19)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="F-S104.png"
+
+< C:/Users/gcgn/Downloads/handbook_files/F-S104.png
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+15
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+19
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### F-S105.png (16/19)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="F-S105.png"
+
+< C:/Users/gcgn/Downloads/handbook_files/F-S105.png
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+16
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+19
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### F-S200.png (17/19)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="F-S200.png"
+
+< C:/Users/gcgn/Downloads/handbook_files/F-S200.png
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+17
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+19
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### F-S300.png (18/19)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="F-S300.png"
+
+< C:/Users/gcgn/Downloads/handbook_files/F-S300.png
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+18
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+19
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--
+
+###
+### edta.png (19/19)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/page-images
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="edta.png"
+
+< C:/Users/gcgn/Downloads/handbook_files/edta.png
+--WebAppBoundary
+Content-Disposition: form-data; name="pageNo"
+
+19
+--WebAppBoundary
+Content-Disposition: form-data; name="totalPageCount"
+
+19
+--WebAppBoundary
+Content-Disposition: form-data; name="transmissionId"
+
+{{transmissionId}}
+--WebAppBoundary--

@@ -1,0 +1,17 @@
+.DS_Store
+secret/ailis-prod-conf-repo-key
+secret/create-ecr-secret.log
+ailis/dev/
+ailis/prod/
+.idea/
+.claude/
+__pycache__/
+*.pyc
+
+# Raw (unmasked) screenshots contain real production PII - never commit them,
+# only the processed output in assets/.
+docs/화면명세서/scripts/raw/*
+!docs/화면명세서/scripts/raw/.gitkeep
+docs/사용자매뉴얼/scripts/raw/*
+!docs/사용자매뉴얼/scripts/raw/.gitkeep
+CLAUDE.md

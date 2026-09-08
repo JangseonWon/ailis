@@ -1,0 +1,75 @@
+{
+  "title": "의뢰등록",
+  "search": {
+    "receiptNo": "의뢰번호",
+    "receiptDate": "의뢰일자",
+    "patientName": "수진자명",
+    "receiptStatus": "의뢰상태",
+    "transportNo": "운송번호"
+  },
+  "col": {
+    "requestDate": "의뢰일자",
+    "requestNo": "의뢰번호",
+    "patientName": "수진자명",
+    "customerCode": "고객코드",
+    "customerName": "고객명",
+    "birthDate": "생년월일",
+    "chartNo": "차트번호",
+    "receiptStatus": "의뢰상태",
+    "testItem": "검사항목",
+    "testCode": "검사코드",
+    "testName": "검사명",
+    "specimen": "검체",
+    "specimenCode": "검체코드",
+    "specimenName": "검체명",
+    "carrier": "운송사",
+    "awbNo": "AWB NO"
+  },
+  "summary": {
+    "total": "전체",
+    "pendingApproval": "승인대기",
+    "approval": "승인",
+    "inProgress": "진행중",
+    "delivered": "배송완료",
+    "completed": "완료"
+  },
+  "btn": {
+    "register": "등록",
+    "delete": "삭제",
+    "confirm": "의뢰 확정"
+  },
+  "msg": {
+    "deleteConfirm": "선택한 {{count}}건 항목을 삭제하시겠습니까?",
+    "deleteError": "삭제 오류",
+    "deleteErrorDefault": "삭제 중 오류가 발생했습니다.",
+    "confirmRequest": "운송사와 운송번호를 저장하면 의뢰가 확정되어 수정이 불가합니다. 의뢰를 확정하시겠습니까?"
+  },
+  "barcode": {
+    "title": "바코드 출력",
+    "print": "출력",
+    "noData": "데이터가 없습니다.",
+    "col": {
+      "copies": "매수"
+    }
+  },
+  "unit": {
+    "count": "건"
+  },
+  "awbPlaceholder": "AWB NO를 입력해주세요.",
+  "status": {
+    "RQST_LM": "LIMS 재전송",
+    "RQST_S": "의뢰확정",
+    "RQST_I": "검사시작",
+    "RQST_A": "검체도착",
+    "RQST_C": "검사취소",
+    "RQST_M": "중간결과",
+    "RQST_R": "재검중",
+    "RQST_F": "검사완료",
+    "RQST_IC": "접수취소",
+    "RQST_T": "검사진행",
+    "RQST_E": "검사오류",
+    "RQST_H": "추가검사",
+    "RQST_N": "결과입력",
+    "RQST_W": "접수대기"
+  }
+}

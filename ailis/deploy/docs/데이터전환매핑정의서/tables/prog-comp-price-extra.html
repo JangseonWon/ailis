@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>ProgCompPriceExtra → scs_cust_charge · 데이터 전환 매핑 정의서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f8fafc; --panel:#fff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0; --accent:#2563eb; --accent-soft:#eff6ff; }
+* { box-sizing: border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font-family:'Pretendard Variable',-apple-system,'Segoe UI','Malgun Gothic',sans-serif; line-height:1.6; font-size:14px; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 18px; font-size:1.4rem; font-weight:800; letter-spacing:-0.3px; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 12px; font-size:0.95rem; font-weight:700; display:flex; align-items:center; gap:6px; }
+.card h2::before { content:''; width:3px; height:13px; background:var(--accent); border-radius:2px; }
+.desc { color:var(--muted); font-size:0.88rem; line-height:1.7; }
+table { width:100%; border-collapse:separate; border-spacing:0; font-size:0.85rem; border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+th, td { text-align:left; padding:8px 12px; border-bottom:1px solid var(--border); }
+th { background:#f1f5f9; color:var(--muted); font-weight:700; font-size:0.8rem; white-space:nowrap; }
+tbody tr:last-child td { border-bottom:none; }
+tbody tr:nth-child(even) td { background:#f8fafc; }
+td:not(:last-child), th:not(:last-child) { border-right:1px solid var(--border); }
+code { font-family:'JetBrains Mono',Consolas,monospace; font-size:0.8rem; background:#f1f5f9; padding:1px 5px; border-radius:3px; border:1px solid var(--border); }
+.info-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px; margin-bottom:16px; }
+.info-item { padding:12px 14px; background:var(--bg); border-radius:6px; border-left:3px solid var(--accent); }
+.info-item .label { font-size:10px; color:var(--muted); text-transform:uppercase; font-weight:700; letter-spacing:0.8px; margin-bottom:2px; }
+.info-item .value { font-size:13px; font-weight:500; }
+.warn-list { list-style:none; padding:0; }
+.warn-list li { padding:7px 12px; border-left:3px solid #d97706; background:#fffbeb; margin-bottom:4px; border-radius:0 6px 6px 0; font-size:0.84rem; }
+.warn-list li strong { color:#d97706; }
+.step-list { list-style:none; padding:0; counter-reset: steps; }
+.step-list li { counter-increment: steps; padding:7px 12px 7px 40px; position:relative; border-left:3px solid var(--accent); background:var(--accent-soft); margin-bottom:4px; border-radius:0 6px 6px 0; font-size:0.84rem; }
+.step-list li::before { content: counter(steps); position:absolute; left:10px; font-weight:700; color:var(--accent); }
+@media print { body { background:white; } .card { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">전환 매핑 목록</a> › <span>코드성 마스터</span> › <span>ProgCompPriceExtra → scs_cust_charge</span></div>
+  <h1>ProgCompPriceExtra → <code>scs_cust_charge</code></h1>
+
+  <div class="card">
+    <h2>개요</h2>
+    <div class="info-grid">
+      <div class="info-item"><div class="label">Sync Group</div><div class="value">PRE_LAUNCH</div></div>
+      <div class="info-item"><div class="label">Baseline</div><div class="value">Full Truncate</div></div>
+      <div class="info-item"><div class="label">Filter</div><div class="value"><code>BeginDate ≤ EndDate</code></div></div>
+      <div class="info-item"><div class="label">MSSQL PK</div><div class="value"><code>(CompCode, OrderCode, CompPriceExtraBeginDate, CompPriceExtraEndDate)</code></div></div>
+      <div class="info-item"><div class="label">PG UK</div><div class="value"><code>(cust_cd, apply_start_dt, tst_cd)</code></div></div>
+    </div>
+    <p class="desc">거래처별 특별 수가 테이블. 데이터 유효성 검증으로 <code>BeginDate &gt; EndDate</code>인 경우를 제외한다. 동일 UK에 대해 기간이 더 넓은 데이터를 우선하는 특수 Upsert 로직이 적용된다.</p>
+  </div>
+
+  <div class="card">
+    <h2>컬럼 매핑</h2>
+    <table>
+      <thead>
+        <tr><th>Source (MSSQL)</th><th>Target (PG)</th><th>변환</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>CompPriceExtraID</code></td><td><code>cust_charge_id</code></td><td>String, PK</td></tr>
+        <tr><td><code>CompCode</code></td><td><code>cust_cd</code></td><td>String</td></tr>
+        <tr><td>(lookup)</td><td><code>cust_mst_id</code></td><td>Lookup (<code>scs_cust_mst.cust_mst_id</code>)</td></tr>
+        <tr><td><code>OrderCode</code></td><td><code>tst_cd</code></td><td>String</td></tr>
+        <tr><td><code>CompPriceExtraBeginDate</code></td><td><code>apply_start_dt</code></td><td>LocalDate</td></tr>
+        <tr><td><code>CompPriceExtraEndDate</code></td><td><code>apply_end_dt</code></td><td>LocalDate</td></tr>
+        <tr><td><code>CompPriceExtraContractPrice</code></td><td><code>special_charge</code></td><td>Double, null → <code>0.0</code></td></tr>
+        <tr><td><code>ExtraSupplyPrice</code></td><td><code>supval</code></td><td>Double, null → <code>0.0</code></td></tr>
+        <tr><td><code>ExtraAdditionalTax</code></td><td><code>addtax</code></td><td>Double, null → <code>0.0</code></td></tr>
+        <tr><td><code>CompPriceExtraDescription</code></td><td><code>remark</code></td><td>String</td></tr>
+        <tr><td><code>EditorMemberID</code></td><td><code>appr_subms_emp_no</code></td><td>String, fallback <code>'CT_SYNC'</code></td></tr>
+        <tr><td><code>EditTime</code></td><td><code>appr_subms_dtime</code></td><td>epochMillis → LocalDateTime</td></tr>
+        <tr><td>(fixed)</td><td><code>crcy_cd</code></td><td><code>'CRCY_KRW'</code></td></tr>
+        <tr><td>(fixed)</td><td><code>stnd_price</code></td><td><code>null</code></td></tr>
+        <tr><td>(fixed)</td><td><code>appr_info_no</code></td><td><code>null</code></td></tr>
+        <tr><td>(fixed)</td><td><code>curr_appr_seq</code></td><td><code>null</code></td></tr>
+        <tr><td>(fixed)</td><td><code>last_appr_stat_cd</code></td><td><code>'LAST_C'</code></td></tr>
+        <tr><td>(fixed)</td><td><code>appr_lvl_cd</code></td><td><code>null</code></td></tr>
+        <tr><td>(fixed)</td><td><code>creator</code></td><td><code>'CT_SYNC'</code></td></tr>
+        <tr><td>(now)</td><td><code>create_dtime</code></td><td><code>LocalDateTime.now()</code></td></tr>
+        <tr><td><code>EditorMemberID</code></td><td><code>updater</code></td><td>String, fallback <code>'CT_SYNC'</code></td></tr>
+        <tr><td><code>EditTime</code></td><td><code>update_dtime</code></td><td>epochMillis → LocalDateTime</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>특수 Upsert 처리 순서</h2>
+    <ol class="step-list">
+      <li>PK(<code>cust_charge_id</code>)로 기존 행 DELETE하여 충돌 사전 제거</li>
+      <li>UK(<code>cust_cd, apply_start_dt, tst_cd</code>)로 UPSERT — 기존 행의 <code>apply_end_dt &lt; EXCLUDED.apply_end_dt</code> 조건이 참일 때만 UPDATE (기간이 더 넓은 데이터 우선)</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>데이터 검증</h2>
+    <ul class="warn-list">
+      <li><strong>SKIP</strong> <code>BeginDate &gt; EndDate</code>인 경우 해당 행 제외</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

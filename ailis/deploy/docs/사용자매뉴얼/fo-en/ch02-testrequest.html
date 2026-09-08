@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Requesting Tests · FO Customer Manual (Overseas)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/manual.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">AILIS User Manual</a> <span class="sep">›</span> <a href="index.html">FO Customer Manual (Overseas)</a> <span class="sep">›</span> <span>2. Requesting Tests</span></div>
+  <h1>2. Requesting Tests</h1>
+  <p class="subtitle">How to register new test requests, confirm them with shipping information, print specimen barcodes, and upload requests in bulk with Excel.</p>
+
+  <div class="card">
+    <h2><span class="step-no">1</span>Registering a New Request</h2>
+    <p class="desc">Use this when requesting tests for a single patient. Go to <b>Test Registration → Registration</b> and click the <b>Registration</b> button above the list.</p>
+    <img class="screenshot" src="../assets/fo-en/fo-en-testrequestform.jpg" alt="New request form with the Order List and the Additional information panel">
+    <ol class="steps">
+      <li>Enter the patient information: Patient Information (name), Medical Record Number, Date of Birth, and Gender. The age is calculated automatically from the date of birth.</li>
+      <li>Enter the Collection Date and Sample Quantity.</li>
+      <li>Department, Ward, Physician, and Remarks are optional.</li>
+      <li>In the <b>Order List</b> section, click <b>Register</b> to open the test search popup. Search for the tests you want to order and select them to add them to the list.</li>
+      <li>Depending on the selected tests, input fields appear in the <b>Additional information</b> panel on the right (e.g. Gestational Age, Weight). Fill these in together.</li>
+      <li>Review the contents and click <b>Save</b> to complete the registration.</li>
+    </ol>
+    <div class="callout warn"><span class="callout-label">Caution</span>Fields marked with a red asterisk (*) are required — this includes the required items in the <b>Additional information</b> panel. The request cannot be saved while required fields are empty. Gestational Age must be entered as <code>weeks+days</code> (e.g. 12+2).</div>
+    <div class="callout tip"><span class="callout-label">Note</span>A saved request can be edited only while its status is <b>Pending Reception</b>. Once the request is confirmed with shipping information (see section 3) it can no longer be modified.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="step-no">2</span>Searching and Managing Your Requests</h2>
+    <p class="desc">To review or edit registered requests, use the list at <b>Test Registration → Registration</b>.</p>
+    <img class="screenshot" src="../assets/fo-en/fo-en-testrequest-list.jpg" alt="Request list with summary tiles">
+    <ol class="steps">
+      <li>The summary tiles at the top (<b>Total / Pending Approval / Approval / In progress / Completed</b>) show your request counts. Click a tile to filter the list by that group.</li>
+      <li>Search by Date of Receipt, Patient Name, or Status, then click the search button.</li>
+      <li>The list shows one row per test item, including Test Code/Name, Specimen, Carrier, and AWB NO.</li>
+      <li>Click a row to open the request in the registration form, where you can review and edit it.</li>
+      <li>To delete requests, select the checkboxes and click <b>Delete</b>. Only requests in <b>Pending Reception</b> status can be deleted.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2><span class="step-no">3</span>Confirming Requests with Shipping Information</h2>
+    <p class="desc">When you ship the specimens, enter the carrier and air waybill number to confirm the request. You can do this from the list or from the registration form.</p>
+    <ol class="steps">
+      <li><b>From the list</b>: select the test items to confirm, choose the <b>Carrier</b>, enter the <b>AWB NO.</b>, and click the <b>+</b> button. A confirmation dialog appears.</li>
+      <li><b>From the form</b>: enter Carrier and AWB NO. on the rows in the Order List (or select rows and use the bulk <b>+</b> button), then click <b>Save</b>. Items with both values entered are confirmed automatically after saving.</li>
+      <li>Once confirmed, the request status changes to <b>Request Confirmed</b>.</li>
+    </ol>
+    <div class="callout warn"><span class="callout-label">Caution</span>Once a request is confirmed, it can no longer be modified. Carrier and AWB NO. must always be entered together — a row with only one of the two cannot be saved.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="step-no">4</span>Printing Specimen Barcodes</h2>
+    <img class="screenshot" src="../assets/fo-en/fo-en-testrequest-barcode.jpg" alt="Barcode Print popup">
+    <ol class="steps">
+      <li>In the request list, select the checkboxes of the items to print and click <b>Barcode Print</b>.</li>
+      <li>The popup lists the selected items with Request Date, Request No., Patient Name, Test Name, and Specimen Name. Adjust the number of labels per item with the <b>-</b>/<b>+</b> buttons in the <b>Copies</b> column.</li>
+      <li>Click <b>Print</b>. A PDF with the barcode labels opens in a new browser tab — print it from there and attach the labels to the specimens.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2><span class="step-no">5</span>Uploading Multiple Requests with Excel</h2>
+    <p class="desc">To register many patients at once, use the Excel template at <b>Test Registration → Excel Upload</b>.</p>
+    <img class="screenshot" src="../assets/fo-en/fo-en-testexcelupload.jpg" alt="Excel Upload screen - file list on the left, validated rows with an error message on the right">
+    <ol class="steps">
+      <li>Click <b>Download Template</b> to get the Excel template.</li>
+      <li>Fill in the patient and test information following the template and save the file.</li>
+      <li>Click <b>Register Excel</b> and upload the file. Each row is validated automatically.</li>
+      <li>If every row passes validation, <b>all requests are registered immediately</b> when the upload completes — you are done.</li>
+      <li>If any row fails validation, <b>nothing is registered</b>. The rows appear in <b>Request Info</b> on the right; failed rows show <b>Validation Failed</b> in the Process Status column — check the <b>Error Message</b> column for the reason.</li>
+      <li>Fix the failed rows by clicking the cells and editing them directly, then click <b>Validate</b> to re-check them.</li>
+      <li>When every row is <b>Normal</b>, click <b>Register Request</b> to register all requests. Registration does not happen automatically after fixing rows.</li>
+      <li>Confirm that the <b>Request Status</b> checkbox of the file in the <b>File List</b> is checked — that is what tells you the requests were actually registered. Do not leave the screen without checking it.</li>
+    </ol>
+    <div class="callout warn"><span class="callout-label">Caution</span>Registration is all-or-nothing: a file with even one failed row registers <b>no</b> requests, and after you fix the rows you must click <b>Register Request</b> yourself. Always verify the <b>Request Status</b> checkbox before leaving the screen.</div>
+  </div>
+
+  <div class="chapter-nav"><a href="ch01-start.html">← Previous: 1. Getting Started</a><a href="ch03-testresult.html">Next: 3. Viewing Test Results →</a></div>
+</div>
+</body>
+</html>

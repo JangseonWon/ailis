@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: server
+  main:
+    web-application-type: reactive
+  r2dbc:
+    url: r2dbc:postgresql://gemini:5432/lims
+    username: panel
+    password: snubi1004
+    pool:
+      initial-size: 100
+      max-size: 500
+      max-idle-time: 30m
+      validation-query: SELECT 1
+server:
+  port: 61230

@@ -1,0 +1,134 @@
+# 1. 
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tst-REPLACE_TAG-deployment
+  namespace: ailis-REPLACE_PROFILE
+  labels:
+    app: tst-dep
+    deploy: REPLACE_TAG
+
+# 2. Deployment Spec
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tst-app
+      deploy: REPLACE_TAG
+
+# 3. Pod Template
+  template:
+    metadata:
+      labels:
+        app: tst-app
+        deploy: REPLACE_TAG
+    spec:
+      containers:
+      - name: tst-service
+        image: image-registry.apps.gcgenome.com/aris/tst-service:REPLACE_BUILD_VERSION_NUMBER
+        command: ["java"]
+        args: 
+          - "-Djava.security.egd=file:/dev/./urandom"
+          - "-Dspring.profiles.active=REPLACE_PROFILE"
+          - "-Dkotlinx.coroutines.debug"
+          - "-Duser.timezone=Asia/Seoul"
+          - "-XX:+UseContainerSupport"
+          - "-XX:+UseG1GC"
+          - "-XX:G1HeapRegionSize=8m"
+          - "-XX:MaxGCPauseMillis=200"
+          - "-XX:MetaspaceSize=256m"
+          - "-XX:MaxMetaspaceSize=512m"
+          - "-XX:MinRAMPercentage=50"
+          - "-XX:MaxRAMPercentage=60"
+          - "-XX:InitiatingHeapOccupancyPercent=40"
+          - "-XshowSettings:all"
+          - "-jar"
+          - "/app.jar"
+        ports:
+        - containerPort: 8500
+          name: http
+        env:       
+        - name: CONFIG_SERVER
+          value: "config-svc.ailis-REPLACE_PROFILE.svc.cluster.local"
+
+        - name: MASTER_DB_ENDPOINT
+          valueFrom:
+            configMapKeyRef:
+              name: ailis-config
+              key: mstdb-endpoint
+        - name: SLAVE_DB_ENDPOINT
+          valueFrom:
+            configMapKeyRef:
+              name: ailis-config
+              key: slvdb-endpoint
+        - name: DB_NAME
+          valueFrom:
+            configMapKeyRef:
+              name: ailis-config
+              key: db-name
+        - name: DB_USERNAME
+          valueFrom:
+            configMapKeyRef:
+              name: ailis-config
+              key: db-username
+        - name: DB_PASSWORD
+          valueFrom:
+            configMapKeyRef:
+              name: ailis-config
+              key: db-pwd
+
+        - name: JWT_SECRET_KEY
+          valueFrom:
+            configMapKeyRef:
+              name: ailis-config
+              key: jwt-secret-key
+        - name: NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace  # 현재 네임스페이스 자동 주입
+
+        volumeMounts:
+        - name: tz-utc
+          mountPath: /etc/localtime
+          readOnly: true
+
+        imagePullPolicy: Always
+        resources:
+          requests:
+            memory: "1Gi"
+            cpu: "120m"
+          limits:
+            cpu: "1500m"
+            memory: "2Gi"
+
+        readinessProbe:
+          httpGet:
+            path: /actuator/health/readiness
+            port: 8500
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        livenessProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: 8500
+          initialDelaySeconds: 60
+          periodSeconds: 10
+
+      imagePullSecrets:
+      - name: gaia-registry
+
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: role
+                    operator: In
+                    values:
+                      - primary
+                      - secondary
+
+      volumes:
+      - name: tz-utc
+        hostPath:
+          path: /usr/share/zoneinfo/UTC

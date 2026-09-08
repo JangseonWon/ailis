@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>RoleController · Backend API 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; --accent-soft:#e6f3f2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; --accent-soft:#16302d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 6px; font-size:1.5rem; }
+.route { font-family:ui-monospace,Consolas,monospace; font-size:0.95rem; color:var(--accent); margin-bottom:18px; }
+.badge { font-size:0.7rem; background:var(--accent-soft); color:var(--accent); padding:1px 6px; border-radius:4px; margin-left:8px; vertical-align:middle; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; margin:6px 0 0; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:4px; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+.m { display:inline-block; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:4px; color:#fff; margin-right:8px; vertical-align:middle; }
+.m-get{background:#2f855a} .m-post{background:#2b6cb0} .m-put{background:#b7791f} .m-delete{background:#c53030} .m-patch{background:#0f6e6e}
+.path{font-family:ui-monospace,Consolas,monospace; font-size:0.92rem; vertical-align:middle;}
+.opname{float:right; color:var(--muted); font-size:0.8rem;}
+.req{color:#c53030; font-weight:600;}
+.opt{color:var(--muted);}
+.sub{margin:14px 0 4px;font-weight:600;font-size:0.82rem;color:var(--muted);}
+.note{font-size:0.82rem; color:var(--muted); margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">API 목록</a> <span class="sep">›</span> base-service <span class="sep">›</span> <span>RoleController</span></div>
+  <h1>RoleController</h1>
+  <div class="route">/api/roles — 권한 Controller</div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/roles</span><span class="opname">roles</span></div>
+    <p class="desc">역할별 권한 설정 조회</p>
+    <p class="sub">Response — Flow&lt;RoleResponse&gt;</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>roleAuthMpgId</td><td>Long</td><td>역할-권한 매핑 ID</td></tr>
+      <tr><td>roleCd / roleDivCd / roleTypeCd</td><td>String / String? / String</td><td>역할 코드/구분/유형</td></tr>
+      <tr><td>authCdList</td><td>List&lt;String&gt;</td><td>권한 코드 목록</td></tr>
+      <tr><td>creator / updater</td><td>String</td><td>등록자/수정자</td></tr>
+      <tr><td>createDtime / updateDtime</td><td>LocalDateTime</td><td>등록/수정일시</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/roles</span><span class="opname">registerRole</span></div>
+    <p class="desc">역할별 권한 설정 저장 (응답 상태 201 Created)</p>
+    <p class="sub">Request Body — RoleRegisterCommand</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>roleAuthMpgId</td><td>Long?</td><td class="opt">선택</td><td>역할-권한 매핑 ID (수정시 지정)</td></tr>
+      <tr><td>roleCd</td><td>String</td><td class="req">필수</td><td>역할 코드</td></tr>
+      <tr><td>roleDivCd</td><td>String?</td><td class="opt">선택</td><td>역할 구분 코드</td></tr>
+      <tr><td>roleTypeCd</td><td>String</td><td class="req">필수</td><td>역할 유형 코드</td></tr>
+      <tr><td>authCdList</td><td>List&lt;String&gt;?</td><td class="opt">선택 (기본 빈 리스트)</td><td>권한 코드 목록</td></tr>
+    </table>
+    <p class="sub">Response — RoleResponse (위와 동일)</p>
+  </div>
+</div>
+</body>
+</html>

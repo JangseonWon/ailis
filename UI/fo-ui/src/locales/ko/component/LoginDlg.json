@@ -1,0 +1,14 @@
+{
+  "title": "로그인",
+  "userId": "아이디",
+  "userIdPlaceholder": "아이디를 입력해주세요",
+  "password": "비밀번호",
+  "passwordPlaceholder": "비밀번호를 입력해주세요",
+  "userIdRequired": "아이디를 입력해주세요",
+  "passwordRequired": "비밀번호를 입력해주세요",
+  "saveId": "아이디 기억",
+  "loginBtn": "로그인",
+  "loginFail": "로그인 실패",
+  "error": "오류",
+  "loginError": "로그인 중 오류가 발생했습니다."
+}

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>HospitalDataController · Backend API 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; --accent-soft:#e6f3f2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; --accent-soft:#16302d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 6px; font-size:1.5rem; }
+.route { font-family:ui-monospace,Consolas,monospace; font-size:0.95rem; color:var(--accent); margin-bottom:18px; }
+.badge { font-size:0.7rem; background:var(--accent-soft); color:var(--accent); padding:1px 6px; border-radius:4px; margin-left:8px; vertical-align:middle; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; margin:6px 0 0; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:4px; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+.m { display:inline-block; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:4px; color:#fff; margin-right:8px; vertical-align:middle; }
+.m-get{background:#2f855a} .m-post{background:#2b6cb0} .m-put{background:#b7791f} .m-delete{background:#c53030} .m-patch{background:#0f6e6e}
+.path{font-family:ui-monospace,Consolas,monospace; font-size:0.92rem; vertical-align:middle;}
+.opname{float:right; color:var(--muted); font-size:0.8rem;}
+.req{color:#c53030; font-weight:600;}
+.opt{color:var(--muted);}
+.sub{margin:14px 0 4px;font-weight:600;font-size:0.82rem;color:var(--muted);}
+.note{font-size:0.82rem; color:var(--muted); margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">API 목록</a> <span class="sep">›</span> sales-service <span class="sep">›</span> <span>HospitalDataController</span></div>
+  <h1>HospitalDataController</h1>
+  <div class="route">/api/custs — 고객 병원 정보 Controller</div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/custs/hosp-mst</span><span class="opname">getHospitalList</span></div>
+    <p class="desc">고객 병원정보 요양기관 리스트 조회</p>
+    <p class="sub">Query Parameters — HospitalDataSearchParam (hidden) + Pageable (기본 page=0, size=15)</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>careInstNm</td><td>String?</td><td class="opt">선택</td><td>요양기관명</td></tr></table>
+    <p class="sub">Response — Page&lt;HospitalMstResponse&gt;?</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>careInstId / careInstNm</td><td>String</td><td>요양기관 ID/명</td></tr>
+      <tr><td>addr / telno / zipcd / asrtCd</td><td>String?</td><td>주소/전화번호/우편번호/종별코드</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/custs/hosp-mst/{careInstId}</span><span class="opname">getHospitalDetail</span></div>
+    <p class="desc">고객 병원정보 요양기관 기본정보 상세 조회</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>careInstId</td><td>String</td><td class="req">필수</td><td>요양기관 ID</td></tr></table>
+    <p class="sub">Response — HospitalMst? (도메인 모델)</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>careInstId / encpCareInstNo / careInstNo / careInstNm</td><td>String / String / String? / String</td><td>요양기관 ID/암호화번호/기관번호/명</td></tr>
+      <tr><td>asrtCd / asrtNm / estbDivNm</td><td>String?</td><td>종별 코드/명, 설립구분명</td></tr>
+      <tr><td>sidoCd / sidoNm / sgguCd / sgguNm / emd</td><td>String?</td><td>시도/시군구/읍면동 코드·명</td></tr>
+      <tr><td>zipcd / addr / telno / hpUrl</td><td>String?</td><td>우편번호/주소/전화/홈페이지</td></tr>
+      <tr><td>openDt / closeDt</td><td>String?</td><td>개설일/폐업일</td></tr>
+      <tr><td>drCnt / sickbedCnt</td><td>Int?</td><td>의사수/병상수</td></tr>
+      <tr><td>mapCodnX / mapCodnY</td><td>Double?</td><td>지도 좌표</td></tr>
+      <tr><td>useYn</td><td>Boolean</td><td>사용 여부</td></tr>
+      <tr><td>creator / createDtime / updater / updateDtime</td><td>String / LocalDateTime</td><td>등록/수정 정보</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/custs/hosp-device/{careInstId}</span><span class="opname">getHospitalDevice</span></div>
+    <p class="desc">고객 병원정보 요양기관 장비정보 목록</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>careInstId</td><td>String</td><td class="req">필수</td><td>요양기관 ID</td></tr></table>
+    <p class="sub">Response — Flow&lt;HospitalDevice&gt; (도메인 모델)</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>hospDeviceId</td><td>Long?</td><td>장비 ID</td></tr>
+      <tr><td>careInstId</td><td>String?</td><td>요양기관 ID</td></tr>
+      <tr><td>deviceCd / deviceNm</td><td>String / String?</td><td>장비 코드/명</td></tr>
+      <tr><td>deviceCnt</td><td>Int?</td><td>보유 대수</td></tr>
+      <tr><td>useYn</td><td>Boolean</td><td>사용 여부</td></tr>
+      <tr><td>creator / createDtime / updater / updateDtime</td><td>String / LocalDateTime</td><td>등록/수정 정보</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/custs/hosp-medi-sbjt/{careInstId}</span><span class="opname">getHospitalMediSbjt</span></div>
+    <p class="desc">고객 병원정보 요양기관 진료과목 목록</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>careInstId</td><td>String</td><td class="req">필수</td><td>요양기관 ID</td></tr></table>
+    <p class="sub">Response — Flow&lt;HospitalMediSbjt&gt; (도메인 모델)</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>hospMediSbjtId</td><td>Long?</td><td>진료과목 ID</td></tr>
+      <tr><td>careInstId</td><td>String?</td><td>요양기관 ID</td></tr>
+      <tr><td>mediSbjtCd / mediSbjtNm</td><td>String / String?</td><td>진료과목 코드/명</td></tr>
+      <tr><td>mediSbjtMdspCnt / selcareDrCnt</td><td>Int?</td><td>전문의수/선택진료의수</td></tr>
+      <tr><td>useYn</td><td>Boolean</td><td>사용 여부</td></tr>
+      <tr><td>creator / createDtime / updater / updateDtime</td><td>String / LocalDateTime</td><td>등록/수정 정보</td></tr>
+    </table>
+  </div>
+</div>
+</body>
+</html>

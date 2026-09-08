@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>ChargeController · Backend API 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; --accent-soft:#e6f3f2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; --accent-soft:#16302d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 6px; font-size:1.5rem; }
+.route { font-family:ui-monospace,Consolas,monospace; font-size:0.95rem; color:var(--accent); margin-bottom:18px; }
+.badge { font-size:0.7rem; background:var(--accent-soft); color:var(--accent); padding:1px 6px; border-radius:4px; margin-left:8px; vertical-align:middle; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; margin:6px 0 0; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:4px; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+.m { display:inline-block; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:4px; color:#fff; margin-right:8px; vertical-align:middle; }
+.m-get{background:#2f855a} .m-post{background:#2b6cb0} .m-put{background:#b7791f} .m-delete{background:#c53030} .m-patch{background:#0f6e6e}
+.path{font-family:ui-monospace,Consolas,monospace; font-size:0.92rem; vertical-align:middle;}
+.opname{float:right; color:var(--muted); font-size:0.8rem;}
+.req{color:#c53030; font-weight:600;}
+.opt{color:var(--muted);}
+.sub{margin:14px 0 4px;font-weight:600;font-size:0.82rem;color:var(--muted);}
+.note{font-size:0.82rem; color:var(--muted); margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">API 목록</a> <span class="sep">›</span> sales-service <span class="sep">›</span> <span>ChargeController</span></div>
+  <h1>ChargeController</h1>
+  <div class="route">/api/custs/charges — 고객 수가 관리 Controller</div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/custs/charges</span><span class="opname">registerCharge</span></div>
+    <p class="desc">고객 검사코드 수가정보 등록 (응답 상태 201 Created, <code>@Valid</code> 적용)</p>
+    <p class="sub">Request Body — ChargeRegisterCommand</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>custMstId / custCd / tstCd / crcyCd</td><td>String</td><td class="req">필수 (@NotBlank)</td><td>고객마스터UUID/고객코드/검사코드/통화코드</td></tr>
+      <tr><td>applyStartDt</td><td>LocalDate</td><td class="req">필수 (@NotNull)</td><td>적용 시작일</td></tr>
+      <tr><td>applyEndDt</td><td>LocalDate?</td><td class="opt">선택 (기본 9999-12-31)</td><td>적용 종료일</td></tr>
+      <tr><td>stndPrice</td><td>Long?</td><td class="opt">선택</td><td>기준가</td></tr>
+      <tr><td>specialCharge</td><td>Long</td><td class="req">필수 (@NotNull)</td><td>특별수가</td></tr>
+      <tr><td>supval / addtax</td><td>Long?</td><td class="opt">선택</td><td>공급가액/부가세</td></tr>
+      <tr><td>remark</td><td>String?</td><td class="opt">선택</td><td>비고</td></tr>
+      <tr><td>lastApprStatCd</td><td>String</td><td class="req">필수 (@NotBlank)</td><td>최종 결재상태 코드</td></tr>
+    </table>
+    <p class="sub">Response — ChargeResponse</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>custChargeId</td><td>String</td><td>고객수가 ID</td></tr>
+      <tr><td>custMstId</td><td>String?</td><td>고객마스터 UUID</td></tr>
+      <tr><td>custCd / custNm / bzoffiNm / tstCd / tstNm</td><td>String / String? / String? / String / String?</td><td>고객코드/명, 영업소명, 검사코드/명</td></tr>
+      <tr><td>applyStartDt / applyEndDt</td><td>LocalDate</td><td>적용 시작/종료일</td></tr>
+      <tr><td>crcyCd</td><td>String</td><td>통화코드</td></tr>
+      <tr><td>supval / addtax</td><td>Long?</td><td>공급가액/부가세</td></tr>
+      <tr><td>specialCharge</td><td>Long</td><td>특별수가</td></tr>
+      <tr><td>createDtime / creator</td><td>LocalDateTime / String</td><td>등록일시/등록자</td></tr>
+      <tr><td>lastApprStatCd</td><td>String</td><td>승인상태</td></tr>
+      <tr><td>stndPrice / remark</td><td>Long? / String?</td><td>기준가/비고</td></tr>
+      <tr><td>apprInfoNo / currApprSeq / apprSubmsEmpNo / apprSubmsDtime / apprLvlCd</td><td>Long? / Int? / String? / LocalDateTime? / String?</td><td>결재 관련 정보</td></tr>
+      <tr><td>updater / updateDtime</td><td>String / LocalDateTime</td><td>수정 정보</td></tr>
+      <tr><td>bzoffiCd</td><td>String?</td><td>영업소 코드</td></tr>
+      <tr><td>salesPics</td><td>List&lt;SalesPicInfo&gt;?</td><td>영업담당자 목록 (empUserId, custMstId, empUserNm)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-put">PUT</span><span class="path">/api/custs/charges/{custChargeId}</span><span class="opname">updateCharge</span></div>
+    <p class="desc">고객 수가 수정 (응답 상태 200 OK)</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>custChargeId</td><td>String</td><td class="req">필수</td><td>고객수가 ID</td></tr></table>
+    <p class="sub">Request Body — ChargeUpdateCommand</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>applyStartDt / applyEndDt</td><td>LocalDate</td><td class="req">필수</td><td>적용 시작/종료일</td></tr>
+      <tr><td>crcyCd</td><td>String</td><td class="req">필수</td><td>통화코드</td></tr>
+      <tr><td>specialCharge</td><td>Long</td><td class="req">필수</td><td>특별수가</td></tr>
+      <tr><td>supval / addtax / remark</td><td>Long? / Long? / String?</td><td class="opt">선택</td><td>공급가액/부가세/비고</td></tr>
+    </table>
+    <p class="sub">Response — ChargeResponse</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-delete">DELETE</span><span class="path">/api/custs/charges/{custChargeId}</span><span class="opname">deleteCharge</span></div>
+    <p class="desc">고객 수가 삭제 (응답 상태 204 No Content)</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>custChargeId</td><td>String</td><td class="req">필수</td><td>고객수가 ID</td></tr></table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/custs/charges/{custChargeId}</span><span class="opname">getCharge</span></div>
+    <p class="desc">고객 수가 단건 조회</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>custChargeId</td><td>String</td><td class="req">필수</td><td>고객수가 ID</td></tr></table>
+    <p class="sub">Response — ChargeResponse (위와 동일)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/custs/charges</span><span class="opname">getChargePage</span></div>
+    <p class="desc">고객 수가관리 페이징 목록</p>
+    <p class="sub">Query Parameters — ChargeSearchParam (hidden) + Pageable (기본 page=0, size=15)</p>
+    <table>
+      <tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>bzoffiCd / custCd / custNm / tstCd / lastApprStatCd</td><td>String</td><td class="opt">선택</td><td>영업소/고객/검사/승인상태 검색조건</td></tr>
+      <tr><td>includeHistory</td><td>Boolean</td><td class="opt">선택 (기본 false)</td><td>이력 포함 여부</td></tr>
+      <tr><td>searchDate / refDt / startDt / endDt</td><td>LocalDate</td><td class="opt">선택</td><td>기준일/조회기간</td></tr>
+      <tr><td>dateSearchType / custCdNm / empUserId / empUserNm / empUserIdNm</td><td>String</td><td class="opt">선택</td><td>날짜검색유형/고객코드명/담당자 정보</td></tr>
+      <tr><td>empUserIds</td><td>List&lt;String&gt;</td><td class="opt">선택</td><td>담당자 ID 목록</td></tr>
+      <tr><td>custMstId</td><td>String</td><td class="opt">선택</td><td>고객마스터 UUID</td></tr>
+    </table>
+    <p class="sub">Response — Page&lt;ChargeResponse&gt; (위와 동일)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/custs/charges/list</span><span class="opname">getCharges</span></div>
+    <p class="desc">고객 수가관리 목록 (페이징 없음)</p>
+    <p class="sub">Query Parameters — ChargeSearchParam (hidden, 위와 동일)</p>
+    <p class="sub">Response — List&lt;ChargeResponse&gt;</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/custs/charges/excel</span><span class="opname">downloadChargesExcel</span></div>
+    <p class="desc">고객 수가 목록 엑셀 다운로드 — <strong>바이너리 스트림 응답</strong> (JSON 아님)</p>
+    <p class="sub">Query Parameters — ChargeSearchParam (hidden, 위와 동일)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/custs/charges/excel-valid</span><span class="opname">validateExcelCharges</span></div>
+    <p class="desc">고객 수가 일괄 등록 사전 검증 (응답 상태 200 OK, <code>@Valid</code> 적용)</p>
+    <p class="sub">Request Body — List&lt;ExcelChargeRegisterCommand&gt; (custCd, applyStartDt, applyEndDt, tstCd, crcyCd, stndPrice, specialCharge, supval, addtax, remark, lastApprStatCd)</p>
+    <p class="sub">Response — ExcelRegisterValidationResponse</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>isValid</td><td>Boolean</td><td>전체 유효성 여부</td></tr>
+      <tr><td>totalCount / validCount / invalidCount</td><td>Int</td><td>전체/유효/무효 건수</td></tr>
+      <tr><td>errors</td><td>List&lt;ValidationError&gt;</td><td>오류 목록 (rowNumber, custCd, tstCd, fieldName, errorCode, errorMessage)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/custs/charges/excel-save</span><span class="opname">excelRegisterCharges</span></div>
+    <p class="desc">고객 수가 일괄 등록 (응답 상태 201 Created, <code>@Valid</code> 적용)</p>
+    <p class="sub">Request Body — List&lt;ExcelChargeRegisterCommand&gt; (위와 동일)</p>
+    <p class="sub">Response — List&lt;ChargeResponse&gt;</p>
+  </div>
+</div>
+</body>
+</html>

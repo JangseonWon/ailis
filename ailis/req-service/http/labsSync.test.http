@@ -1,0 +1,77 @@
+### Labs 외부 API 직접 호출 테스트 (응답 확인용)
+### itmamt(labs_price), stepri(genome_price), canyn(req_can_yn) 값 확인
+
+### 1. Labs 외부 API 직접 호출
+POST https://api-genome.nlis.gclabs.net/v1/GenomeRequest
+Content-Type: text/xml
+
+<Request>
+    <account>
+        <id>cej14x9bdxp5mpESxs+Bt7nFfP2dLsS3iUDolYs65MRLFtfTUKatS6omN6dZgBLVrllyaau6vtOBj3xesVPJMNyzQPbgSWkEiO7D9Fa8gdMFXj0MeFQ/lP437rptD4DBnvLuz4FHTQ919fKNYcIgIVFkNWTBSJRDqwB1+gjPBfk=</id>
+        <pwd>NBV6xZCLzHGyjWegitzTAOGBsR3N3QlQytkUwYl79SlQJlK6OfZG9p76k0uKGdFTgf9dAKhVfJVAYCSWDQFoppHrbnTD/7xZlG8A3Ku/p5tAVpPVPIK/IGyvPa07y2oL3/OF48mVHC0uK613JF8Bg3sI8X1BVetFOz7/N1Y8g9c=</pwd>
+    </account>
+    <search>
+        <startdate>20251113</startdate>
+        <enddate>20251113</enddate>
+    </search>
+</Request>
+
+> {%
+    client.log("=== Labs API 응답 확인 ===");
+    client.log("Status: " + response.status);
+    client.log("Content-Type: " + response.headers.valueOf("Content-Type"));
+
+    // JSON 응답인 경우
+    if (response.body) {
+        client.log("Response body (raw): " + JSON.stringify(response.body));
+
+        // 배열 응답인 경우 첫 번째 항목의 itmamt, stepri, canyn 확인
+        if (Array.isArray(response.body)) {
+            client.log("총 항목 수: " + response.body.length);
+            if (response.body.length > 0) {
+                var first = response.body[0];
+                client.log("첫 번째 항목 키목록: " + Object.keys(first).join(", "));
+                client.log("itmamt (labs_price): " + first.itmamt);
+                client.log("stepri (genome_price): " + first.stepri);
+                client.log("canyn (req_can_yn): " + first.canyn);
+            }
+        } else {
+            // 단일 객체 응답인 경우
+            client.log("응답 키목록: " + Object.keys(response.body).join(", "));
+            client.log("itmamt (labs_price): " + response.body.itmamt);
+            client.log("stepri (genome_price): " + response.body.stepri);
+            client.log("canyn (req_can_yn): " + response.body.canyn);
+        }
+    }
+%}
+
+
+### 2. 날짜 범위 변경 테스트 (2026-02-01 ~ 2026-02-28)
+POST https://api-genome.nlis.gclabs.net/v1/GenomeRequest
+Content-Type: text/xml
+
+<Request>
+    <account>
+        <id>cej14x9bdxp5mpESxs+Bt7nFfP2dLsS3iUDolYs65MRLFtfTUKatS6omN6dZgBLVrllyaau6vtOBj3xesVPJMNyzQPbgSWkEiO7D9Fa8gdMFXj0MeFQ/lP437rptD4DBnvLuz4FHTQ919fKNYcIgIVFkNWTBSJRDqwB1+gjPBfk=</id>
+        <pwd>NBV6xZCLzHGyjWegitzTAOGBsR3N3QlQytkUwYl79SlQJlK6OfZG9p76k0uKGdFTgf9dAKhVfJVAYCSWDQFoppHrbnTD/7xZlG8A3Ku/p5tAVpPVPIK/IGyvPa07y2oL3/OF48mVHC0uK613JF8Bg3sI8X1BVetFOz7/N1Y8g9c=</pwd>
+    </account>
+    <search>
+        <startdate>20260201</startdate>
+        <enddate>20260228</enddate>
+    </search>
+</Request>
+
+> {%
+    client.log("=== 2월 데이터 응답 확인 ===");
+    client.log("Status: " + response.status);
+    if (response.body && Array.isArray(response.body)) {
+        client.log("총 항목 수: " + response.body.length);
+        // 처음 3개 항목만 로그
+        for (var i = 0; i < Math.min(3, response.body.length); i++) {
+            var item = response.body[i];
+            client.log("[" + i + "] itmamt=" + item.itmamt + " / stepri=" + item.stepri + " / canyn=" + item.canyn);
+        }
+    } else {
+        client.log("Response: " + JSON.stringify(response.body));
+    }
+%}

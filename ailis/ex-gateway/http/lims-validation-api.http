@@ -1,0 +1,44 @@
+### LIMS 추가등록정보(참고치) Upsert API 테스트
+### 변수 설정
+@tstReqDtNo = 202608061715000
+@limsApiKey = QkVBQkFBNjUtNjFGRC00RUFDLTgxRTktODA2Qzc5MjAxMjM2
+
+###
+### 1. 단건 upsert (기존 TA0090 ref_cont 변경: 221925 → 999999)
+PUT {{baseUrl}}/api/lims/validations/{{tstReqDtNo}}
+Authorization: Bearer {{limsApiKey}}
+Content-Type: application/json
+
+{
+  "items": [
+    { "refCd": "TA0090", "refCont": "999999" }
+  ]
+}
+
+###
+### 2. 다건 upsert (기존 2건 변경 + 신규 1건 INSERT)
+PUT {{baseUrl}}/api/lims/validations/{{tstReqDtNo}}
+Authorization: Bearer {{limsApiKey}}
+Content-Type: application/json
+
+{
+  "items": [
+    { "refCd": "TA0090", "refCont": "221925" },
+    { "refCd": "TA0091", "refCont": "홍길동" },
+    { "refCd": "TA0093", "refCont": "신규추가값" }
+  ]
+}
+
+###
+### 3. 변경 없는 경우 (동일 값 전송 → updated=0, inserted=0 예상)
+PUT {{baseUrl}}/api/lims/validations/{{tstReqDtNo}}
+Authorization: Bearer {{limsApiKey}}
+Content-Type: application/json
+
+{
+  "items": [
+    { "refCd": "TA0090", "refCont": "221925" },
+    { "refCd": "TA0091", "refCont": "곽지예" },
+    { "refCd": "TA0092", "refCont": "01028243984" }
+  ]
+}

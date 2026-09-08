@@ -1,0 +1,21 @@
+{
+  "title": "공지사항",
+  "search": {
+    "keyword": "검색어",
+    "regDate": "등록일",
+    "all": "전체"
+  },
+  "pagination": "{{currentPage}}/{{totalPages}} [총 {{totalRecords}} 건]",
+  "codes": {
+    "NT_GN": "일반",
+    "NT_CR": "중요",
+    "NT_EM": "긴급"
+  },
+  "col": {
+    "no": "NO",
+    "category": "분류",
+    "title": "제목",
+    "attachment": "첨부파일",
+    "regDate": "등록일"
+  }
+}

@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>INVOICE - GCG-INT-10246-2608</title>
+  <style>
+    /* ===== Reset & Base ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 11px;
+      color: #1a1a2e;
+      background: #f0f0f0;
+    }
+
+    /* ===== A4 Page ===== */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 10mm auto;
+      padding: 15mm 20mm;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      position: relative;
+    }
+
+    /* ===== Print ===== */
+    @media print {
+      body { background: #fff; }
+      .page {
+        margin: 0;
+        padding: 15mm 20mm;
+        box-shadow: none;
+        page-break-after: always;
+      }
+      .page:last-child { page-break-after: auto; }
+      .no-print { display: none !important; }
+    }
+
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    /* ===== Header (Logo + Address) ===== */
+    .header {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .header img { height: 28px; }
+    .company-address {
+      font-size: 10px;
+      color: #333;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    /* ===== Invoice Title ===== */
+    .invoice-title {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .invoice-title h1 {
+      font-size: 28px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-bottom: 2px;
+    }
+    .invoice-title .period {
+      font-size: 13px;
+      color: #444;
+    }
+
+    /* ===== Customer Info ===== */
+    .customer-info {
+      margin-bottom: 16px;
+    }
+    .customer-info .attn {
+      font-weight: bold;
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+    .customer-info .address {
+      font-size: 11px;
+      color: #333;
+      margin-bottom: 10px;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      row-gap: 3px;
+      font-size: 11px;
+    }
+    .info-grid dt { font-weight: bold; }
+    .info-grid dd { color: #333; }
+
+    /* ===== Table (공통) ===== */
+    .inv-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 6px;
+      font-size: 11px;
+    }
+    .inv-table thead th {
+      background: #1a3a5c;
+      color: #fff;
+      padding: 7px 10px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 11px;
+      border: 1px solid #1a3a5c;
+    }
+    .inv-table tbody td {
+      padding: 5px 10px;
+      border: 1px solid #ccc;
+    }
+    .inv-table tbody tr:nth-child(even) { background: #f9f9f9; }
+    .text-right { text-align: right; }
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+
+    /* ===== Total Row ===== */
+    .total-row {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 20px;
+      padding: 10px 10px;
+      font-size: 13px;
+      font-weight: bold;
+      border-top: 2px solid #1a3a5c;
+      margin-bottom: 24px;
+    }
+    .total-row .amount {
+      color: #1a3a5c;
+      font-size: 15px;
+    }
+
+    /* ===== Sections (Payment Ref, How to Pay, Contact) ===== */
+    .section {
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-weight: bold;
+      font-size: 12px;
+      text-decoration: underline;
+      margin-bottom: 6px;
+    }
+    .section p, .section li {
+      font-size: 10.5px;
+      line-height: 1.6;
+      color: #333;
+    }
+    .section ul {
+      list-style: none;
+      padding: 0;
+    }
+    .section .sub-title {
+      font-weight: bold;
+      font-size: 11px;
+      margin-bottom: 2px;
+    }
+
+    /* ===== Page 2: Test Item List ===== */
+    .testitem-title {
+      text-align: center;
+      margin-bottom: 4px;
+    }
+    .testitem-title h1 {
+      font-size: 24px;
+      font-weight: bold;
+      text-decoration: underline;
+      margin-bottom: 2px;
+    }
+    .testitem-title .period {
+      font-size: 12px;
+      color: #444;
+      margin-bottom: 12px;
+    }
+    .testitem-attn {
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    .testitem-attn strong { font-weight: bold; }
+
+    .inv-table.testitem tbody td {
+      padding: 4px 8px;
+      font-size: 10.5px;
+    }
+    .inv-table.testitem thead th {
+      font-size: 10.5px;
+      padding: 6px 8px;
+    }
+    .cell-dateid {
+      font-size: 10px;
+      white-space: nowrap;
+    }
+    .cell-dateid .sep {
+      color: #aab;
+      margin: 0 3px;
+    }
+
+    /* Total footer for testitem */
+    .testitem-total {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 20px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: bold;
+      border-top: 2px solid #1a3a5c;
+    }
+
+    /* ===== Print Button ===== */
+    .print-btn-wrap {
+      text-align: center;
+      margin: 20px 0;
+    }
+    .print-btn-wrap button {
+      padding: 10px 30px;
+      font-size: 14px;
+      background: #1a3a5c;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .print-btn-wrap button:hover { background: #0d2a45; }
+  </style>
+</head>
+<body>
+
+<!-- ==================== Print Button ==================== -->
+<div class="print-btn-wrap no-print">
+  <button onclick="window.print()">인쇄 / Print</button>
+</div>
+
+<!-- ==================== PAGE 1: INVOICE ==================== -->
+<div class="page">
+  <!-- Header -->
+  <div class="header">
+    <img src="../UI/fo-ui/src/assets/images/logo_en.png" alt="GC Genome" />
+  </div>
+  <div class="company-address">
+    107, Ihyeonro 30beon-gil,<br/>
+    Giheung-gu, Yongin-Si, Gyeonggi-do, Republic of Korea
+  </div>
+
+  <!-- Invoice Title -->
+  <div class="invoice-title">
+    <h1>INVOICE</h1>
+    <div class="period">August, 2026</div>
+  </div>
+
+  <!-- Customer Info -->
+  <div class="customer-info">
+    <div class="attn">Attn: Advanced Consensus</div>
+    <div class="address">4th Floor, Omar Oudeh Al-Assaf Bld, 133 Madina Munawara St, Amman, Jordan</div>
+    <dl class="info-grid">
+      <dt>Invoice No</dt><dd>GCG-INT-10246-2608</dd>
+      <dt>Client Code</dt><dd>10246</dd>
+      <dt>Invoice Date</dt><dd>31-Aug-26</dd>
+      <dt>Due Date</dt><dd>30-Sep-26</dd>
+    </dl>
+  </div>
+
+  <!-- Test Item Summary Table -->
+  <table class="inv-table">
+    <thead>
+      <tr>
+        <th class="text-left" style="width:45%">Test Item</th>
+        <th style="width:12%">Q'ty</th>
+        <th style="width:18%">Unit Price</th>
+        <th style="width:18%">Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Diagnostic Genome Sequencing (DGS)</td>
+        <td class="text-center">2</td>
+        <td class="text-right">750</td>
+        <td class="text-right">1,500</td>
+      </tr>
+      <tr>
+        <td>G-NIPT(Basic)</td>
+        <td class="text-center">1</td>
+        <td class="text-right">130</td>
+        <td class="text-right">130</td>
+      </tr>
+      <tr>
+        <td>G-NIPT(Lite)</td>
+        <td class="text-center">13</td>
+        <td class="text-right">100</td>
+        <td class="text-right">1,300</td>
+      </tr>
+      <tr>
+        <td>G-NIPT(Premium)</td>
+        <td class="text-center">1</td>
+        <td class="text-right">165</td>
+        <td class="text-right">165</td>
+      </tr>
+      <tr>
+        <td>Non-hereditary solid tumor gene panel test (LiquidBiopsy)</td>
+        <td class="text-center">1</td>
+        <td class="text-right">720</td>
+        <td class="text-right">720</td>
+      </tr>
+      <tr>
+        <td>Whole Exome Sequencing (WES)</td>
+        <td class="text-center">3</td>
+        <td class="text-right">320</td>
+        <td class="text-right">960</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="total-row">
+    <span>Total Amount (USD)</span>
+    <span class="amount">4,775</span>
+  </div>
+
+  <!-- OUR PAYMENT REFERENCE -->
+  <div class="section">
+    <div class="section-title">OUR PAYMENT REFERENCE</div>
+    <p>-When making payments, please quote our Invoice No.</p>
+    <p>-The remitter's name must match the company name or the registered representative's name shown on the business registration certificate.**</p>
+  </div>
+
+  <!-- HOW TO PAY -->
+  <div class="section">
+    <div class="section-title">HOW TO PAY</div>
+    <div class="sub-title">Bank Transfer</div>
+    <ul>
+      <li>Beneficiary Name: Green Cross Genome Corp.</li>
+      <li>Account No.: 390-910001-62638</li>
+      <li>Bank Name: KEB(Korea Exchange Bank) Hana Bank</li>
+      <li>Bank Address: 95, Guseong-ro, Giheung-gu, Yongin-si, Gyeonggi-do, Republic of Korea</li>
+      <li>SWIFT Code: KOEXKRSE</li>
+    </ul>
+  </div>
+
+  <!-- CONTACT US -->
+  <div class="section">
+    <div class="section-title">CONTACT US</div>
+    <p>For queries relating to invoice payment, please contact GC Genome at: accountgcg@gccorp.com</p>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2: TEST ITEM LIST ==================== -->
+<div class="page">
+  <!-- Title -->
+  <div class="testitem-title">
+    <h1>Test Item List</h1>
+    <div class="period">2026-08-01 ~ 2026-08-31</div>
+  </div>
+
+  <!-- Attn -->
+  <div class="testitem-attn">
+    <strong>Attn : &nbsp; Advanced Consensus</strong>
+  </div>
+
+  <!-- Test Item Detail Table -->
+  <table class="inv-table testitem">
+    <thead>
+      <tr>
+        <th style="width:4%">No</th>
+        <th style="width:24%">Date / Patient ID</th>
+        <th>Patient Name</th>
+        <th style="width:9%">Test Code</th>
+        <th>Test Item</th>
+        <th style="width:12%">Unit Price<br/>(USD)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="text-center">1</td>
+        <td class="cell-dateid">2026-08-06<span class="sep">|</span>20260802-720-0001</td>
+        <td>Alyaman Omar Al-Tekreeti</td>
+        <td class="text-center">ON201</td>
+        <td>Whole Exome Sequencing (WES)</td>
+        <td class="text-right">320</td>
+      </tr>
+      <tr>
+        <td class="text-center">2</td>
+        <td class="cell-dateid">2026-08-06<span class="sep">|</span>20260803-720-0017</td>
+        <td>Seema Omar Mohammed Al-Huneidi</td>
+        <td class="text-center">O001</td>
+        <td>G-NIPT(Lite)</td>
+        <td class="text-right">100</td>
+      </tr>
+      <tr>
+        <td class="text-center">3</td>
+        <td class="cell-dateid">2026-08-10<span class="sep">|</span>20260806-720-0005</td>
+        <td>Tala Monther Hammoudeh</td>
+        <td class="text-center">O001</td>
+        <td>G-NIPT(Lite)</td>
+        <td class="text-right">100</td>
+      </tr>
+      <tr>
+        <td class="text-center">4</td>
+        <td class="cell-dateid">2026-08-10<span class="sep">|</span>20260806-720-0004</td>
+        <td>Suad Saber Abumahfouz</td>
+        <td class="text-center">O001</td>
+        <td>G-NIPT(Lite)</td>
+        <td class="text-right">100</td>
+      </tr>
+      <tr>
+        <td class="text-center">5</td>
+        <td class="cell-dateid">2026-08-10<span class="sep">|</span>20260806-720-0003</td>
+        <td>Ghada Mazin Nassar Dahabreh</td>
+        <td class="text-center">O001</td>
+        <td>G-NIPT(Lite)</td>
+        <td class="text-right">100</td>
+      </tr>
+      <tr>
+        <td class="text-center">6</td>
+        <td class="cell-dateid">2026-08-10<span class="sep">|</span>20260806-720-0002</td>
+        <td>Mumin Ali Hamed Adam</td>
+        <td class="text-center">ON201</td>
+        <td>Whole Exome Sequencing (WES)</td>
+        <td class="text-right">320</td>
+      </tr>
+      <tr>
+        <td class="text-center">7</td>
+        <td class="cell-dateid">2026-08-10<span class="sep">|</span>20260806-720-0001</td>
+        <td>Mohab Farag Riyad Alfakhri</td>
+        <td class="text-center">ON127</td>
+        <td>Diagnostic Genome Sequencing (DGS)</td>
+        <td class="text-right">750</td>
+      </tr>
+      <tr>
+        <td class="text-center">8</td>
+        <td class="cell-dateid">2026-08-12<span class="sep">|</span>20260810-720-0011</td>
+        <td>Zain Wasfi Adel Al Safadi</td>
+        <td class="text-center">O001</td>
+        <td>G-NIPT(Lite)</td>
+        <td class="text-right">100</td>
+      </tr>
+      <tr>
+        <td class="text-center">9</td>
+        <td class="cell-dateid">2026-08-14<span class="sep">|</span>20260810-720-0015</td>
+        <td>Anas Hasan Al-Refaai</td>
+        <td class="text-center">ON201</td>
+        <td>Whole Exome Sequencing (WES)</td>
+        <td class="text-right">320</td>
+      </tr>
+      <tr>
+        <td class="text-center">10</td>
+        <td class="cell-dateid">2026-08-14<span class="sep">|</span>20260810-720-0014</td>
+        <td>Ghada George Hatter</td>
+        <td class="text-center">ON198</td>
+        <td>Non-hereditary solid tumor gene panel test (LiquidBiopsy)</td>
+        <td class="text-right">720</td>
+      </tr>
+      <tr>
+        <td class="text-center">11</td>
+        <td class="cell-dateid">2026-08-14<span class="sep">|</span>20260810-720-0012</td>
+        <td>Heba Ibrahim Abu-Taha</td>
+        <td class="text-center">O002</td>
+        <td>G-NIPT(Basic)</td>
+        <td class="text-right">130</td>
+      </tr>
+      <tr>
+        <td class="text-center">12</td>
+        <td class="cell-dateid">2026-08-18<span class="sep">|</span>20260812-720-0010</td>
+        <td>Hala Hisham Totanji</td>
+        <td class="text-center">O001</td>
+        <td>G-NIPT(Lite)</td>
+        <td class="text-right">100</td>
+      </tr>
+      <tr>
+        <td class="text-center">13</td>
+        <td class="cell-dateid">2026-08-19<span class="sep">|</span>20260815-720-0004</td>
+        <td>Faraj Othman Al-Shaikhy</td>
+        <td class="text-center">ON127</td>
+        <td>Diagnostic Genome Sequencing (DGS)</td>
+        <td class="text-right">750</td>
+      </tr>
+      <tr>
+        <td class="text-center">14</td>
+        <td class="cell-dateid">2026-08-19<span class="sep">|</span>20260818-720-0014</td>
+        <td>Hussa H Ajeel Al-Yawar</td>
+        <td class="text-center">O001</td>
+        <td>G-NIPT(Lite)</td>
+        <td class="text-right">100</td>
+      </tr>
+      <tr>
+        <td class="text-center">15</td>
+        <td class="cell-dateid">2026-08-24<span class="sep">|</span>20260818-720-0015</td>
+        <td>Sarah Khaled Al-Zaidi</td>
+        <td class="text-center">O001</td>
+        <td>G-NIPT(Lite)</td>
+        <td class="text-right">100</td>
+      </tr>
+      <tr>
+        <td class="text-center">16</td>
+        <td class="cell-dateid">2026-08-31<span class="sep">|</span>20260826-720-0012</td>
+        <td>Lelyan Ayman Ali Al Zol</td>
+        <td class="text-center">O001</td>
+        <td>G-NIPT(Lite)</td>
+        <td class="text-right">100</td>
+      </tr>
+      <tr>
+        <td class="text-center">17</td>
+        <td class="cell-dateid">2026-08-31<span class="sep">|</span>20260826-720-0011</td>
+        <td>Sallam H Al-Hassoon</td>
+        <td class="text-center">O002</td>
+        <td>G-NIPT(Premium)</td>
+        <td class="text-right">165</td>
+      </tr>
+      <tr>
+        <td class="text-center">18</td>
+        <td class="cell-dateid">2026-08-31<span class="sep">|</span>20260826-720-0010</td>
+        <td>Rayyan Mohammed Abdallah Malhas</td>
+        <td class="text-center">O001</td>
+        <td>G-NIPT(Lite)</td>
+        <td class="text-right">100</td>
+      </tr>
+      <tr>
+        <td class="text-center">19</td>
+        <td class="cell-dateid">2026-08-31<span class="sep">|</span>20260826-720-0013</td>
+        <td>Batoul Hussein Mhawish Zamel</td>
+        <td class="text-center">O001</td>
+        <td>G-NIPT(Lite)</td>
+        <td class="text-right">100</td>
+      </tr>
+      <tr>
+        <td class="text-center">20</td>
+        <td class="cell-dateid">2026-09-03<span class="sep">|</span>20260830-720-0002</td>
+        <td>Maraam Mohammad Ayed Adwan</td>
+        <td class="text-center">O001</td>
+        <td>G-NIPT(Lite)</td>
+        <td class="text-right">100</td>
+      </tr>
+      <tr>
+        <td class="text-center">21</td>
+        <td class="cell-dateid">2026-09-03<span class="sep">|</span>20260830-720-0001</td>
+        <td>Sara Marwan Mohammad Salah</td>
+        <td class="text-center">O001</td>
+        <td>G-NIPT(Lite)</td>
+        <td class="text-right">100</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="testitem-total">
+    <span>Total Amount</span>
+    <span class="amount">4,775</span>
+  </div>
+</div>
+
+</body>
+</html>

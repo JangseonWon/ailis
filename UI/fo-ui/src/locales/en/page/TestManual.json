@@ -1,0 +1,67 @@
+{
+  "title": "Test Information",
+  "tab": {
+    "testCode": "Test Code",
+    "gene": "Gene"
+  },
+  "search": {
+    "category": "Category",
+    "largeCatePlaceholder": "Major Category",
+    "mediumCatePlaceholder": "Sub Category",
+    "testName": "Test Name",
+    "testNamePlaceholder": "Please enter a test name",
+    "geneName": "Gene Name",
+    "geneNamePlaceholder": "Please enter a gene name"
+  },
+  "list": {
+    "testCode": "Test Code",
+    "insuranceCode": "Insurance Code",
+    "testName": "Test Name",
+    "testDay": "Test Day",
+    "turnaround": "Turnaround",
+    "sectionTitle": "Test Items",
+    "noData": "No data",
+    "loadMore": "Load More"
+  },
+  "gene": {
+    "name": "Gene Name",
+    "sectionTitle": "Gene Name",
+    "alias": "Alias",
+    "relatedDisease": "Related Disease",
+    "relatedTests": "Related Tests"
+  },
+  "detail": {
+    "testCode": "Test Code",
+    "testMethod": "Test Method",
+    "testDay": "Test Day",
+    "turnaround": "Turnaround",
+    "testFee": "Test Fee",
+    "testFeeValue": "Inquire for details",
+    "won": " won",
+    "insuranceCode": "Insurance Code",
+    "classNo": "Class No.",
+    "collectionAmount": "Collection Amount",
+    "specimenStorage": "Specimen Storage",
+    "stability": "Stability",
+    "caution": "Caution",
+    "specimenInfo": "Specimen Info",
+    "clinicalSignificance": "Clinical Significance",
+    "notes": "Notes",
+    "testGene": "Test Gene",
+    "expand": "See More",
+    "collapse": "Collapse",
+    "geneLoadWarning": "* Loading may be delayed depending on device specs when there are many gene items.",
+    "requiredDocs": "Required Documents",
+    "downloadAll": "Download All",
+    "pdfFilename": "GC_Genome_{{testName}}_Test Items",
+    "downloading": "Downloading..."
+  },
+  "noData": "Please select a test name",
+  "orgTab": {
+    "genome": "GC Genome",
+    "labs": "GC Green Cross Labs"
+  },
+  "filter": {
+    "all": "All"
+  }
+}

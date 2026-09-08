@@ -1,0 +1,145 @@
+pipeline {
+  agent {
+    kubernetes {
+yaml '''
+apiVersion: v1
+kind: Pod
+spec:
+  containers:
+  - name: kaniko
+    image: gcr.io/kaniko-project/executor:debug
+    command: ['sleep']
+    args: ['infinity']
+    volumeMounts:
+      - name: registry-credentials
+        mountPath: /kaniko/.docker
+  volumes:
+    - name: registry-credentials
+      secret:
+        secretName: gaia-registry
+        items:
+        - key: .dockerconfigjson
+          path: config.json
+'''
+    }
+  }
+
+  parameters {
+    // 브랜치 선택 (드롭다운)
+    choice(
+        name: 'BRANCH_NAME',
+        choices: ['develop'],
+        description: '배포할 브랜치를 선택하세요. 선택에 따라 Profile(dev/prod)이 자동 지정됩니다.'
+    )
+
+    string name: 'DEPLOY_REMOTE_NAME', defaultValue: 'k8s-manager'
+    string name: 'DEPLOY_REMOTE_HOST', defaultValue: '172.19.207.198'
+    string name: 'DEPLOY_CREDENTIALS_ID', defaultValue: 'k8s-manager-credential'
+    // string name: 'ACTIVE_PROFILE', defaultValue: 'dev'
+  }
+
+  environment {
+    // 선택된 브랜치에 따라 프로필 자동 매핑
+    ACTIVE_PROFILE = "${params.BRANCH_NAME == 'main' ? 'prod' : (params.BRANCH_NAME == 'develop' ? 'dev' : 'none')}"
+  }
+
+  stages {
+    stage('Validate Parameters') {
+      steps {
+        script {
+          // 아무것도 선택하지 않고 빌드했을 경우 중단
+          if (env.ACTIVE_PROFILE == 'none') {
+            error "❌ [빌드 중단] 올바른 브랜치를 선택해야 합니다!"
+          }
+          echo "✅ 실행 브랜치: ${params.BRANCH_NAME}"
+          echo "✅ 적용 프로필: ${env.ACTIVE_PROFILE}"
+        }
+      }
+    }
+
+    stage ('init') {
+      steps {
+        sh 'git config --global http.sslVerify false'
+      }
+    }
+    stage ('clone') {
+      steps {
+        echo 'Git clone!!'
+        checkout scm
+      }
+    }
+    stage ('define tag') {
+      steps {
+        script {
+          if (env.BUILD_NUMBER.toInteger() % 2 == 1) {
+            env.tag = 'blue'
+          } else {
+            env.tag = 'green'
+          }
+          echo "tag : ${env.tag}"
+        }
+      }
+    }
+    stage ('version') {
+      steps {
+        script {
+          def packageJson = readJSON file:'package.json'
+          print packageJson.version
+          env.version = packageJson.version
+        }
+      }
+    }
+    stage('Docker image Build and push') {
+      steps {
+        echo 'Docker step!'
+        container('kaniko') {
+          sh "executor --dockerfile=Dockerfile \
+          --context=dir://${env.WORKSPACE} \
+          --build-arg ENV_MODE=${env.ACTIVE_PROFILE}-gcgn \
+          --destination=${DOCKER_REGISTRY_URL}/aris/bo-ui:${env.ACTIVE_PROFILE}-${env.version}-${BUILD_NUMBER}"
+        }
+      }
+    }
+    stage('deploy') {
+      steps {
+        script {
+            def remote = [:]
+            remote.name = "${DEPLOY_REMOTE_NAME}"
+            remote.host = "${DEPLOY_REMOTE_HOST}"
+            remote.port = 22
+            remote.allowAnyHosts = true
+
+            def sshId = "${DEPLOY_CREDENTIALS_ID}"
+            withCredentials([sshUserPrivateKey(credentialsId: sshId, keyFileVariable: 'identity', passphraseVariable: '', usernameVariable: 'userName')]) {
+                remote.user = userName
+                remote.identityFile = identity
+                stage("SSH Docker run") {
+                    sshCommand remote: remote, command: "sed -e \"s/REPLACE_BUILD_VERSION_NUMBER/${env.ACTIVE_PROFILE}-${env.version}-${BUILD_NUMBER}/g\" -e \"s/REPLACE_TAG/${env.tag}/g\" -e \"s/REPLACE_PROFILE/${env.ACTIVE_PROFILE}/g\" ~/workspace/ailis-deploy/ailis/auto-deploy-temp/bo-ui-deployment.template > ~/workspace/ailis-deploy/ailis/${env.ACTIVE_PROFILE}/bo-ui-deployment.yaml"
+                    sshCommand remote: remote, command: "kubectl apply -f ~/workspace/ailis-deploy/ailis/${env.ACTIVE_PROFILE}/bo-ui-deployment.yaml"
+                }
+            }
+        }
+      }
+    }
+    stage('switching LB') {
+      steps {
+        script {
+          def remote = [:]
+          remote.name = "${DEPLOY_REMOTE_NAME}"
+          remote.host = "${DEPLOY_REMOTE_HOST}"
+          remote.port = 22
+          remote.allowAnyHosts = true
+
+          def sshId = "${DEPLOY_CREDENTIALS_ID}"
+          withCredentials([sshUserPrivateKey(credentialsId: sshId, keyFileVariable: 'identity', passphraseVariable: '', usernameVariable: 'userName')]) {
+            remote.user = userName
+            remote.identityFile = identity
+            stage("SSH Docker run") {
+                sshCommand remote: remote, command: "sh ~/workspace/ailis-deploy/ailis/lb/switchingLb.sh bo-ui-dep ${env.tag} bo-ui-service ${env.ACTIVE_PROFILE}"
+            }
+          }
+        }
+      }
+    }
+  }
+}

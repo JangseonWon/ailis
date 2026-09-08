@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<title>Aris 간략이해</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "맑은 고딕", "Malgun Gothic", sans-serif;
+  background: #f0f4f8;
+  padding: 36px 40px 60px;
+  color: #1a202c;
+}
+
+/* ── 헤더 ── */
+.page-title { font-size: 22px; font-weight: 700; color: #1f3864; }
+.page-sub   { font-size: 12px; color: #888; margin-top: 4px; margin-bottom: 32px; }
+
+/* ── 메인 카드 ── */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.09);
+  padding: 32px 36px 40px;
+  margin-bottom: 28px;
+}
+.card-title {
+  font-size: 14px; font-weight: 700; color: #1f3864;
+  border-bottom: 2px solid #d6e4f0;
+  padding-bottom: 10px; margin-bottom: 28px;
+}
+
+/* ── 다이어그램 래퍼 ── */
+#diagram {
+  position: relative;
+  width: 1060px;
+  margin: 0 auto;
+}
+#svg-layer {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* ── 레이어 레이블 ── */
+.layer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.layer-label {
+  writing-mode: initial;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: #aaa;
+  text-transform: uppercase;
+  width: 68px;
+  flex-shrink: 0;
+  text-align: right;
+}
+.layer-nodes {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.spacer { margin-bottom: 42px; }
+
+/* ── 노드 공통 ── */
+.node {
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.5;
+  min-width: 130px;
+  border: 2px solid transparent;
+  position: relative;
+}
+
+/* ── 노드 색상 ── */
+.n-client  { background: #eaf0fb; border-color: #2e75b6; color: #1f3864; }
+.n-gw      { background: #fef3e2; border-color: #e67e22; color: #784212; }
+.n-bo      { background: #d6e4f0; border-color: #2e75b6; color: #1f3864; }
+.n-fo      { background: #d5f5e3; border-color: #27ae60; color: #1e8449; }
+.n-ext     { background: #fdecea; border-color: #e74c3c; color: #922b21; }
+.n-db      { background: #f5eef8; border-color: #8e44ad; color: #6c3483; border-radius: 50px; }
+.n-infra   { background: #f0f3f4; border-color: #7f8c8d; color: #566573; }
+
+/* ── 범례 ── */
+.legend {
+  display: flex; gap: 16px; flex-wrap: wrap;
+  margin-top: 24px; padding-top: 16px;
+  border-top: 1px solid #e8eef4;
+}
+.legend-item {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11px; color: #555;
+}
+.legend-dot {
+  width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0;
+}
+
+/* ── 테이블 ── */
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead th {
+  background: #2e75b6; color: #fff;
+  padding: 9px 14px; text-align: left; font-weight: 600;
+}
+tbody tr:nth-child(even) { background: #ebf3fb; }
+tbody tr:nth-child(odd)  { background: #fff; }
+tbody td { padding: 8px 14px; border-bottom: 1px solid #d6e4f0; }
+.tag {
+  display: inline-block; padding: 2px 8px;
+  border-radius: 4px; font-size: 11px; font-weight: 600;
+}
+.tbo   { background: #d6e4f0; color: #1f3864; }
+.tfo   { background: #d5f5e3; color: #1e8449; }
+.tgw   { background: #fef3e2; color: #784212; }
+.tinfra{ background: #f0f3f4; color: #566573; }
+.text  { background: #fdecea; color: #922b21; }
+</style>
+</head>
+<body>
+
+<p class="page-title">Aris 간략이해</p>
+<p class="page-sub">서비스 간 연관관계 · 게이트웨이 라우팅 · DB 공유 구조 · 외부 연동</p>
+
+<!-- ════════════════════════════════════════════════ -->
+<!--  다이어그램                                      -->
+<!-- ════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-title">서비스 간 연관관계</div>
+
+  <div id="diagram">
+    <svg id="svg-layer"></svg>
+
+    <!-- Layer 1: Client -->
+    <div class="layer">
+      <div class="layer-label">Client</div>
+      <div class="layer-nodes">
+        <div class="node n-client" id="n_bo_ui">BO UI<br><small style="font-weight:400">Back Office</small></div>
+        <div class="node n-client" id="n_fo_ui">FO UI<br><small style="font-weight:400">Front Office</small></div>
+        <div class="node n-client" id="n_ext_cli" style="margin-left:200px">외부 시스템<br><small style="font-weight:400">LIMS / 파트너</small></div>
+      </div>
+    </div>
+    <div class="spacer"></div>
+
+    <!-- Layer 2: Gateway -->
+    <div class="layer">
+      <div class="layer-label">Gateway</div>
+      <div class="layer-nodes">
+        <div class="node n-gw" id="n_bo_gw">bo-gateway<br><small style="font-weight:400">:8001</small></div>
+        <div class="node n-gw" id="n_fo_gw">fo-gateway<br><small style="font-weight:400">:8002</small></div>
+        <div class="node n-gw" id="n_ex_gw" style="margin-left:200px">ex-gateway<br><small style="font-weight:400">:8100</small></div>
+      </div>
+    </div>
+    <div class="spacer"></div>
+
+    <!-- Layer 3: Services -->
+    <div class="layer" style="align-items:flex-start">
+      <div class="layer-label" style="padding-top:10px">Services</div>
+      <div style="display:flex; gap:40px; width:100%">
+
+        <!-- BO Services -->
+        <div>
+          <div style="font-size:10px;font-weight:700;color:#2e75b6;letter-spacing:.06em;margin-bottom:10px">BO SERVICES</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div class="node n-bo" id="n_base">base-service<br><small style="font-weight:400">사용자·권한·코드</small></div>
+            <div class="node n-bo" id="n_req">req-service<br><small style="font-weight:400">검사의뢰</small></div>
+            <div class="node n-bo" id="n_tst">test-service<br><small style="font-weight:400">검사수행·결과</small></div>
+            <div class="node n-bo" id="n_sales">sales-service<br><small style="font-weight:400">영업·수납·청구</small></div>
+            <div class="node n-bo" id="n_dcoll">data-coll-service<br><small style="font-weight:400">배치스케쥴러 </small></div>
+          </div>
+        </div>
+
+        <!-- FO Services -->
+        <div style="margin-left:60px">
+          <div style="font-size:10px;font-weight:700;color:#27ae60;letter-spacing:.06em;margin-bottom:10px">FO SERVICES</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div class="node n-fo" id="n_fo_base">fo-base-service<br><small style="font-weight:400">FO 공통 기반</small></div>
+            <div class="node n-fo" id="n_fo_tst">fo-tst-service<br><small style="font-weight:400">FO 검사결과</small></div>
+            <div class="node n-fo" id="n_fo_sales">fo-sales-service<br><small style="font-weight:400">FO 영업정보</small></div>
+          </div>
+        </div>
+
+        <!-- External APIs -->
+        <div style="margin-left:auto">
+          <div style="font-size:10px;font-weight:700;color:#e74c3c;letter-spacing:.06em;margin-bottom:10px">EXTERNAL API</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div class="node n-ext" id="n_gcgn">GCGN API<br><small style="font-weight:400">유전체 서비스</small></div>
+            <div class="node n-ext" id="n_lims">LIMS<br><small style="font-weight:400">검사결과 수신</small></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="spacer"></div>
+
+    <!-- Layer 4: Infrastructure -->
+    <div class="layer">
+      <div class="layer-label">Infra</div>
+      <div class="layer-nodes">
+        <div class="node n-db" id="n_db">PostgreSQL<br><small style="font-weight:400">base_scm · tst_scm · sales_scm</small></div>
+        <div class="node n-infra" id="n_redis" style="margin-left:40px">Redis Cluster<br><small style="font-weight:400">세션 / 캐시</small></div>
+        <div class="node n-infra" id="n_cfg" style="margin-left:16px">config-service<br><small style="font-weight:400">Spring Cloud Config</small></div>
+      </div>
+    </div>
+
+    <!-- 범례 -->
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#2e75b6"></div> BO 서비스</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#27ae60"></div> FO 서비스</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#e67e22"></div> Gateway</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#e74c3c"></div> 외부 API</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#8e44ad"></div> 공유 DB</div>
+      <div class="legend-item">
+        <svg width="28" height="10"><line x1="0" y1="5" x2="20" y2="5" stroke="#999" stroke-width="1.5" marker-end="url(#leg-arr)"/><defs><marker id="leg-arr" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0,6 2.5,0 5" fill="#999"/></marker></defs></svg>
+        서비스 호출
+      </div>
+      <div class="legend-item">
+        <svg width="28" height="10"><line x1="0" y1="5" x2="20" y2="5" stroke="#bbb" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#leg-arr2)"/><defs><marker id="leg-arr2" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0,6 2.5,0 5" fill="#bbb"/></marker></defs></svg>
+        설정 / 세션
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════ -->
+<!--  서비스 역할 요약                                -->
+<!-- ════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-title">서비스 역할 요약</div>
+  <table>
+    <thead><tr><th>서비스</th><th>구분</th><th>역할</th><th>포트</th></tr></thead>
+    <tbody>
+      <tr><td>bo-gateway</td><td><span class="tag tgw">Gateway</span></td><td>BO 진입점 · 인증 · 라우팅 · Redis 세션 관리</td><td>8001</td></tr>
+      <tr><td>fo-gateway</td><td><span class="tag tgw">Gateway</span></td><td>FO 진입점 · 인증 · 라우팅 · Redis 세션 관리</td><td>8002</td></tr>
+      <tr><td>ex-gateway</td><td><span class="tag tgw">Gateway</span></td><td>외부 파트너 / LIMS 진입점</td><td>8100</td></tr>
+      <tr><td>base-service</td><td><span class="tag tbo">BO</span></td><td>공통 기반 — 사용자 · 권한 · 코드 · 부서 · 메뉴</td><td>-</td></tr>
+      <tr><td>req-service</td><td><span class="tag tbo">BO</span></td><td>검사의뢰 · 검체 · 바코드 · 청구</td><td>-</td></tr>
+      <tr><td>test-service</td><td><span class="tag tbo">BO</span></td><td>검사 수행 · 결과 · 워크리스트 · 레포트</td><td>-</td></tr>
+      <tr><td>sales-service</td><td><span class="tag tbo">BO</span></td><td>영업 · 수납 · 청구 · 고객 · 계약</td><td>-</td></tr>
+      <tr><td>data-coll-service</td><td><span class="tag tbo">BO</span></td><td>LIMS 검사결과 수집 배치</td><td>-</td></tr>
+      <tr><td>fo-base-service</td><td><span class="tag tfo">FO</span></td><td>FO 공통 기반</td><td>-</td></tr>
+      <tr><td>fo-tst-service</td><td><span class="tag tfo">FO</span></td><td>FO 검사결과 조회</td><td>-</td></tr>
+      <tr><td>fo-sales-service</td><td><span class="tag tfo">FO</span></td><td>FO 영업 정보 조회</td><td>-</td></tr>
+      <tr><td>config-service</td><td><span class="tag tinfra">Infra</span></td><td>Spring Cloud Config 서버 · 전체 설정 제공</td><td>-</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ════════════════════════════════════════════════ -->
+<!--  DB 스키마                                       -->
+<!-- ════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-title">DB 스키마 공유 구조</div>
+  <table>
+    <thead><tr><th>스키마</th><th>주요 사용 서비스</th></tr></thead>
+    <tbody>
+      <tr><td>base_scm</td><td>base-service, fo-base-service</td></tr>
+      <tr><td>tst_scm</td><td>req-service, test-service, fo-tst-service, data-coll-service</td></tr>
+      <tr><td>sales_scm</td><td>sales-service, fo-sales-service</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<script>
+const svg = document.getElementById('svg-layer');
+const diagram = document.getElementById('diagram');
+
+// ── 좌표 헬퍼 ─────────────────────────────────────
+function rect(id) {
+  const el = document.getElementById(id);
+  const er = el.getBoundingClientRect();
+  const dr = diagram.getBoundingClientRect();
+  return {
+    cx: er.left - dr.left + er.width / 2,
+    cy: er.top  - dr.top  + er.height / 2,
+    t:  er.top  - dr.top,
+    b:  er.top  - dr.top  + er.height,
+    l:  er.left - dr.left,
+    r:  er.left - dr.left + er.width,
+    w:  er.width,
+    h:  er.height,
+  };
+}
+
+// ── SVG 요소 생성 헬퍼 ────────────────────────────
+function svgEl(tag, attrs) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+function makeDefs() {
+  const defs = svgEl('defs', {});
+  const colors = { solid: '#8aaccc', dashed: '#c0c0c0', red: '#e9967a' };
+  for (const [id, color] of Object.entries(colors)) {
+    const m = svgEl('marker', {
+      id: `arr-${id}`, markerWidth: '7', markerHeight: '6',
+      refX: '6', refY: '3', orient: 'auto',
+    });
+    m.appendChild(svgEl('polygon', { points: '0 0,7 3,0 6', fill: color }));
+    defs.appendChild(m);
+  }
+  return defs;
+}
+
+// ── 화살표 그리기 ─────────────────────────────────
+// direction: top→bottom (default), left, right
+function arrow(fromId, toId, opts = {}) {
+  const {
+    color    = '#8aaccc',
+    markerId = 'arr-solid',
+    dash     = false,
+    label    = '',
+    fromEdge = 'bottom',
+    toEdge   = 'top',
+    offsetX  = 0,
+  } = opts;
+
+  const f = rect(fromId);
+  const t = rect(toId);
+
+  let x1, y1, x2, y2;
+  if (fromEdge === 'bottom') { x1 = f.cx + offsetX; y1 = f.b; }
+  if (fromEdge === 'top')    { x1 = f.cx + offsetX; y1 = f.t; }
+  if (fromEdge === 'right')  { x1 = f.r; y1 = f.cy; }
+  if (fromEdge === 'left')   { x1 = f.l; y1 = f.cy; }
+
+  if (toEdge === 'top')    { x2 = t.cx + offsetX; y2 = t.t; }
+  if (toEdge === 'bottom') { x2 = t.cx + offsetX; y2 = t.b; }
+  if (toEdge === 'left')   { x2 = t.l; y2 = t.cy; }
+  if (toEdge === 'right')  { x2 = t.r; y2 = t.cy; }
+
+  const my = (y1 + y2) / 2;
+  const d  = `M ${x1} ${y1} C ${x1} ${my}, ${x2} ${my}, ${x2} ${y2}`;
+
+  const path = svgEl('path', {
+    d, fill: 'none', stroke: color,
+    'stroke-width': '1.6',
+    'marker-end': `url(#${markerId})`,
+    ...(dash ? { 'stroke-dasharray': '5,3' } : {}),
+  });
+  svg.appendChild(path);
+
+  if (label) {
+    const tx = svgEl('text', {
+      x: (x1 + x2) / 2 + 4, y: my - 4,
+      'font-size': '9', fill: color, 'font-family': '맑은 고딕,sans-serif',
+    });
+    tx.textContent = label;
+    svg.appendChild(tx);
+  }
+}
+
+function draw() {
+  svg.innerHTML = '';
+  svg.setAttribute('width',  diagram.offsetWidth);
+  svg.setAttribute('height', diagram.offsetHeight);
+  svg.appendChild(makeDefs());
+
+  const solid  = { color: '#8aaccc', markerId: 'arr-solid' };
+  const dashed = { color: '#c0c0c0', markerId: 'arr-dashed', dash: true };
+  const ext    = { color: '#e9967a', markerId: 'arr-red' };
+
+  // ── Client → Gateway ─────────────────────────────
+  arrow('n_bo_ui',    'n_bo_gw',  solid);
+  arrow('n_fo_ui',    'n_fo_gw',  solid);
+  arrow('n_ext_cli',  'n_ex_gw',  solid);
+
+  // ── Gateway → Services ───────────────────────────
+  arrow('n_bo_gw', 'n_base',  { ...solid, label: '/api/base/**' });
+  arrow('n_bo_gw', 'n_req',   { ...solid, label: '/api/req/**'  });
+  arrow('n_bo_gw', 'n_tst',   { ...solid, label: '/api/tst/**'  });
+  arrow('n_bo_gw', 'n_sales', { ...solid, label: '/api/sals/**' });
+
+  arrow('n_fo_gw', 'n_fo_base',  { ...solid, label: '/api/base/**' });
+  arrow('n_fo_gw', 'n_fo_tst',   { ...solid, label: '/api/tst/**'  });
+  arrow('n_fo_gw', 'n_fo_sales', { ...solid, label: '/api/sals/**' });
+
+  arrow('n_ex_gw', 'n_req',  solid);
+  arrow('n_ex_gw', 'n_tst',  solid);
+  arrow('n_ex_gw', 'n_sales',solid);
+  arrow('n_ex_gw', 'n_base', solid);
+  arrow('n_ex_gw', 'n_gcgn', { ...ext, fromEdge:'bottom', toEdge:'top' });
+
+  // ── 서비스 간 호출 ────────────────────────────────
+  arrow('n_req',   'n_base',  { ...dashed, fromEdge:'right', toEdge:'right' });
+  arrow('n_req',   'n_sales', { ...dashed, fromEdge:'right', toEdge:'left' });
+  arrow('n_req',   'n_tst',   { ...dashed, fromEdge:'right', toEdge:'left' });
+  arrow('n_req',   'n_dcoll', { ...dashed, fromEdge:'bottom', toEdge:'top' });
+
+  arrow('n_tst',   'n_req',   { ...dashed, fromEdge:'left', toEdge:'left' });
+  arrow('n_tst',   'n_sales', { ...dashed, fromEdge:'right', toEdge:'left' });
+
+  arrow('n_sales', 'n_req',   { ...dashed, fromEdge:'left', toEdge:'right' });
+  arrow('n_sales', 'n_tst',   { ...dashed, fromEdge:'left', toEdge:'right' });
+
+  arrow('n_dcoll', 'n_lims',  { ...ext });
+
+  arrow('n_fo_tst', 'n_fo_base', { ...dashed, fromEdge:'left', toEdge:'left' });
+  arrow('n_fo_tst', 'n_sales',   { ...dashed, fromEdge:'bottom', toEdge:'right' });
+
+  // ── DB ───────────────────────────────────────────
+  const dbOpts = { color: '#b39ddb', markerId: 'arr-dashed', dash: true };
+  for (const id of ['n_base','n_req','n_tst','n_sales','n_dcoll'])
+    arrow(id, 'n_db', dbOpts);
+  for (const id of ['n_fo_base','n_fo_tst','n_fo_sales'])
+    arrow(id, 'n_db', dbOpts);
+
+  // ── Redis / Config ────────────────────────────────
+  arrow('n_bo_gw', 'n_redis', { ...dashed, label: '세션' });
+  arrow('n_fo_gw', 'n_redis', { ...dashed });
+  arrow('n_cfg',   'n_bo_gw', { ...dashed, fromEdge:'top', toEdge:'bottom', label: '설정' });
+  arrow('n_cfg',   'n_fo_gw', { ...dashed, fromEdge:'top', toEdge:'bottom' });
+  arrow('n_cfg',   'n_ex_gw', { ...dashed, fromEdge:'top', toEdge:'bottom' });
+}
+
+window.addEventListener('load', draw);
+window.addEventListener('resize', draw);
+</script>
+</body>
+</html>

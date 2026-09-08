@@ -1,0 +1,20 @@
+
+# Logging Configuration
+logging:
+  level:
+    org.springframework.r2dbc: DEBUG
+    io.r2dbc.postgresql: DEBUG
+    org.jooq: DEBUG
+    com.idrsys.ailis.fobase: DEBUG
+
+comm-on:
+  reactive:
+    upload:
+      enabled: true
+      upload-root: /mnt/uploads
+      sub-paths:
+        TST_CONTENT: /tst/content
+        REQ_DOC: /LabRegInfoFile/{yyyy}/{mmdd}
+        REQ_EXCEL: /req/req_excel
+        RST_DOC: /LabRegFile/ReportPublish/{tst_cd}/{yyyy}/{mmdd}
+      uploader-type: file

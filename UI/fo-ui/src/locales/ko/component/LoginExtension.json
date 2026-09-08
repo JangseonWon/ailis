@@ -1,0 +1,14 @@
+{
+  "loading": "로딩 중..",
+  "extend": "연장",
+  "close": "닫기",
+  "confirm": "확인",
+  "autoLogoutHeader": "자동 로그아웃",
+  "autoLogoutMsg": "장시간 미사용으로 자동 로그아웃되었습니다.\n다시 로그인하시기 바랍니다.",
+  "sessionExpiredHeader": "세션 만료",
+  "sessionExpiredMsg": "세션이 만료되었습니다. 다시 로그인해주세요.",
+  "extendFailHeader": "연장 실패",
+  "extendFailMsg": "로그인 연장이 실패하였습니다.",
+  "warningHeader": "세션 만료 경고",
+  "warningMsg": "보안을 위해 10분 후 로그아웃 처리됩니다.\n계속 작업하시려면 [연장]을 눌러주세요."
+}

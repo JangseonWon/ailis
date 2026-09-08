@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>ProgCompOrderChange → rbs_amt_chg · 데이터 전환 매핑 정의서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f8fafc; --panel:#fff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0; --accent:#2563eb; --accent-soft:#eff6ff; }
+* { box-sizing: border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font-family:'Pretendard Variable',-apple-system,'Segoe UI','Malgun Gothic',sans-serif; line-height:1.6; font-size:14px; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 18px; font-size:1.4rem; font-weight:800; letter-spacing:-0.3px; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 12px; font-size:0.95rem; font-weight:700; display:flex; align-items:center; gap:6px; }
+.card h2::before { content:''; width:3px; height:13px; background:var(--accent); border-radius:2px; }
+.desc { color:var(--muted); font-size:0.88rem; line-height:1.7; }
+table { width:100%; border-collapse:separate; border-spacing:0; font-size:0.85rem; border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+th, td { text-align:left; padding:8px 12px; border-bottom:1px solid var(--border); }
+th { background:#f1f5f9; color:var(--muted); font-weight:700; font-size:0.8rem; white-space:nowrap; }
+tbody tr:last-child td { border-bottom:none; }
+tbody tr:nth-child(even) td { background:#f8fafc; }
+td:not(:last-child), th:not(:last-child) { border-right:1px solid var(--border); }
+code { font-family:'JetBrains Mono',Consolas,monospace; font-size:0.8rem; background:#f1f5f9; padding:1px 5px; border-radius:3px; border:1px solid var(--border); }
+.info-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px; margin-bottom:16px; }
+.info-item { padding:12px 14px; background:var(--bg); border-radius:6px; border-left:3px solid var(--accent); }
+.info-item .label { font-size:10px; color:var(--muted); text-transform:uppercase; font-weight:700; letter-spacing:0.8px; margin-bottom:2px; }
+.info-item .value { font-size:13px; font-weight:500; }
+.warn-list { list-style:none; padding:0; }
+.warn-list li { padding:7px 12px; border-left:3px solid #d97706; background:#fffbeb; margin-bottom:4px; border-radius:0 6px 6px 0; font-size:0.84rem; }
+.warn-list li strong { color:#d97706; }
+@media print { body { background:white; } .card { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">전환 매핑 목록</a> › <span>기타 실시간</span> › <span>ProgCompOrderChange → rbs_amt_chg</span></div>
+  <h1>ProgCompOrderChange → rbs_amt_chg</h1>
+
+  <div class="card">
+    <h2>개요</h2>
+    <div class="info-grid">
+      <div class="info-item"><div class="label">Sync Group</div><div class="value">PARALLEL</div></div>
+      <div class="info-item"><div class="label">Baseline</div><div class="value">Full Truncate</div></div>
+      <div class="info-item"><div class="label">MSSQL PK</div><div class="value">(LabRegDate, LabRegNo, OrderCode)</div></div>
+      <div class="info-item"><div class="label">PG UK</div><div class="value">(tst_req_dt, tst_req_no, tst_cd)</div></div>
+    </div>
+    <p class="desc">처방 금액 변경 이력을 <code>ProgCompOrderChange</code>에서 <code>rbs_amt_chg</code>로 전환합니다. <code>OrderChangeKind</code>는 코드 매핑 테이블을 통해 변환되며, <code>ApprovalLevel</code>은 두 가지 컬럼에 각각 다른 규칙으로 매핑됩니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>컬럼 매핑</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Source (MSSQL)</th>
+          <th>Target (PG)</th>
+          <th>변환</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>ProgCompOrderChangeID</code></td><td><code>amt_chg_id</code></td><td>String</td></tr>
+        <tr><td><code>LabRegDate</code></td><td><code>tst_req_dt</code></td><td>LocalDate</td></tr>
+        <tr><td><code>LabRegNo</code></td><td><code>tst_req_no</code></td><td>Long</td></tr>
+        <tr><td><code>OrderCode</code></td><td><code>tst_cd</code></td><td>String</td></tr>
+        <tr><td><code>OrderDefaultPrice</code></td><td><code>before_change_price</code></td><td>Double</td></tr>
+        <tr><td><code>OrderChangePrice</code></td><td><code>after_change_price</code></td><td>Double</td></tr>
+        <tr><td><code>OrderChangeKind</code></td><td><code>price_change_cd</code></td><td>코드 매핑 테이블 적용 (아래 참조)</td></tr>
+        <tr><td><code>IsOrderChangePrice</code></td><td><code>tst_item_set_yn</code></td><td>Boolean</td></tr>
+        <tr><td><code>ApprovalLevel</code></td><td><code>appr_info_no</code></td><td>9/0/1/8 → <code>2</code>, 3 → <code>1</code>, else → <code>null</code> — INSERT ONLY</td></tr>
+        <tr><td><code>OrderChangeMemberID</code></td><td><code>appr_subms_emp_no</code></td><td>String</td></tr>
+        <tr><td><code>OrderChangeTime</code></td><td><code>appr_subms_dtime</code></td><td>epochMillis → LocalDateTime</td></tr>
+        <tr><td><code>IsApprovalEnd</code></td><td><code>last_appr_stat_cd</code></td><td><code>false</code> → <code>LAST_I</code>, <code>true</code> → <code>LAST_C</code></td></tr>
+        <tr><td><code>ApprovalLevel</code></td><td><code>appr_lvl_cd</code></td><td><code>"APLV_{level}"</code> 형식으로 변환</td></tr>
+        <tr><td><code>OrderChangeMemo</code></td><td><code>remark</code></td><td>String</td></tr>
+        <tr><td><code>RegistMemberID</code></td><td><code>creator</code></td><td>String, null 시 <code>'CT_SYNC'</code> fallback</td></tr>
+        <tr><td><code>RegistTime</code></td><td><code>create_dtime</code></td><td>epochMillis → LocalDateTime</td></tr>
+        <tr><td><code>RegistMemberID</code></td><td><code>updater</code></td><td>String (creator와 동일)</td></tr>
+        <tr><td><code>RegistTime</code></td><td><code>update_dtime</code></td><td>epochMillis → LocalDateTime</td></tr>
+        <tr><td><em>(fixed)</em></td><td><code>curr_appr_seq</code></td><td><code>1</code></td></tr>
+        <tr><td><em>(fixed)</em></td><td><code>old_tst_req_dt</code></td><td><code>null</code></td></tr>
+        <tr><td><em>(fixed)</em></td><td><code>old_tst_req_no</code></td><td><code>null</code></td></tr>
+        <tr><td><em>(fixed)</em></td><td><code>before_supval</code></td><td><code>0</code></td></tr>
+        <tr><td><em>(fixed)</em></td><td><code>before_addtax</code></td><td><code>0</code></td></tr>
+        <tr><td><em>(fixed)</em></td><td><code>after_supval</code></td><td><code>0</code></td></tr>
+        <tr><td><em>(fixed)</em></td><td><code>after_addtax</code></td><td><code>0</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>OrderChangeKind 코드 매핑</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Source 값</th>
+          <th>Target (price_change_cd)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>001</code>, <code>002</code>, <code>003</code>, <code>007</code>, <code>01</code>, <code>02</code>, <code>04</code></td><td><code>CCRS_1010</code></td></tr>
+        <tr><td><code>008</code>, <code>03</code></td><td><code>CCRS_2010</code></td></tr>
+        <tr><td><code>004</code></td><td><code>CCRS_4020</code></td></tr>
+        <tr><td><code>005</code></td><td><code>CCRS_5050</code></td></tr>
+        <tr><td><code>006</code></td><td><code>CCRS_1050</code></td></tr>
+        <tr><td><code>05</code>, <code>A03</code>, <code>B03</code>, <code>B04</code></td><td><code>CCRS_5040</code></td></tr>
+        <tr><td><code>A01</code>, <code>A02</code>, <code>A05</code>, <code>A06</code>, <code>A10</code>, <code>B05</code>, <code>B10</code></td><td><code>CCRS_5060</code></td></tr>
+        <tr><td><code>A07</code></td><td><code>CCRS_5080</code></td></tr>
+        <tr><td><code>A11</code>, <code>A13</code>, <code>B11</code></td><td><code>CCRS_5010</code></td></tr>
+        <tr><td><code>A16</code>, <code>B16</code>, <code>B17</code></td><td><code>CCRS_5030</code></td></tr>
+        <tr><td><em>else</em></td><td>원본값 그대로 사용</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>ApprovalLevel 매핑 규칙</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>컬럼</th>
+          <th>규칙</th>
+          <th>비고</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>appr_info_no</code></td><td>9/0/1/8 → <code>2</code> · 3 → <code>1</code> · else → <code>null</code></td><td>INSERT ONLY (Upsert 시 갱신 안 함)</td></tr>
+        <tr><td><code>appr_lvl_cd</code></td><td><code>"APLV_" + ApprovalLevel</code></td><td>항상 갱신</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Upsert 정책</h2>
+    <p class="desc" style="margin-bottom:10px;"><code>ON CONFLICT (tst_req_dt, tst_req_no, tst_cd)</code> DO UPDATE — 아래 컬럼은 갱신 대상에서 제외합니다.</p>
+    <ul class="warn-list">
+      <li><strong>amt_chg_id</strong> — INSERT 시 부여, 이후 변경하지 않음</li>
+      <li><strong>appr_info_no</strong> — INSERT ONLY</li>
+      <li><strong>creator</strong> — 최초 생성자 유지</li>
+      <li><strong>create_dtime</strong> — 최초 생성 시각 유지</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>특이사항</h2>
+    <ul class="warn-list">
+      <li><strong>IsApprovalEnd Boolean 매핑</strong> — <code>false</code> → <code>LAST_I</code> (진행 중), <code>true</code> → <code>LAST_C</code> (완료)</li>
+      <li><strong>RegistMemberID fallback</strong> — null이면 creator/updater 모두 <code>'CT_SYNC'</code> 사용</li>
+      <li><strong>epochMillis 변환 실패</strong> — <code>OrderChangeTime</code>, <code>RegistTime</code> 변환 실패 시 null 처리</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

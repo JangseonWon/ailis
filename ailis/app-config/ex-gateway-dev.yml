@@ -1,0 +1,10 @@
+app:
+  openapi:
+    server-url: https://dev-ailis-ex.comm-on.net
+  file-download:
+    domain: https://aris.download.gcgenome.com
+
+# Logging Configuration
+logging:
+  level:
+    com.idrsys.ailis.exgateway: DEBUG

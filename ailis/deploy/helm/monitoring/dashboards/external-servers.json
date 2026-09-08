@@ -1,0 +1,632 @@
+{
+  "uid": "external-servers",
+  "title": "외부 서버 / 자원·데몬 — 클러스터 밖 서버",
+  "tags": ["ailis", "external"],
+  "timezone": "Asia/Seoul",
+  "schemaVersion": 39,
+  "refresh": "",
+  "time": { "from": "now-6h", "to": "now" },
+  "editable": true,
+  "templating": {
+    "list": [
+      {
+        "name": "prom",
+        "label": "지표 데이터소스",
+        "type": "datasource",
+        "query": "prometheus",
+        "hide": 2,
+        "current": {},
+        "refresh": 1,
+        "regex": "",
+        "options": [],
+        "includeAll": false,
+        "multi": false,
+        "skipUrlSync": false
+      },
+      {
+        "name": "loki",
+        "label": "로그 데이터소스",
+        "type": "datasource",
+        "query": "loki",
+        "hide": 2,
+        "current": {},
+        "refresh": 1,
+        "regex": "",
+        "options": [],
+        "includeAll": false,
+        "multi": false,
+        "skipUrlSync": false
+      },
+      {
+        "name": "server",
+        "label": "서버",
+        "description": "ScrapeConfig external-servers 에 등록된 서버. 기본값 All 은 전부 본다.",
+        "type": "query",
+        "datasource": { "type": "prometheus", "uid": "${prom}" },
+        "definition": "label_values(up{job=\"scrapeConfig/monitoring/external-servers\"}, server)",
+        "query": {
+          "qryType": 1,
+          "query": "label_values(up{job=\"scrapeConfig/monitoring/external-servers\"}, server)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 1,
+        "sort": 1,
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".+",
+        "current": { "selected": true, "text": ["All"], "value": ["$__all"] },
+        "options": [],
+        "hide": 0,
+        "skipUrlSync": false
+      },
+      {
+        "name": "unit",
+        "label": "데몬",
+        "description": "journald 의 systemd 유닛(데몬) 이름. 로그 패널 두 개에만 적용됩니다. All 은 전체.",
+        "type": "query",
+        "datasource": { "type": "loki", "uid": "${loki}" },
+        "query": {
+          "refId": "LokiVariableQueryEditor-VariableQuery",
+          "type": 1,
+          "label": "unit",
+          "stream": "{job=\"journal\", host=~\"$server\"}"
+        },
+        "refresh": 2,
+        "sort": 1,
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".+",
+        "current": { "selected": true, "text": ["All"], "value": ["$__all"] },
+        "options": [],
+        "hide": 0,
+        "skipUrlSync": false
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "stat",
+      "id": 2,
+      "title": "수집 상태",
+      "description": "Prometheus 가 이 서버의 exporter 에 도달하는지. Red 면 서버 다운 / exporter 정지 / 접속 필터(ipallow.conf) 순으로 확인합니다.",
+      "datasource": { "type": "prometheus", "uid": "${prom}" },
+      "gridPos": { "h": 3, "w": 4, "x": 0, "y": 0 },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "1": { "text": "Green", "color": "green", "index": 0 },
+                "0": { "text": "Red", "color": "red", "index": 1 }
+              }
+            }
+          ],
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "text", "value": null }] },
+          "noValue": "-",
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "textMode": "value_and_name",
+        "orientation": "auto",
+        "text": { "valueSize": 24, "titleSize": 14 }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "prometheus", "uid": "${prom}" },
+          "expr": "up{job=\"scrapeConfig/monitoring/external-servers\", server=~\"$server\"}",
+          "legendFormat": "{{server}}"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "id": 3,
+      "title": "failed 유닛 수",
+      "description": "systemd 가 failed 로 판정한 유닛(데몬) 개수. '-' 가 정상입니다. 숫자가 보이면 맨 아래 오른쪽 표에서 유닛 이름을 확인하고, 서버에서 systemctl status <유닛> 으로 봅니다.",
+      "datasource": { "type": "prometheus", "uid": "${prom}" },
+      "gridPos": { "h": 3, "w": 4, "x": 0, "y": 3 },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": { "text": "-", "color": "green", "index": 0 }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "red", "value": 1 }
+            ]
+          },
+          "noValue": "-",
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "textMode": "value_and_name",
+        "orientation": "auto",
+        "text": { "valueSize": 24, "titleSize": 14 }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "prometheus", "uid": "${prom}" },
+          "expr": "sum by (server) (node_systemd_unit_state{state=\"failed\", server=~\"$server\"})",
+          "legendFormat": "{{server}}"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "id": 14,
+      "title": "CPU 사용률 (지금)",
+      "description": "전체 코어 평균의 현재값. 상세 추이는 아래 CPU 그래프.",
+      "datasource": { "type": "prometheus", "uid": "${prom}" },
+      "gridPos": { "h": 6, "w": 10, "x": 4, "y": 0 },
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "yellow", "value": 80 },
+              { "color": "red", "value": 90 }
+            ]
+          },
+          "noValue": "-",
+          "unit": "percent",
+          "decimals": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "textMode": "value_and_name",
+        "orientation": "auto",
+        "text": { "valueSize": 24, "titleSize": 14 }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "prometheus", "uid": "${prom}" },
+          "expr": "100 * (1 - avg by (server) (rate(node_cpu_seconds_total{mode=\"idle\", server=~\"$server\"}[5m])))",
+          "legendFormat": "{{server}}"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "id": 15,
+      "title": "메모리 여유 (지금)",
+      "description": "available 기준 현재값(free 아님 — 캐시는 필요하면 회수됩니다). 10% 미만이면 빨강. 상세 추이는 아래 메모리 그래프.",
+      "datasource": { "type": "prometheus", "uid": "${prom}" },
+      "gridPos": { "h": 6, "w": 10, "x": 14, "y": 0 },
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "red", "value": null },
+              { "color": "yellow", "value": 10 },
+              { "color": "green", "value": 20 }
+            ]
+          },
+          "noValue": "-",
+          "unit": "percent",
+          "decimals": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "textMode": "value_and_name",
+        "orientation": "auto",
+        "text": { "valueSize": 24, "titleSize": 14 }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "prometheus", "uid": "${prom}" },
+          "expr": "100 * node_memory_MemAvailable_bytes{server=~\"$server\"} / node_memory_MemTotal_bytes{server=~\"$server\"}",
+          "legendFormat": "{{server}}"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "id": 6,
+      "title": "CPU 사용률 (%)",
+      "description": "전체 코어 평균. 지속 80% 이상이면 여유가 줄고 있는 것입니다.",
+      "datasource": { "type": "prometheus", "uid": "${prom}" },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 6 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "custom": { "fillOpacity": 10, "lineWidth": 1, "showPoints": "never" }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "tooltip": { "mode": "multi", "sort": "desc" }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "prometheus", "uid": "${prom}" },
+          "expr": "100 * (1 - avg by (server) (rate(node_cpu_seconds_total{mode=\"idle\", server=~\"$server\"}[5m])))",
+          "legendFormat": "{{server}}"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "id": 7,
+      "title": "부하(load) vs 코어 수",
+      "description": "load 가 코어 수 선 아래면 여유입니다. 넘어서면 CPU 를 기다리는 작업이 줄 서는 상태입니다.",
+      "datasource": { "type": "prometheus", "uid": "${prom}" },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 6 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "custom": { "fillOpacity": 0, "lineWidth": 1, "showPoints": "never" }
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byRegexp", "options": ".*코어 수.*" },
+            "properties": [
+              { "id": "custom.lineStyle", "value": { "dash": [10, 10], "fill": "dash" } },
+              { "id": "color", "value": { "mode": "fixed", "fixedColor": "red" } }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "tooltip": { "mode": "multi", "sort": "desc" }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "prometheus", "uid": "${prom}" },
+          "expr": "node_load1{server=~\"$server\"}",
+          "legendFormat": "{{server}} load1"
+        },
+        {
+          "refId": "B",
+          "datasource": { "type": "prometheus", "uid": "${prom}" },
+          "expr": "node_load5{server=~\"$server\"}",
+          "legendFormat": "{{server}} load5"
+        },
+        {
+          "refId": "C",
+          "datasource": { "type": "prometheus", "uid": "${prom}" },
+          "expr": "count by (server) (node_cpu_seconds_total{mode=\"idle\", server=~\"$server\"})",
+          "legendFormat": "{{server}} 코어 수"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "id": 8,
+      "title": "메모리 여유 (available, %)",
+      "description": "free 가 아니라 available 기준입니다(캐시는 필요하면 회수되므로). 10% 아래로 지속 하락하면 대응이 필요합니다.",
+      "datasource": { "type": "prometheus", "uid": "${prom}" },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 14 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "custom": { "fillOpacity": 10, "lineWidth": 1, "showPoints": "never" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "red", "value": 10 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "tooltip": { "mode": "multi", "sort": "desc" }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "prometheus", "uid": "${prom}" },
+          "expr": "100 * node_memory_MemAvailable_bytes{server=~\"$server\"} / node_memory_MemTotal_bytes{server=~\"$server\"}",
+          "legendFormat": "{{server}}"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "id": 9,
+      "title": "스왑 활동 (pages/s)",
+      "description": "out(램→디스크)이 지속되면 메모리 부족이 진행 중입니다. in 은 스왑에 있던 것을 다시 읽는 것으로, 함께 지속되면 스래싱(성능 급락) 신호입니다. 스왑 '사용량'이 아니라 '지금 활동 중인가'를 봅니다.",
+      "datasource": { "type": "prometheus", "uid": "${prom}" },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 14 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "custom": { "fillOpacity": 10, "lineWidth": 1, "showPoints": "never" }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "tooltip": { "mode": "multi", "sort": "desc" }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "prometheus", "uid": "${prom}" },
+          "expr": "rate(node_vmstat_pswpout{server=~\"$server\"}[5m])",
+          "legendFormat": "{{server}} out (램→디스크)"
+        },
+        {
+          "refId": "B",
+          "datasource": { "type": "prometheus", "uid": "${prom}" },
+          "expr": "rate(node_vmstat_pswpin{server=~\"$server\"}[5m])",
+          "legendFormat": "{{server}} in (디스크→램)"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "id": 10,
+      "title": "파일시스템 사용률 (%)",
+      "description": "마운트포인트별. 80% 넘으면 정리 계획, 90% 넘으면 즉시 대응이 필요합니다.",
+      "datasource": { "type": "prometheus", "uid": "${prom}" },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 22 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "custom": { "fillOpacity": 10, "lineWidth": 1, "showPoints": "never" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "yellow", "value": 80 },
+              { "color": "red", "value": 90 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "tooltip": { "mode": "multi", "sort": "desc" }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "prometheus", "uid": "${prom}" },
+          "expr": "100 - 100 * node_filesystem_avail_bytes{fstype=~\"ext4|xfs\", server=~\"$server\"} / node_filesystem_size_bytes{fstype=~\"ext4|xfs\", server=~\"$server\"}",
+          "legendFormat": "{{server}} {{mountpoint}}"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "id": 11,
+      "title": "디스크 I/O (bytes/s)",
+      "description": "물리 디스크 단위 읽기/쓰기 처리량입니다.",
+      "datasource": { "type": "prometheus", "uid": "${prom}" },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 22 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "Bps",
+          "min": 0,
+          "custom": { "fillOpacity": 10, "lineWidth": 1, "showPoints": "never" }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "tooltip": { "mode": "multi", "sort": "desc" }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "prometheus", "uid": "${prom}" },
+          "expr": "rate(node_disk_read_bytes_total{device=~\"sd.*|nvme.*|vd.*\", server=~\"$server\"}[5m])",
+          "legendFormat": "{{server}} {{device}} 읽기"
+        },
+        {
+          "refId": "B",
+          "datasource": { "type": "prometheus", "uid": "${prom}" },
+          "expr": "rate(node_disk_written_bytes_total{device=~\"sd.*|nvme.*|vd.*\", server=~\"$server\"}[5m])",
+          "legendFormat": "{{server}} {{device}} 쓰기"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "id": 12,
+      "title": "네트워크 (bytes/s)",
+      "description": "lo/가상 인터페이스(virbr, vnet)는 제외했습니다. br0 이 서버의 실제 대외 트래픽입니다.",
+      "datasource": { "type": "prometheus", "uid": "${prom}" },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 30 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "Bps",
+          "min": 0,
+          "custom": { "fillOpacity": 10, "lineWidth": 1, "showPoints": "never" }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "tooltip": { "mode": "multi", "sort": "desc" }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "prometheus", "uid": "${prom}" },
+          "expr": "rate(node_network_receive_bytes_total{device!~\"lo|virbr.*|vnet.*\", server=~\"$server\"}[5m])",
+          "legendFormat": "{{server}} {{device}} 수신"
+        },
+        {
+          "refId": "B",
+          "datasource": { "type": "prometheus", "uid": "${prom}" },
+          "expr": "rate(node_network_transmit_bytes_total{device!~\"lo|virbr.*|vnet.*\", server=~\"$server\"}[5m])",
+          "legendFormat": "{{server}} {{device}} 송신"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": 13,
+      "title": "failed 상태 유닛 목록",
+      "description": "systemd 가 failed 로 판정한 데몬입니다. 서버에서 systemctl status <유닛> / journalctl -u <유닛> 으로 원인을 확인합니다. 비어 있으면 정상입니다.",
+      "datasource": { "type": "prometheus", "uid": "${prom}" },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 30 },
+      "fieldConfig": { "defaults": {}, "overrides": [] },
+      "options": {
+        "showHeader": true,
+        "sortBy": [{ "displayName": "서버", "desc": false }]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "prometheus", "uid": "${prom}" },
+          "expr": "node_systemd_unit_state{state=\"failed\", server=~\"$server\"} == 1",
+          "instant": true,
+          "format": "table"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "Value": true,
+              "__name__": true,
+              "instance": true,
+              "job": true,
+              "state": true,
+              "type": true
+            },
+            "renameByName": { "name": "유닛", "server": "서버" }
+          }
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "id": 16,
+      "title": "가동 시간 (마지막 부팅 이후)",
+      "description": "갑자기 짧아지면 재부팅이 있었다는 뜻입니다. 서버별로 가로 나열됩니다.",
+      "datasource": { "type": "prometheus", "uid": "${prom}" },
+      "gridPos": { "h": 4, "w": 24, "x": 0, "y": 38 },
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] },
+          "noValue": "-",
+          "unit": "dtdurations"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "textMode": "value_and_name",
+        "orientation": "horizontal"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "prometheus", "uid": "${prom}" },
+          "expr": "time() - node_boot_time_seconds{server=~\"$server\"}",
+          "legendFormat": "{{server}}"
+        }
+      ]
+    },
+    {
+      "type": "logs",
+      "id": 17,
+      "title": "데몬 로그",
+      "description": "상단 '데몬' 드롭다운으로 특정 데몬만 골라 볼 수 있습니다 (All = 전체). 로그 줄을 펼치면 unit/priority 라벨도 보입니다.",
+      "datasource": { "type": "loki", "uid": "${loki}" },
+      "gridPos": { "h": 10, "w": 12, "x": 0, "y": 42 },
+      "options": {
+        "showTime": true,
+        "showLabels": false,
+        "showCommonLabels": false,
+        "wrapLogMessage": true,
+        "prettifyLogMessage": false,
+        "enableLogDetails": true,
+        "dedupStrategy": "none",
+        "sortOrder": "Ascending"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "loki", "uid": "${loki}" },
+          "expr": "{job=\"journal\", host=~\"$server\", unit=~\"$unit\"}"
+        }
+      ]
+    },
+    {
+      "type": "logs",
+      "id": 18,
+      "title": "에러 로그 (본문 키워드)",
+      "description": "본문에 error/fatal/exception/panic/fail 이 있는 줄만 추립니다. syslog 심각도(priority) 기준을 쓰지 않는 이유: 이 서버의 앱들은 진짜 에러도 info(6) 레벨로 찍습니다(2026-08-31 실측 — 24시간 로그의 99%가 priority 6). 오탐 단어가 생기면 정규식에서 빼면 됩니다.",
+      "datasource": { "type": "loki", "uid": "${loki}" },
+      "gridPos": { "h": 10, "w": 12, "x": 12, "y": 42 },
+      "options": {
+        "showTime": true,
+        "showLabels": false,
+        "showCommonLabels": false,
+        "wrapLogMessage": true,
+        "prettifyLogMessage": false,
+        "enableLogDetails": true,
+        "dedupStrategy": "none",
+        "sortOrder": "Ascending"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "loki", "uid": "${loki}" },
+          "expr": "{job=\"journal\", host=~\"$server\", unit=~\"$unit\"} |~ \"(?i)(error|fatal|exception|panic|fail)\""
+        }
+      ]
+    }
+  ]
+}

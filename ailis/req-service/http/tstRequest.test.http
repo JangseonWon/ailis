@@ -1,0 +1,217 @@
+### 관리자 Login 요청
+POST {{api-service}}/api/auth/adminLogin
+Content-Type: application/json
+Accept: application/json
+
+{
+  "adminId": "TEST001",
+  "passwd": "test1234"
+}
+
+> {%
+    client.global.set("accessToken", response.headers.valuesOf("Set-Cookie")
+        .find(function(cookie) { return (cookie.split(";")[0].split("=")[0] === "accessToken"); } ).split(";")[0].split("=")[1]
+    );
+    client.global.set("refreshToken", response.headers.valuesOf("Set-Cookie")
+        .find(cookie => cookie.split(";")[0].split("=")[0] === "refreshToken").split(";")[0].split("=")[1]
+    );
+    client.log("global 쿠키: accessToken="+client.global.get("accessToken") + "\n          refreshToken="+ client.global.get("refreshToken"));
+%}
+
+### 수진자 조회 tst,ref 정보
+GET {{api-service}}/api/req/rbs/requests/2025-11-01/1715000
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+### 수진자 조회 tst정보
+GET {{api-service}}/api/req/rbs/requests/2025-11-10/1700137
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+### 검사 inner 조회
+GET {{tst-service}}/api/inner/bts/item?cds=S114,S115
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+### 참조 inner 조회
+GET {{tst-service}}/api/inner/bbs/tst-ref?cds=TA0090,TA0091,TA0092
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+### 검체코드 받아오기
+GET {{api-service}}/api/tst/bts/spcm?tstCd=A001
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+### 참조항목 받아오기
+GET {{api-service}}/api/tst/bts/ref-item?tstCd=N019
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+### 검사의뢰조회 리스트 inner (조회조건 의뢰일자,의뢰번호 list)
+POST {{req-service}}/api/inner/rbs/requests
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+[
+    {
+      "tstReqDt": "2025-11-01",
+      "tstReqNo": 1715000
+    },
+    {
+      "tstReqDt": "2025-11-01",
+      "tstReqNo": 1715001
+    },
+    {
+      "tstReqDt": "2025-11-01",
+      "tstReqNo": 1715002
+    },
+    {
+      "tstReqDt": "2025-11-01",
+      "tstReqNo": 1715003
+    }
+  ]
+
+### 검사의뢰 등록 (신규) - TstItems 자동 검체 생성 테스트
+POST {{api-service}}/api/req/rbs/requests/save
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+{
+  "custCd": "A000000",
+  "directAcctCd": "A000000",
+  "tstReqDt": "2025-12-30",
+  "tstReqNo": 9999001,
+  "tstReqDivCd": "RQDV_NR",
+  "patNm": "테스트환자",
+  "patRrn1": "900101",
+  "patGenderCd": "M",
+  "patBday": "1990-01-01",
+  "patAge": 35,
+  "patEmail": "test@example.com",
+  "reportLanCd": "LG_KO",
+  "reqRegYn": false,
+  "agmtRegYn": false,
+  "spcmTakeDt": "2025-12-22",
+  "spcmCnt": 2,
+  "tstItems": [
+    {
+      "tstCd": "S114",
+      "spcmCd": "02"
+    },
+    {
+      "tstCd": "S115",
+      "spcmCd": "02"
+    },
+    {
+      "tstCd": "S116",
+      "spcmCd": "03"
+    }
+  ],
+  "refItems": [
+    {
+      "refCd": "TA0090",
+      "refCont": "참조값1"
+    }
+  ]
+}
+
+### 검사의뢰 업데이트 - spcmCd 변경 테스트 (S114의 spcmCd를 02 -> 04로 변경)
+POST {{api-service}}/api/req/rbs/requests/save
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+{
+  "custCd": "A000000",
+  "directAcctCd": "A000000",
+  "tstReqDt": "2025-12-22",
+  "tstReqNo": 9999001,
+  "tstReqDivCd": "RQDV_NR",
+  "patNm": "테스트환자_수정",
+  "patRrn1": "900101",
+  "patGenderCd": "M",
+  "patBday": "1990-01-01",
+  "patAge": 35,
+  "patEmail": "test@example.com",
+  "reportLanCd": "KO",
+  "reqRegYn": false,
+  "agmtRegYn": false,
+  "spcmTakeDt": "2025-12-22",
+  "spcmCnt": 3,
+  "tstItems": [
+    {
+      "tstCd": "S114",
+      "spcmCd": "04"
+    },
+    {
+      "tstCd": "S115",
+      "spcmCd": "02"
+    },
+    {
+      "tstCd": "S116",
+      "spcmCd": "03"
+    }
+  ],
+  "refItems": [
+    {
+      "refCd": "TA0090",
+      "refCont": "참조값1_수정"
+    }
+  ]
+}
+
+### 검사의뢰 조회 - 위에서 등록/수정한 데이터 확인
+GET {{api-service}}/api/req/rbs/requests/2026-01-12/9999901
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+
+### 검사의뢰 삭제
+DELETE {{api-service}}/api/req/rbs/requests
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+[
+  {
+    "tstReqDt": "2025-12-30",
+    "tstReqNo": 9999001
+  }
+]
+
+### 참조항목 조회
+GET {{api-service}}/api/req/rbs/requests/2025-12-22/9999001/ref-items
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+### 참조항목 추가/수정 (RefItems only - Patient 수정 없이)
+POST {{api-service}}/api/req/rbs/requests/2026-01-12/9999901/ref-items
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+{
+  "refItems": [
+    {
+      "refCd": "TA0027",
+      "refCont": "지놈헬스 여성암 수정_수정"
+    },
+    {
+      "refCd": "TA0091",
+      "refCont": "참조값2_새로추가"
+    }
+  ],
+  "hstCd": "HST_M",
+  "hstMemo": "참조정보만 수정"
+}

@@ -1,0 +1,36 @@
+### ===================================================
+### Labs 결과 재전송 테스트 (2026-08-06 테스트 의뢰 5건)
+### atch_grup_id 순환 교체 후 resend 확인용
+### ===================================================
+
+@limsApiKey = QkVBQkFBNjUtNjFGRC00RUFDLTgxRTktODA2Qzc5MjAxMjM2
+
+###
+### 1. 202608061715000 / ON198
+POST {{baseUrl}}/api/lims/reports/202608061715000/ON198/resend
+Authorization: Bearer {{limsApiKey}}
+
+###
+### 2. 202608061715001 / N006
+POST {{baseUrl}}/api/lims/reports/202608061715001/N006/resend
+Authorization: Bearer {{limsApiKey}}
+
+###
+### 3. 202608061715002 / N078
+POST {{baseUrl}}/api/lims/reports/202608061715002/N078/resend
+Authorization: Bearer {{limsApiKey}}
+
+###
+### 4. 202608061715003 / N203
+POST {{baseUrl}}/api/lims/reports/202608061715003/N203/resend
+Authorization: Bearer {{limsApiKey}}
+
+###
+### 5. 202608061715004 / S099
+POST {{baseUrl}}/api/lims/reports/202608061715004/S099/resend
+Authorization: Bearer {{limsApiKey}}
+
+###
+### 6. 202608061715005 / N150
+POST {{baseUrl}}/api/lims/reports/202608061715005/N150/resend
+Authorization: Bearer {{limsApiKey}}

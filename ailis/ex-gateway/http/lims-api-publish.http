@@ -1,0 +1,61 @@
+### LIMS 결과 통합 발행 API 테스트
+### PDF + 결과텍스트를 한번에 전송 → 이미지 변환 + 파일 업로드 + report 저장
+
+### 변수 설정
+@tstReqDtNo = 202607237200011
+@tstCd = OT036
+@limsApiKey = QkVBQkFBNjUtNjFGRC00RUFDLTgxRTktODA2Qzc5MjAxMjM2
+
+###
+### 0. 현재 상태 조회
+GET {{baseUrl}}/api/lims/items/{{tstReqDtNo}}/{{tstCd}}/status
+    Authorization: Bearer {{limsApiKey}}
+
+###
+### 1. 통합 발행 (PDF + 결과텍스트)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/publish
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=PublishBoundary
+
+--PublishBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050.pdf"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050.pdf
+--PublishBoundary
+Content-Disposition: form-data; name="command"
+Content-Type: application/json
+
+{"rstShort":"테스트 단문 결과","rstTxt":"테스트 장문 결과 텍스트","subResults":[{"tstSubCd":"OT036010","tstRst":"양성"}]}
+--PublishBoundary--
+
+###
+### 2. 통합 발행 (PDF + 결과텍스트, subResults 없이)
+POST {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}/publish
+Authorization: Bearer {{limsApiKey}}
+Content-Type: multipart/form-data; boundary=PublishBoundary
+
+--PublishBoundary
+Content-Disposition: form-data; name="file"; filename="20260210_1715050.pdf"
+
+< C:/Users/gcgn/Desktop/jswon_gegenome/jswonGenomeEtc/sample_result/20260210_1715050.pdf
+--PublishBoundary
+Content-Disposition: form-data; name="command"
+Content-Type: application/json
+
+{"rstShort":"테스트 단문","rstTxt":"테스트 장문"}
+--PublishBoundary--
+
+###
+### 3. 결과 조회 (발행 후 확인용 — RQST_F 상태에서만 가능)
+GET {{baseUrl}}/api/lims/reports/{{tstReqDtNo}}/{{tstCd}}
+Authorization: Bearer {{limsApiKey}}
+
+###
+### 4. 상태 변경 (RQST_F) — 발행 성공 후 호출
+PATCH {{baseUrl}}/api/lims/items/{{tstReqDtNo}}/{{tstCd}}/status
+Authorization: Bearer {{limsApiKey}}
+Content-Type: application/json
+
+{
+  "statusCd": "RQST_F"
+}

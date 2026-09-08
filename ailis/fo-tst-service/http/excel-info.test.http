@@ -1,0 +1,69 @@
+### 사용자 Login 요청
+POST {{api-service}}/api/auth/login
+Content-Type: application/json
+Accept: application/json
+
+{
+  "userId": "111999",
+  "passwd": "test1234"
+}
+
+> {%
+    client.global.set("accessToken", response.headers.valuesOf("Set-Cookie")
+        .find(function(cookie) { return (cookie.split(";")[0].split("=")[0] === "accessToken"); } ).split(";")[0].split("=")[1]
+    );
+    client.global.set("refreshToken", response.headers.valuesOf("Set-Cookie")
+        .find(cookie => cookie.split(";")[0].split("=")[0] === "refreshToken").split(";")[0].split("=")[1]
+    );
+    client.log("global 쿠키: accessToken="+client.global.get("accessToken") + "\n          refreshToken="+ client.global.get("refreshToken"));
+%}
+
+
+### 엑셀정보 관리 목록 조회 (전체)
+GET {{api-service}}/api/tst/req/rbs/excel-info?page=0&size=15
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+
+### 엑셀정보 관리 목록 조회 (고객코드 필터)
+GET {{api-service}}/api/tst/req/rbs/excel-info?custCd=CUST001&page=0&size=15
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+
+### 엑셀정보 관리 목록 조회 (키워드 검색)
+GET {{api-service}}/api/tst/req/rbs/excel-info?keyword=검체&page=0&size=15
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+
+### 엑셀 파일 업로드 및 파싱 처리
+POST {{api-service}}/api/tst/req/rbs/excel-info/process-upload
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+{
+  "custCd": "CUST001",
+  "atchFileGrupId": "FILE_GROUP_001"
+}
+
+
+### 엑셀 정보 및 파일 삭제
+POST {{api-service}}/api/tst/req/rbs/excel-info/delete
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+{
+  "excelInfoIds": ["EXCEL_INFO_ID_001", "EXCEL_INFO_ID_002"]
+}
+
+
+### 업로드된 엑셀 파일 다운로드
+GET {{api-service}}/api/tst/req/rbs/excel-info/download/EXCEL_INFO_ID_001
+Accept: application/octet-stream
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}

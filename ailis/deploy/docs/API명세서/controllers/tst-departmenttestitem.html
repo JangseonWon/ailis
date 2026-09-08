@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>DepartmentTestItemController · Backend API 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; --accent-soft:#e6f3f2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; --accent-soft:#16302d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 6px; font-size:1.5rem; }
+.route { font-family:ui-monospace,Consolas,monospace; font-size:0.95rem; color:var(--accent); margin-bottom:18px; }
+.badge { font-size:0.7rem; background:var(--accent-soft); color:var(--accent); padding:1px 6px; border-radius:4px; margin-left:8px; vertical-align:middle; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; margin:6px 0 0; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:4px; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+.m { display:inline-block; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:4px; color:#fff; margin-right:8px; vertical-align:middle; }
+.m-get{background:#2f855a} .m-post{background:#2b6cb0} .m-put{background:#b7791f} .m-delete{background:#c53030} .m-patch{background:#0f6e6e}
+.path{font-family:ui-monospace,Consolas,monospace; font-size:0.92rem; vertical-align:middle;}
+.opname{float:right; color:var(--muted); font-size:0.8rem;}
+.req{color:#c53030; font-weight:600;}
+.opt{color:var(--muted);}
+.sub{margin:14px 0 4px;font-weight:600;font-size:0.82rem;color:var(--muted);}
+.note{font-size:0.82rem; color:var(--muted); margin-top:6px;}
+.grp{margin:28px 0 8px;font-size:0.78rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">API 목록</a> <span class="sep">›</span> tst-service <span class="sep">›</span> <span>DepartmentTestItemController</span></div>
+  <h1>DepartmentTestItemController <span class="note" style="display:inline">(@Tag: "Department Test Item")</span></h1>
+  <div class="route">부서별 검사 항목 관리 API — 클래스 레벨 @RequestMapping 없음, 메서드별 전체 경로 지정</div>
+
+  <p class="grp">부서분류그룹 (DepartmentGroup) — /api/bbs/dept-group</p>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/bbs/dept-group</span><span class="opname">registerGroup</span></div>
+    <p class="desc">검사 기준정보 부서분류그룹 등록</p>
+    <p class="sub">Request Body — DepartmentGroupRegisterRequest</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>deptCd / tstCateCd / tstCateNm / updateAuthCd</td><td>String</td><td class="req">필수</td><td>부서코드/검사분류코드·명/수정권한코드</td></tr>
+      <tr><td>dupAllowYn</td><td>Boolean</td><td class="req">필수</td><td>중복 허용 여부</td></tr>
+      <tr><td>sortOrder</td><td>Int</td><td class="req">필수</td><td>정렬 순서</td></tr>
+    </table>
+    <p class="sub">Response — DepartmentGroupResponse (등록 필드 + deptGroupId, creator, createDtime, updater, updateDtime)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bbs/dept-group/{deptGroupId}</span><span class="opname">getGroup</span></div>
+    <p class="desc">검사 기준정보 부서분류그룹 조회</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>deptGroupId</td><td>String</td><td class="req">필수</td><td>부서분류그룹 ID</td></tr></table>
+    <p class="sub">Response — DepartmentGroupResponse</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-put">PUT</span><span class="path">/api/bbs/dept-group/{deptGroupId}</span><span class="opname">updateGroup</span></div>
+    <p class="desc">검사 기준정보 부서분류그룹 수정</p>
+    <p class="sub">Path Parameters / Request Body — DepartmentGroupUpdateRequest (등록과 동일 필드)</p>
+    <p class="sub">Response — DepartmentGroupResponse</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-delete">DELETE</span><span class="path">/api/bbs/dept-group/{deptGroupId}</span><span class="opname">deleteGroup</span></div>
+    <p class="desc">검사 기준정보 부서분류그룹 삭제</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>deptGroupId</td><td>String</td><td class="req">필수</td><td>부서분류그룹 ID</td></tr></table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bbs/dept-group</span><span class="opname">getAllGroups</span></div>
+    <p class="desc">검사 기준정보 부서분류그룹 목록</p>
+    <p class="sub">Query Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>deptCd</td><td>String</td><td class="req">필수</td><td>부서 코드</td></tr></table>
+    <p class="sub">Response — Flow&lt;DepartmentGroupResponse&gt;</p>
+  </div>
+
+  <p class="grp">부서분류그룹항목 (DepartmentGroupItem) — /api/bbs/dept-group-item</p>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/bbs/dept-group-item</span><span class="opname">registerGroupItem</span></div>
+    <p class="desc">검사 기준정보 부서분류그룹항목 등록</p>
+    <p class="sub">Request Body — DepartmentGroupItemRegisterRequest</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>deptCd / tstCateCd / tstCateItemCd / tstCateItemNm</td><td>String</td><td class="req">필수</td><td>부서/검사분류/그룹항목 코드·명</td></tr>
+      <tr><td>sortOrder</td><td>Int</td><td class="req">필수</td><td>정렬 순서</td></tr>
+    </table>
+    <p class="sub">Response — DepartmentGroupItemResponse (등록 필드 + deptGrpItmId, creator, createDtime, updater, updateDtime)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bbs/dept-group-item/{deptGrpItmId}</span><span class="opname">getGroupItem</span></div>
+    <p class="desc">검사 기준정보 부서분류그룹항목 조회</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>deptGrpItmId</td><td>String</td><td class="req">필수</td><td>부서분류그룹항목 ID</td></tr></table>
+    <p class="sub">Response — DepartmentGroupItemResponse</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-put">PUT</span><span class="path">/api/bbs/dept-group-item/{deptGrpItmId}</span><span class="opname">updateGroupItem</span></div>
+    <p class="desc">검사 기준정보 부서분류그룹항목 수정</p>
+    <p class="sub">Path Parameters / Request Body — DepartmentGroupItemUpdateRequest (등록과 동일 필드)</p>
+    <p class="sub">Response — DepartmentGroupItemResponse</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-delete">DELETE</span><span class="path">/api/bbs/dept-group-item/{deptGrpItmId}</span><span class="opname">deleteGroupItem</span></div>
+    <p class="desc">검사 기준정보 부서분류그룹항목 삭제</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>deptGrpItmId</td><td>String</td><td class="req">필수</td><td>부서분류그룹항목 ID</td></tr></table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bbs/dept-group-item</span><span class="opname">getGroupItems</span></div>
+    <p class="desc">검사 기준정보 부서분류그룹항목 목록</p>
+    <p class="sub">Query Parameters — DepartmentGroupItemSearchParam</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>deptCd / tstCateCd</td><td>String</td><td class="req">필수</td><td>부서/검사분류 코드</td></tr></table>
+    <p class="sub">Response — Flow&lt;DepartmentGroupItemWithCount&gt; (deptGrpItmId, deptCd, tstCateItemCd, tstCateItemNm, sortOrder, testCount, tstCateCd)</p>
+  </div>
+
+  <p class="grp">부서검사종목 (DepartmentGroupItemTest) — /api/bts/dept-group-item-tst</p>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/bts/dept-group-item-tst</span><span class="opname">registerGroupItemTest</span></div>
+    <p class="desc">검사 기준정보 부서검사종목 등록</p>
+    <p class="sub">Request Body — DepartmentGroupItemTestRegisterRequest</p>
+    <table><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>deptCd / tstCateCd / tstCateItemCd / tstCd</td><td>String</td><td class="req">필수</td><td>부서/검사분류/그룹항목/검사 코드</td></tr></table>
+    <p class="sub">Response — DepartmentGroupItemTestResponse (deptGrpItmTstId, 등록필드, creator, createDtime, tstNm?)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-delete">DELETE</span><span class="path">/api/bts/dept-group-item-tst/{deptGrpItmTstId}</span><span class="opname">deleteGroupItemTest</span></div>
+    <p class="desc">검사 기준정보 부서검사종목 삭제</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>deptGrpItmTstId</td><td>String</td><td class="req">필수</td><td>부서검사종목 ID</td></tr></table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bts/dept-group-item-tst</span><span class="opname">getGroupItemTestsByDept</span></div>
+    <p class="desc">검사 기준정보 부서검사종목 목록</p>
+    <p class="sub">Query Parameters — DepartmentGroupItemTestSearchParam</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>deptCd / tstCateCd / tstCateItmCd</td><td>String</td><td class="req">필수</td><td>부서/검사분류/그룹항목 코드</td></tr></table>
+    <p class="sub">Response — Flow&lt;DepartmentGroupItemTestResponse&gt;</p>
+  </div>
+
+  <p class="grp">부서검사종목 (DepartmentTestItem) — /api/bbs/dept-tst-item</p>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/bbs/dept-tst-item</span><span class="opname">registerTestItem</span></div>
+    <p class="desc">검사 기준정보 부서검사종목 등록</p>
+    <p class="sub">Request Body — DepartmentTestItemRegisterRequest</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>deptCd / tstCd</td><td>String</td><td class="req">필수</td><td>부서코드/검사코드</td></tr>
+      <tr><td>danDivCd</td><td>String</td><td class="opt">선택 (기본 "D")</td><td>단복수 구분코드</td></tr>
+      <tr><td>tstDayweek</td><td>String</td><td class="opt">선택 (기본 "YYYYYNN")</td><td>검사 요일 (월~일 7자리)</td></tr>
+      <tr><td>tstTatday</td><td>Int</td><td class="req">필수</td><td>검사소요일</td></tr>
+      <tr><td>deptTstDesc</td><td>String?</td><td class="opt">선택</td><td>부서검사 설명</td></tr>
+    </table>
+    <p class="sub">Response — DepartmentTestItemResponse (등록필드 + deptTstItemId, creator, createDtime, updater, updateDtime)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-put">PUT</span><span class="path">/api/bbs/dept-tst-item/{deptTstItemId}</span><span class="opname">updateTestItem</span></div>
+    <p class="desc">검사 기준정보 부서검사종목 수정</p>
+    <p class="sub">Path Parameters / Request Body — DepartmentTestItemUpdateRequest (등록과 동일 필드, danDivCd·tstDayweek 기본값 없이 필수)</p>
+    <p class="sub">Response — DepartmentTestItemResponse</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-delete">DELETE</span><span class="path">/api/bbs/dept-tst-item/{deptTstItemId}</span><span class="opname">deleteTestItem</span></div>
+    <p class="desc">검사 기준정보 부서검사종목 삭제</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>deptTstItemId</td><td>String</td><td class="req">필수</td><td>부서검사종목 ID</td></tr></table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bbs/dept-tst-item</span><span class="opname">getTestItemsByDept</span></div>
+    <p class="desc">검사 기준정보 부서검사종목 목록</p>
+    <p class="sub">Query Parameters — DepartmentTestItemSearchParam</p>
+    <table>
+      <tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>deptCd</td><td>String</td><td class="req">필수</td><td>부서 코드</td></tr>
+      <tr><td>tstLargeCateCd / tstMediumCateCd / tstCateCd / tstCateItemCd</td><td>String?</td><td class="opt">선택</td><td>검사 대/중분류, 그룹, 그룹항목 코드</td></tr>
+    </table>
+    <p class="sub">Response — Flow&lt;DeptTestItemCategoryResponse&gt;</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>tstLargeCateCd / tstMediumCateCd / cateNm</td><td>String</td><td>검사 대/중분류 코드/명</td></tr>
+      <tr><td>deptTstItemId / deptCd / tstCd / tstNm</td><td>String</td><td>부서검사종목 ID/부서코드/검사코드/검사명</td></tr>
+      <tr><td>danDivCd / tstDayweek</td><td>String</td><td>단복수구분/검사요일</td></tr>
+      <tr><td>tstTatday</td><td>Int</td><td>검사소요일</td></tr>
+      <tr><td>deptTstDesc</td><td>String?</td><td>부서검사 설명</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bbs/item</span><span class="opname">getItems</span></div>
+    <p class="desc">검사 검사종목 목록 (미지정) — 부서에 아직 배정되지 않은 검사종목 조회</p>
+    <p class="sub">Query Parameters — UnspecifiedDepartmentTestItemSearchParam</p>
+    <table>
+      <tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>deptCd</td><td>String</td><td class="req">필수</td><td>부서 코드</td></tr>
+      <tr><td>tstLargeCateCd / tstMediumCateCd</td><td>String?</td><td class="opt">선택</td><td>검사 대/중분류</td></tr>
+      <tr><td>useYn</td><td>Boolean?</td><td class="opt">선택</td><td>사용 여부</td></tr>
+    </table>
+    <p class="sub">Response — Flow&lt;TestItemResponse&gt; (필드는 <a href="tst-testitem.html">TestItemController</a> 참고)</p>
+  </div>
+</div>
+</body>
+</html>

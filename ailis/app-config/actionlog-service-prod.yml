@@ -1,0 +1,21 @@
+spring:
+  kafka:
+    consumer:
+      bootstrap-servers: ${KAFKA_ENDPOINT}
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      # data-coll(ailis-prod.datacoll)과 같은 토픽을 다른 group-id로 구독한다.
+      group-id: "ailis-prod.actionlog"
+      # 신규 group-id라 커밋된 offset이 없다. earliest로 두면 토픽에 남아있는 과거 이벤트를
+      # 전부 재색인하게 되는데, 그 이력은 이미 RDB(csy_action_log)에 있으므로 latest로 시작한다.
+      auto-offset-reset: latest
+      properties:
+        # event-lib의 ConsumerTemplate(파싱 직후 즉시 ack)은 쓰지 않으므로 enabled 플래그를 켜지 않는다.
+        # ack 시점을 직접 제어하는 KafkaConsumerConfig가 이 topics 값을 읽어 KafkaReceiver를 만든다.
+        topics: "ailis-prod.event"
+
+elasticsearch:
+  endpoint: ${ES_ENDPOINT}
+  # ILM 정책(보관 60일) + 인덱스 템플릿 + 부트스트랩 인덱스 생성 완료(2026-08-05).
+  write-alias: ${ES_WRITE_ALIAS:action-log-prod-write}
+  search-index: ${ES_SEARCH_INDEX:action-log-prod-*}

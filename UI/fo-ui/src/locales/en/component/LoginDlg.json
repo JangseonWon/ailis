@@ -1,0 +1,14 @@
+{
+  "title": "Login",
+  "userId": "User ID",
+  "userIdPlaceholder": "Please enter your user ID",
+  "password": "Password",
+  "passwordPlaceholder": "Please enter your password",
+  "userIdRequired": "Please enter your user ID",
+  "passwordRequired": "Please enter your password",
+  "saveId": "Remember ID",
+  "loginBtn": "Login",
+  "loginFail": "Login Failed",
+  "error": "Error",
+  "loginError": "An error occurred during login."
+}

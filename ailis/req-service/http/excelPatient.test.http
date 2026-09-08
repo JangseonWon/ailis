@@ -1,0 +1,117 @@
+### 관리자 Login 요청
+POST {{api-service}}/api/auth/adminLogin
+Content-Type: application/json
+Accept: application/json
+
+{
+  "adminId": "TEST001",
+  "passwd": "test1234"
+}
+
+> {%
+    client.global.set("accessToken", response.headers.valuesOf("Set-Cookie")
+        .find(function(cookie) { return (cookie.split(";")[0].split("=")[0] === "accessToken"); } ).split(";")[0].split("=")[1]
+    );
+    client.global.set("refreshToken", response.headers.valuesOf("Set-Cookie")
+        .find(cookie => cookie.split(";")[0].split("=")[0] === "refreshToken").split(";")[0].split("=")[1]
+    );
+    client.log("global 쿠키: accessToken="+client.global.get("accessToken") + "\n          refreshToken="+ client.global.get("refreshToken"));
+%}
+
+### 엑셀 의뢰 등록 테스트 start
+
+### 1. 엑셀 행 일괄 저장 (batch)
+POST {{api-service}}/api/req/rup/excel-req-info/batch
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+{
+  "uploadFileInfoId": "test-upload-file-001",
+  "rows": [
+    {
+      "tstReqDt": "2026-01-13",
+      "rowNo": 1,
+      "payload": "{\"custCd\":\"L002586\",\"patNm\":\"홍길동\",\"hospChartNo\":\"20260113001\",\"patGenderCd\":\"GD_M\",\"patRrn1\":\"900101\",\"patAge\":34,\"mediSbjtNm\":\"내과\",\"drNm\":\"김의사\",\"sikRoom\":\"301호\",\"memo\":\"검사 메모\",\"tstReqDt\":\"2026-01-13\",\"refItems\":[{\"refCd\":\"TA0001\",\"refCont\":\"72\"}],\"tstItems\":[{\"tstCd\":\"S114\",\"spcmCd\":\"02\"},{\"tstCd\":\"S115\",\"spcmCd\":\"02\"}]}"
+    },
+    {
+      "tstReqDt": "2026-01-13",
+      "rowNo": 2,
+      "payload": "{\"custCd\":\"L002586\",\"patNm\":\"이순신\",\"hospChartNo\":\"20260113002\",\"patGenderCd\":\"GD_M\",\"patRrn1\":\"850505\",\"patAge\":39,\"mediSbjtNm\":\"외과\",\"drNm\":\"박의사\",\"sikRoom\":\"302호\",\"memo\":\"\",\"tstReqDt\":\"2026-01-13\",\"refItems\":[],\"tstItems\":[{\"tstCd\":\"S116\",\"spcmCd\":\"01\"}]}"
+    }
+  ]
+}
+
+> {%
+    client.global.set("excelReqInfoId1", response.body[0].excelReqInfoId);
+    client.global.set("excelReqInfoId2", response.body[1].excelReqInfoId);
+    client.log("저장된 excelReqInfoId1: " + client.global.get("excelReqInfoId1"));
+    client.log("저장된 excelReqInfoId2: " + client.global.get("excelReqInfoId2"));
+%}
+
+### 2. 파일 ID로 엑셀 행 조회
+GET {{api-service}}/api/req/rup/excel-req-info/file/test-upload-file-001
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+### 3. 엑셀 행 수정 (PATCH)
+PATCH {{api-service}}/api/req/rup/excel-req-info/{{excelReqInfoId1}}
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+{
+  "uploadFileInfoId": "test-upload-file-001",
+  "tstReqDt": "2026-01-13",
+  "rowNo": 1,
+  "procStatCd": "RQEX_VALID_OK",
+  "errMsg": null,
+  "tstReqNo": null,
+  "payload": "{\"custCd\":\"L002586\",\"patNm\":\"홍길동(수정)\",\"hospChartNo\":\"20260113001\",\"patGenderCd\":\"GD_M\",\"patRrn1\":\"900101\",\"patAge\":34,\"mediSbjtNm\":\"내과\",\"drNm\":\"김의사\",\"sikRoom\":\"301호\",\"memo\":\"수정된 메모\",\"tstReqDt\":\"2026-01-13\",\"refItems\":[{\"refCd\":\"TA0001\",\"refCont\":\"72\"}],\"tstItems\":[{\"tstCd\":\"S114\",\"spcmCd\":\"02\"},{\"tstCd\":\"S115\",\"spcmCd\":\"02\"}]}"
+}
+
+### 4. 엑셀 행 최종 전송 (submit) - rbs_patient 등록
+POST {{api-service}}/api/req/rup/excel-req-info/submit
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+{
+  "excelReqInfoIds": [
+    "{{excelReqInfoId1}}",
+    "{{excelReqInfoId2}}"
+  ]
+}
+
+### 5. 엑셀 의뢰 정보 페이징 목록 조회
+GET {{api-service}}/api/req/rup/excel-req-info?page=0&size=15
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+### 6. 엑셀 행 삭제
+DELETE {{api-service}}/api/req/rup/excel-req-info/{{excelReqInfoId2}}
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+### 엑셀 의뢰 등록 테스트 end
+
+### 참고: 고객 정보 조회 (custCd 확인용)
+GET {{sales-service}}/api/inner/custs?custCds=L002586
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+### 참고: 등록된 실제 의뢰 확인 (rbs_patient)
+GET {{api-service}}/api/req/rbs/patients?startTstReqDt=2026-01-13&endTstReqDt=2026-01-13
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+### 고객의 엑셀 필드 정보 조회 (GET /api/inner/custs/by-cust-cd/{custCd}/excel-fields)
+GET {{api-service}}/api/inner/custs/by-cust-cd/A000000/excel-fields
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>LabRegTest → rbs_tst_item · 데이터 전환 매핑 정의서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f8fafc; --panel:#fff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0; --accent:#2563eb; --accent-soft:#eff6ff; }
+* { box-sizing: border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font-family:'Pretendard Variable',-apple-system,'Segoe UI','Malgun Gothic',sans-serif; line-height:1.6; font-size:14px; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 18px; font-size:1.4rem; font-weight:800; letter-spacing:-0.3px; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 12px; font-size:0.95rem; font-weight:700; display:flex; align-items:center; gap:6px; }
+.card h2::before { content:''; width:3px; height:13px; background:var(--accent); border-radius:2px; }
+.desc { color:var(--muted); font-size:0.88rem; line-height:1.7; }
+table { width:100%; border-collapse:separate; border-spacing:0; font-size:0.85rem; border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+th, td { text-align:left; padding:8px 12px; border-bottom:1px solid var(--border); }
+th { background:#f1f5f9; color:var(--muted); font-weight:700; font-size:0.8rem; white-space:nowrap; }
+tbody tr:last-child td { border-bottom:none; }
+tbody tr:nth-child(even) td { background:#f8fafc; }
+td:not(:last-child), th:not(:last-child) { border-right:1px solid var(--border); }
+code { font-family:'JetBrains Mono',Consolas,monospace; font-size:0.8rem; background:#f1f5f9; padding:1px 5px; border-radius:3px; border:1px solid var(--border); }
+.info-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px; margin-bottom:16px; }
+.info-item { padding:12px 14px; background:var(--bg); border-radius:6px; border-left:3px solid var(--accent); }
+.info-item .label { font-size:10px; color:var(--muted); text-transform:uppercase; font-weight:700; letter-spacing:0.8px; margin-bottom:2px; }
+.info-item .value { font-size:13px; font-weight:500; }
+.warn-list { list-style:none; padding:0; }
+.warn-list li { padding:7px 12px; border-left:3px solid #d97706; background:#fffbeb; margin-bottom:4px; border-radius:0 6px 6px 0; font-size:0.84rem; }
+.warn-list li strong { color:#d97706; }
+.badge { display:inline-block; padding:2px 8px; border-radius:4px; font-size:0.75rem; font-weight:700; }
+.badge-warn { background:#fef3c7; color:#d97706; }
+.badge-info { background:var(--accent-soft); color:var(--accent); }
+@media print { body { background:white; } .card { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">전환 매핑 목록</a> › <span>의뢰 관련</span> › <span>LabRegTest → rbs_tst_item</span></div>
+  <h1>LabRegTest → rbs_tst_item <span class="badge badge-warn">UPDATE ONLY</span></h1>
+
+  <div class="card">
+    <h2>개요</h2>
+    <div class="info-grid">
+      <div class="info-item"><div class="label">Sync Group</div><div class="value">MED_FOUND · OVERSEAS · EXTERNAL · MANUAL</div></div>
+      <div class="info-item"><div class="label">Baseline</div><div class="value">없음 (UPDATE only)</div></div>
+      <div class="info-item"><div class="label">MSSQL PK</div><div class="value">(LabRegDate, LabRegNo, OrderCode, TestCode)</div></div>
+      <div class="info-item"><div class="label">Target WHERE</div><div class="value">(tst_req_dt, tst_req_no, tst_cd)</div></div>
+    </div>
+    <p class="desc">
+      <code>LabRegTest</code>는 LIMS 처리 결과(TAT 일자, 검사 상태)만 <code>rbs_tst_item</code>에 업데이트합니다.
+      <strong>INSERT/UPSERT 없이 UPDATE만 수행</strong>하며, <code>LabRegOrder</code>가 <code>rbs_tst_item</code>의 주 데이터를 관리합니다.
+      Baseline 대신 운영 중 발생하는 CDC 이벤트를 실시간으로 처리합니다.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>컬럼 매핑 (UPDATE SET)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Source (MSSQL)</th>
+          <th>Target (PG)</th>
+          <th>변환</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>DueDate</code></td><td><code>lims_tat_dt</code></td><td>epochMillis → LocalDateTime → LocalDate</td></tr>
+        <tr><td><code>TestStateCode</code></td><td><code>tst_req_stat_cd</code></td><td>상태코드 매핑 (LabRegInfo와 동일 매핑 테이블 사용)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>WHERE 조건</h2>
+    <p class="desc" style="margin-bottom:10px;">UPDATE 및 DELETE 모두 동일한 WHERE 절을 사용합니다.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Source</th>
+          <th>Target WHERE 컬럼</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>LabRegDate</code></td><td><code>tst_req_dt</code></td></tr>
+        <tr><td><code>LabRegNo</code></td><td><code>tst_req_no</code></td></tr>
+        <tr><td><code>TestCode</code></td><td><code>tst_cd</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>DELETE 처리</h2>
+    <p class="desc">DELETE 이벤트 수신 시 <code>lims_tat_dt = null</code>로 SET하며, WHERE 조건은 동일합니다. 행 자체를 삭제하지 않습니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>특이사항</h2>
+    <ul class="warn-list">
+      <li><strong>INSERT 없음</strong> — LabRegOrder CDC 이벤트가 rbs_tst_item 행을 생성하므로 LabRegTest는 UPDATE만 수행</li>
+      <li><strong>LabRegOrder 데이터 보호</strong> — Baseline 없음; 기존 데이터에 대해 UPDATE만 적용</li>
+      <li><strong>DueDate</strong> — epochMillis 변환 실패 시 null 처리</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

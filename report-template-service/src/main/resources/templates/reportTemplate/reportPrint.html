@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="kr" xmlns:th="http://www.thymeleaf.org" style="min-height: 100%">
+<head>
+    <meta charset="UTF-8">
+    <script src="../js/prototype.js"></script>
+    <script th:inline="javascript">
+        window.onload = function () {
+            fn_pdf_Print();
+        }
+
+        function fn_pdf_Print() {
+            var objMultiData = new Object();
+            var arrParamList = new Array();
+            var ubformPath = "http://172.19.208.203:8080";
+            var reportData = [[${reportData}]];
+            //alert(reportData.reportType);
+            var keys = Object.keys(reportData);
+            var JSONOut = '{';
+            for (let i = 0; i < keys.length; i++) {
+                JSONOut = JSONOut + `"${keys[i]}":"${reportData[keys[i]]}",`;
+            }
+            JSONOut = JSONOut + '}';
+
+            var aJsonArray = new Array();
+            var ds_reportData = [];
+            if(reportData.reportType != "IK") {
+                var custCds =  reportData.custCd;
+                custCdArr = custCds.split("_");
+            } else {
+                custCdArr = ["11111"];
+            }
+
+            for(var i=0; i < custCdArr.length; i++ )
+            {
+                var aJsonC = new Object();
+                var aJsonT = new Object();
+                var aJsonP = new Object();
+                var _paramObj = {};
+                aJsonC.projectName = "gcgn_sales";
+                aJsonT.projectName = "gcgn_sales";
+                aJsonP.projectName = "gcgn_sales";
+                ds_reportData.information = reportData.information;
+                _paramObj.ds_reportData = ds_reportData;//encodeURIComponent(JSON.stringify(reportData));
+                if(reportData.reportType != "IK") {
+                    _paramObj.custCd = custCdArr[i];
+                    _paramObj.demandStartDt = reportData.demandStartDt;
+                    _paramObj.demandEndDt = reportData.demandEndDt;
+                    _paramObj.closingCd = reportData.closingCd;
+                    _paramObj.tstReqDivCd = reportData.tstReqDivCd;
+                    _paramObj.crcyCd = reportData.crcyCd;
+                } else {_paramObj.estimateId = reportData.estimateId;}
+                aJsonC.parameter = _paramObj;
+                aJsonT.parameter = _paramObj;
+                aJsonP.parameter = _paramObj;
+                if(reportData.coverPrintYn == "y") {aJsonC.formName = "INVOICE_KO_COVER";aJsonArray.push(aJsonC);}
+                // 폼명
+                if(reportData.reportType == "IK") {aJsonT.formName = "INVOICE_KO";aJsonArray.push(aJsonT);}
+                else if(reportData.reportType == "IE") {aJsonT.formName = "INVOICE_ENG";aJsonArray.push(aJsonT);}
+                else if(reportData.reportType == "IS") {
+                    if(reportData.itemPrintYn == "y") {aJsonT.formName = "INVOICE_KO_SPECIFICATION_TST";aJsonArray.push(aJsonT);}
+                    if(reportData.patientPrintYn == "y") {aJsonP.formName = "INVOICE_KO_SPECIFICATION_PAT";aJsonArray.push(aJsonP);}
+                }
+            }
+            var _params = new Object();
+            var sJson = JSON.stringify(aJsonArray);
+            _params.METHOD_NAME = "exportServerSide";
+            _params.CALL = "VIEWER5";
+            _params.FILE_TYPE = "exec";
+            _params.EXPORT_RESULT_TYPE = "PRINT";         // (필수) return type
+            _params.UB_EXPORT_FILE_TYPE = "PDF";		 // (필수) 파일 확장자
+            _params.MULTI_FORM_TYPE = "M";             // (필수) 멀티여부
+            _params.UB_FORMLIST_INFO = sJson ;
+            //_params.UB_EXPORT_FILE_PATH = "D:/report/report/";
+            //_params.UB_EXPORT_FILE_NAME = "청구서";
+            //_params.UBIPRINT_UBF_USE_UI = "true";
+            //_params.CLIENT_VIEWER_MODE = "OFF";
+            ubformPath += "/MYSUIT/ubiform.do";
+
+            gfn_pdf_Print(_params, ubformPath);
+        }
+
+
+        function gfn_pdf_Print(_objFormData, _url ) {
+            /* !! application 과 MYSUIT 의 도메인이 다른경우 UBIFORM 서버에 크로스도메인 허용 설정해야함 */
+            for (var datasetValue in _objFormData.datasetList) {
+                _objFormData[datasetValue] = encodeURIComponent(_objFormData.datasetList[datasetValue]);
+            }
+
+            for (var paramValue in _objFormData.paramList) {
+                _objFormData[paramValue] = _objFormData.paramList[paramValue];
+            }
+
+            var form = document.createElement("form");
+            form.setAttribute("method", "post");
+            form.setAttribute("action", _url);
+
+            for (var i in _objFormData) {
+                if (_objFormData.hasOwnProperty(i)) {
+                    var param = document.createElement('input');
+                    param.type = 'hidden';
+                    param.name = i;
+                    param.value = encodeURIComponent( _objFormData[i] );
+                    form.appendChild(param);
+                }
+            }
+
+            document.body.appendChild(form);
+            form.setAttribute("target", "pdfIframe");
+            fn_makePrintTargetFrame("pdfIframe");
+
+            form.submit();
+
+            document.body.removeChild(form);
+        }
+
+        function fn_makePrintTargetFrame(_targetName) {
+            var iframe;
+
+            if(document.getElementById(_targetName) == null) {
+                iframe = document.createElement('iframe');
+                iframe.setAttribute('name', _targetName);
+                iframe.setAttribute('id', _targetName);
+                iframe.setAttribute('title', "PRINT_IFRAME");
+                iframe.style.width = '100%';;
+                iframe.style.minHeight = '870px';;
+                iframe.style.maxHeight = '100%';
+                //iframe.style.display = 'none';
+
+                document.body.appendChild(iframe);
+            } else {
+                iframe = document.getElementById(_targetName);
+            }
+
+            iframe.onload = function () {
+                //pdfOnload();
+                setTimeout(() => {iframe.contentWindow.focus();iframe.contentWindow.print();}, 2000);
+                //setTimeout(,3000);
+            }
+            return iframe;
+        }
+
+        function pdfOnload() {
+            var iframe = document.getElementById('pdfIframe');
+
+            //setTimeout(() => {iframe.focus();iframe.print();}, 1000);
+            //var win = getIframeWindow(iframe);
+            setTimeout(() => {iframe.contentWindow.focus();iframe.contentWindow.print();}, 1000);
+            //setTimeout(() => {var win = iframe.contentWindow || iframe.contentDocument.defaultView; win.print();}, 1000);
+        }
+
+        function getIframeWindow(iframe_object) {
+            var doc;
+            if (iframe_object.contentWindow) {return iframe_object.contentWindow;}
+            if (iframe_object.window) {return iframe_object.window;}
+            if (!doc && iframe_object.contentDocument) {doc = iframe_object.contentDocument;}
+            if (!doc && iframe_object.document) {doc = iframe_object.document;}
+            if (doc && doc.defaultView) {return doc.defaultView;}
+            if (doc && doc.parentWindow) {return doc.parentWindow;}
+            return undefined;
+        }
+    </SCRIPT>
+    <title>Report</title>
+</head>
+<body id="printBody" style="width:99%;min-height: 880px;max-height: 100%;">
+</body>
+</html>

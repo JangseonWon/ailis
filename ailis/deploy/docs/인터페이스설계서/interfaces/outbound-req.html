@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>req-service 연동 · 인터페이스 설계서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; --accent-soft:#e6f3f2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; --accent-soft:#16302d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 6px; font-size:1.5rem; }
+.route { font-family:ui-monospace,Consolas,monospace; font-size:0.95rem; color:var(--accent); margin-bottom:18px; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; margin:6px 0 0; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:4px; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+.m { display:inline-block; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:4px; color:#fff; margin-right:8px; vertical-align:middle; }
+.m-get{background:#2f855a} .m-post{background:#2b6cb0} .m-put{background:#b7791f} .m-delete{background:#c53030} .m-patch{background:#0f6e6e}
+.path{font-family:ui-monospace,Consolas,monospace; font-size:0.92rem; vertical-align:middle;}
+.opname{float:right; color:var(--muted); font-size:0.8rem;}
+.req{color:#c53030; font-weight:600;}
+.opt{color:var(--muted);}
+.sub{margin:14px 0 4px;font-weight:600;font-size:0.82rem;color:var(--muted);}
+.note{font-size:0.82rem; color:var(--muted); margin-top:6px;}
+.overview-table td { vertical-align:top; }
+.overview-table th { width:140px; }
+code { background:var(--accent-soft); padding:1px 5px; border-radius:3px; font-size:0.88rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">인터페이스 목록</a> <span class="sep">›</span> 아웃바운드 <span class="sep">›</span> <span>req-service 연동</span></div>
+  <h1>req-service 연동</h1>
+  <div class="route">ex-gateway → req-service · ~20개 엔드포인트</div>
+
+  <div class="card">
+    <h2>개요</h2>
+    <table class="overview-table">
+      <tr><th>연동 방향</th><td>아웃바운드 (ex-gateway → req-service)</td></tr>
+      <tr><th>연동 대상</th><td>req-service (의뢰/보고서/검사항목 관리 내부 서비스)</td></tr>
+      <tr><th>Base URL</th><td><code>uri.services[name=req-service].endPoint</code> (예: http://req-service:8080)</td></tr>
+      <tr><th>인증 방식</th><td>서비스 간 내부 통신 (인증 없음)</td></tr>
+      <tr><th>Service Client</th><td>ReqServiceClient (implements ReqServicePort)</td></tr>
+      <tr><th>타임아웃</th><td>연결 5s / 응답 20s / 읽기·쓰기 20s</td></tr>
+    </table>
+  </div>
+
+  <!-- ==================== 의뢰 API ==================== -->
+  <div class="card" style="background:transparent;border:none;padding:4px 0;">
+    <h2 style="font-size:1.1rem;">의뢰 (API Request)</h2>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/inner/rbs/api-requests</span><span class="opname">createRequest</span></div>
+    <p class="desc">의뢰 생성</p>
+    <p class="sub">Request — SaveExternalRequestWrapper &nbsp;/&nbsp; Response — ExternalRequestCommand</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/inner/rbs/api-requests/{custCd}/{labsServiceSerial}/{labsSampleSerial}</span><span class="opname">getRequest</span></div>
+    <p class="desc">의뢰 조회 — 404 시 null 반환</p>
+    <p class="sub">Response — InnerRequestCommand?</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/inner/rbs/api-requests/ex/{custCd}/{labsServiceSerial}/{labsSampleSerial}</span><span class="opname">getExternalRequest</span></div>
+    <p class="desc">외부 의뢰 정보 조회</p>
+    <p class="sub">Response — ExternalRequestCommand</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/inner/rbs/api-requests/search</span><span class="opname">searchRequests</span></div>
+    <p class="desc">의뢰 목록 검색</p>
+    <p class="sub">Request — InnerRequestSearchParam (날짜 범위, 필터) &nbsp;/&nbsp; Response — List&lt;InnerRequestCommand&gt;</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-patch">PATCH</span><span class="path">/api/inner/rbs/api-requests</span><span class="opname">updateRequest</span></div>
+    <p class="desc">의뢰 수정</p>
+    <p class="sub">Request — SaveExternalRequestWrapper &nbsp;/&nbsp; Response — ExternalRequestCommand</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-delete">DELETE</span><span class="path">/api/inner/rbs/api-requests/{custCd}/{custTstCd}/{custTstReqNo}</span><span class="opname">deleteRequest</span></div>
+    <p class="desc">의뢰 삭제</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/inner/rbs/api-requests/{tstReqDtNo}/{tstCd}/cust-req-no</span><span class="opname">getCustReqNo</span></div>
+    <p class="desc">고객 의뢰번호 조회</p>
+    <p class="sub">Response — CustTstReqNoInnerResponse</p>
+  </div>
+
+  <!-- ==================== 검사항목 상태 API ==================== -->
+  <div class="card" style="background:transparent;border:none;padding:16px 0 4px;">
+    <h2 style="font-size:1.1rem;">검사항목 상태 (Test Item)</h2>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/inner/rbs/tst-items/{tstReqDtNo}/{tstCd}/status</span><span class="opname">getItemStatus</span></div>
+    <p class="desc">검사항목 상태 조회</p>
+    <p class="sub">Response — LimsInnerStatusResponse (tstReqStatCd, closingCd)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-patch">PATCH</span><span class="path">/api/inner/rbs/tst-items/{tstReqDtNo}/{tstCd}/status</span><span class="opname">updateItemStatus</span></div>
+    <p class="desc">검사항목 상태 변경</p>
+    <p class="sub">Request — LimsStatusUpdateCommand (statusCd, updater)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-patch">PATCH</span><span class="path">/api/inner/rbs/tst-items/{tstReqDtNo}/{tstCd}/tat</span><span class="opname">updateItemTat</span></div>
+    <p class="desc">TAT 변경</p>
+    <p class="sub">Request — LimsTatUpdateCommand (tat: LocalDate, updater)</p>
+  </div>
+
+  <!-- ==================== 보고서 API ==================== -->
+  <div class="card" style="background:transparent;border:none;padding:16px 0 4px;">
+    <h2 style="font-size:1.1rem;">보고서 (Test Report)</h2>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/inner/rbs/tst-reports/{tstReqDtNo}/{tstCd}</span><span class="opname">getReport</span></div>
+    <p class="desc">보고서 조회 — 404 시 3회 재시도 (300ms 간격, 마이그레이션 지원)</p>
+    <p class="sub">Response — LimsInnerReportResponse</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/inner/rbs/tst-reports</span><span class="opname">upsertReport</span></div>
+    <p class="desc">보고서 생성/수정</p>
+    <p class="sub">Request — LimsReportUpsertCommand &nbsp;/&nbsp; Response — LimsInnerReportResponse</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-patch">PATCH</span><span class="path">/api/inner/rbs/tst-reports/{tstReqDtNo}/{tstCd}/attachment</span><span class="opname">patchAttachment</span></div>
+    <p class="desc">보고서 첨부파일 그룹 변경</p>
+    <p class="sub">Request — LimsReportAttachmentPatchCommand (atchGrupId, updater)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-patch">PATCH</span><span class="path">/api/inner/rbs/tst-reports/{tstReqDtNo}/{tstCd}/result-text</span><span class="opname">patchResultText</span></div>
+    <p class="desc">결과 텍스트 수정</p>
+    <p class="sub">Request — LimsReportResultTextPatchCommand (rstShort, rstTxt, updater)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-delete">DELETE</span><span class="path">/api/inner/rbs/tst-reports/{tstReqDtNo}/{tstCd}</span><span class="opname">deleteReport</span></div>
+    <p class="desc">보고서 삭제</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/inner/rbs/tst-reports/{tstReqDtNo}/{tstCd}/replace</span><span class="opname">replaceReport</span></div>
+    <p class="desc">보고서 교체 (새 transmissionId로 교체)</p>
+    <p class="sub">Request — LimsReportReplaceCommand (transmissionId, atchGrupId, updater)</p>
+  </div>
+
+  <!-- ==================== BI 파일 링크 ==================== -->
+  <div class="card" style="background:transparent;border:none;padding:16px 0 4px;">
+    <h2 style="font-size:1.1rem;">BI 파일 링크 / 참조항목</h2>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/inner/rbs/tst-link-rsts</span><span class="opname">saveBiFileLink</span></div>
+    <p class="desc">BI 파일 링크 저장</p>
+    <p class="sub">Request — BiFileLinkSaveCommand</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/inner/rbs/tst-link-rsts?tstReqDt={date}&amp;tstReqNo={no}&amp;tstCd={code}</span><span class="opname">getFileLinks</span></div>
+    <p class="desc">검사별 파일 링크 조회</p>
+    <p class="sub">Response — List&lt;TstLinkRstInnerResponse&gt;</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/inner/rbs/ref-items/{tstReqDtNo}/{tstCd}</span><span class="opname">getRefItems</span></div>
+    <p class="desc">참조항목 조회</p>
+    <p class="sub">Response — List&lt;RefItemInnerResponse&gt;</p>
+  </div>
+
+  <!-- ==================== 기타 ==================== -->
+  <div class="card" style="background:transparent;border:none;padding:16px 0 4px;">
+    <h2 style="font-size:1.1rem;">기타</h2>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/inner/ext-api-logs</span><span class="opname">saveExtApiLog</span></div>
+    <p class="desc">외부 API 접근 로그 저장 (fire-and-forget, 실패 무시)</p>
+    <p class="sub">Request — ExtApiLogSaveCommand (인터페이스 유형, method, path, 요청/응답 본문, 소요시간 등)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/inner/imed/file-stg/{tstReqDtNo}/{transmissionId}</span><span class="opname">getImedFileStg</span></div>
+    <p class="desc">i-MED 파일 스테이징 정보 조회 — 404 시 null</p>
+    <p class="sub">Response — ImedFileStgInnerResponse?</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/inner/imed/file-stg</span><span class="opname">saveImedFileStg</span></div>
+    <p class="desc">i-MED 파일 스테이징 정보 저장</p>
+    <p class="sub">Request — ImedFileStgSaveCommand</p>
+  </div>
+
+</div>
+</body>
+</html>

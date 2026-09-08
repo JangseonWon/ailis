@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>tst-service 연동 · 인터페이스 설계서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; --accent-soft:#e6f3f2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; --accent-soft:#16302d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 6px; font-size:1.5rem; }
+.route { font-family:ui-monospace,Consolas,monospace; font-size:0.95rem; color:var(--accent); margin-bottom:18px; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; margin:6px 0 0; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:4px; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+.m { display:inline-block; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:4px; color:#fff; margin-right:8px; vertical-align:middle; }
+.m-get{background:#2f855a} .m-post{background:#2b6cb0} .m-put{background:#b7791f} .m-delete{background:#c53030} .m-patch{background:#0f6e6e}
+.path{font-family:ui-monospace,Consolas,monospace; font-size:0.92rem; vertical-align:middle;}
+.opname{float:right; color:var(--muted); font-size:0.8rem;}
+.req{color:#c53030; font-weight:600;}
+.opt{color:var(--muted);}
+.sub{margin:14px 0 4px;font-weight:600;font-size:0.82rem;color:var(--muted);}
+.note{font-size:0.82rem; color:var(--muted); margin-top:6px;}
+.overview-table td { vertical-align:top; }
+.overview-table th { width:140px; }
+code { background:var(--accent-soft); padding:1px 5px; border-radius:3px; font-size:0.88rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">인터페이스 목록</a> <span class="sep">›</span> 아웃바운드 <span class="sep">›</span> <span>tst-service 연동</span></div>
+  <h1>tst-service 연동</h1>
+  <div class="route">ex-gateway → tst-service · 5개 엔드포인트</div>
+
+  <div class="card">
+    <h2>개요</h2>
+    <table class="overview-table">
+      <tr><th>연동 방향</th><td>아웃바운드 (ex-gateway → tst-service)</td></tr>
+      <tr><th>연동 대상</th><td>tst-service (검사 기준정보 관리)</td></tr>
+      <tr><th>Base URL</th><td><code>uri.services[name=tst-service].endPoint</code></td></tr>
+      <tr><th>인증 방식</th><td>서비스 간 내부 통신 (인증 없음)</td></tr>
+      <tr><th>Service Client</th><td>TstServiceClient (implements TstServicePort)</td></tr>
+      <tr><th>핵심 역할</th><td>검사항목 상세 조회, 참조항목 조회, 검체 유형 조회</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/inner/bts/item/base/{tstCd}</span><span class="opname">getTestItem</span></div>
+    <p class="desc">검사항목 상세 조회</p>
+    <p class="sub">Path Parameters</p>
+    <table>
+      <tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>tstCd</td><td>String</td><td class="req">필수</td><td>검사코드</td></tr>
+    </table>
+    <p class="sub">Response — TestItemResponse</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/inner/bts/ref-item?tstCd={code}</span><span class="opname">getRefItems</span></div>
+    <p class="desc">검사항목별 참조항목 조회</p>
+    <p class="sub">Response — Flow&lt;TestItemRefResponse&gt;</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/inner/bbs/tst-ref?cds={csv}</span><span class="opname">getRefItemCodes</span></div>
+    <p class="desc">참조항목 코드 조회 (콤마 구분 복수 코드)</p>
+    <p class="sub">Response — List&lt;TstServiceRefItemsResponse&gt;</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/inner/bts/item/ref-items/detail?cds={csv}</span><span class="opname">getRefItemDetails</span></div>
+    <p class="desc">참조항목 상세 조회 (콤마 구분 복수 코드)</p>
+    <p class="sub">Response — List&lt;TestItemRefDetailItemsResponse&gt;</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/inner/bts/spcm?tstCd={code}</span><span class="opname">getSpecimens</span></div>
+    <p class="desc">검사항목별 검체 유형 조회</p>
+    <p class="sub">Response — Flow&lt;TestItemSpecimenListResponse&gt;</p>
+  </div>
+
+</div>
+</body>
+</html>

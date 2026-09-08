@@ -1,0 +1,152 @@
+# 1. 
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: req-REPLACE_TAG-deployment
+  namespace: ailis-REPLACE_PROFILE
+  labels:
+    app: req-dep
+    deploy: REPLACE_TAG
+
+# 2. Deployment Spec
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: req-app
+      deploy: REPLACE_TAG
+
+# 3. Pod Template
+  template:
+    metadata:
+      labels:
+        app: req-app
+        deploy: REPLACE_TAG
+    spec:
+      containers:
+      - name: req-service
+        image: image-registry.apps.gcgenome.com/aris/req-service:REPLACE_BUILD_VERSION_NUMBER
+        command: ["java"]
+        args: 
+          - "-Djava.security.egd=file:/dev/./urandom"
+          - "-Dspring.profiles.active=REPLACE_PROFILE"
+          - "-Dkotlinx.coroutines.debug"
+          - "-Duser.timezone=Asia/Seoul"
+          - "-XX:+UseContainerSupport"
+          - "-XX:+UseG1GC"
+          - "-XX:G1HeapRegionSize=8m"
+          - "-XX:MaxGCPauseMillis=200"
+          - "-XX:MetaspaceSize=256m"
+          - "-XX:MaxMetaspaceSize=512m"
+          - "-XX:MinRAMPercentage=50"
+          - "-XX:MaxRAMPercentage=60"
+          - "-XX:InitiatingHeapOccupancyPercent=40"
+          - "-XshowSettings:all"
+          - "-jar"
+          - "/app.jar"
+        ports:
+        - containerPort: 8340
+          name: http
+        env:       
+        - name: CONFIG_SERVER
+          value: "config-svc.ailis-REPLACE_PROFILE.svc.cluster.local"
+
+        - name: MASTER_DB_ENDPOINT
+          valueFrom:
+            configMapKeyRef:
+              name: ailis-config
+              key: mstdb-endpoint
+        - name: SLAVE_DB_ENDPOINT
+          valueFrom:
+            configMapKeyRef:
+              name: ailis-config
+              key: slvdb-endpoint
+        - name: DB_NAME
+          valueFrom:
+            configMapKeyRef:
+              name: ailis-config
+              key: db-name
+        - name: DB_USERNAME
+          valueFrom:
+            configMapKeyRef:
+              name: ailis-config
+              key: db-username
+        - name: DB_PASSWORD
+          valueFrom:
+            configMapKeyRef:
+              name: ailis-config
+              key: db-pwd
+
+        - name: JWT_SECRET_KEY
+          valueFrom:
+            configMapKeyRef:
+              name: ailis-config
+              key: jwt-secret-key
+
+        # LIMS 의뢰서/동의서 문서 저장소(Ceph RGW) 접속 키.
+        # 환자 개인정보 문서 버킷의 자격증명이라 ConfigMap 이 아니라 Secret 을 쓴다.
+        # 등록: ailis-deploy/secret/create-lims-s3-secret.sh
+        # optional: true 인 이유 - 키 미등록 상태에서도 기동은 되게 하고(문서 조회만 실패),
+        # 배포와 키 등록 순서에 의존하지 않게 한다.
+        - name: DOC_S3_ACCESS_KEY
+          valueFrom:
+            secretKeyRef:
+              name: lims-s3-secret
+              key: access-key
+              optional: true
+        - name: DOC_S3_SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: lims-s3-secret
+              key: secret-key
+              optional: true
+        - name: NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace  # 현재 네임스페이스 자동 주입
+
+        volumeMounts:
+        - name: tz-utc
+          mountPath: /etc/localtime
+          readOnly: true
+
+        imagePullPolicy: Always
+        resources:
+          requests:
+            memory: "1Gi"
+            cpu: "180m"
+          limits:
+            cpu: "1500m"
+            memory: "2Gi"
+
+        readinessProbe:
+          httpGet:
+            path: /actuator/health/readiness
+            port: 8340
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        livenessProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: 8340
+          initialDelaySeconds: 60
+          periodSeconds: 10
+
+      imagePullSecrets:
+      - name: gaia-registry
+
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: role
+                    operator: In
+                    values:
+                      - primary
+                      - secondary
+
+      volumes:
+      - name: tz-utc
+        hostPath:
+          path: /usr/share/zoneinfo/UTC

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>BI 파일 등록/다운로드 API · 인터페이스 설계서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; --accent-soft:#e6f3f2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; --accent-soft:#16302d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 6px; font-size:1.5rem; }
+.route { font-family:ui-monospace,Consolas,monospace; font-size:0.95rem; color:var(--accent); margin-bottom:18px; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; margin:6px 0 0; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:4px; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+.m { display:inline-block; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:4px; color:#fff; margin-right:8px; vertical-align:middle; }
+.m-get{background:#2f855a} .m-post{background:#2b6cb0} .m-put{background:#b7791f} .m-delete{background:#c53030} .m-patch{background:#0f6e6e}
+.path{font-family:ui-monospace,Consolas,monospace; font-size:0.92rem; vertical-align:middle;}
+.opname{float:right; color:var(--muted); font-size:0.8rem;}
+.req{color:#c53030; font-weight:600;}
+.opt{color:var(--muted);}
+.sub{margin:14px 0 4px;font-weight:600;font-size:0.82rem;color:var(--muted);}
+.note{font-size:0.82rem; color:var(--muted); margin-top:6px;}
+.overview-table td { vertical-align:top; }
+.overview-table th { width:140px; }
+code { background:var(--accent-soft); padding:1px 5px; border-radius:3px; font-size:0.88rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">인터페이스 목록</a> <span class="sep">›</span> 인바운드 <span class="sep">›</span> <span>BI 파일 등록/다운로드 API</span></div>
+  <h1>BI 파일 등록/다운로드 API</h1>
+  <div class="route">/samples/{id}/services/{code}/files · 2개 엔드포인트</div>
+
+  <div class="card">
+    <h2>개요</h2>
+    <table class="overview-table">
+      <tr><th>연동 방향</th><td>인바운드 (BI 시스템 → ex-gateway)</td></tr>
+      <tr><th>연동 대상</th><td>BI(Bioinformatics) 분석 결과 파일 시스템</td></tr>
+      <tr><th>인증 방식</th><td>API Key (Bearer token)</td></tr>
+      <tr><th>담당 Controller</th><td>BiFileController</td></tr>
+      <tr><th>전제조건</th><td>BI 결과 파일은 SFTP로 사전 업로드 완료 상태여야 함</td></tr>
+      <tr><th>SFTP 경로 패턴</th><td><code>{basePath}/yyyyMMdd/{id}{code}/{filename}</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/samples/{id}/services/{code}/files/{file:.+}</span><span class="opname">registerBiFile</span></div>
+    <p class="desc">BI 결과 파일 등록 — SFTP에 사전 업로드된 파일을 시스템에 등록. SFTP에 파일이 없으면 404</p>
+    <p class="sub">Path Parameters</p>
+    <table>
+      <tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>id</td><td>String</td><td class="req">필수</td><td>yyyyMMdd + 의뢰번호 (예: 202607229714999)</td></tr>
+      <tr><td>code</td><td>String</td><td class="req">필수</td><td>검사코드 (예: S001)</td></tr>
+      <tr><td>file</td><td>String</td><td class="req">필수</td><td>파일명 (정규식 .+ 매핑, 확장자 포함)</td></tr>
+    </table>
+    <p class="sub">Response — 200 OK (JSON)</p>
+    <p class="note">내부 처리: SFTP 경로에서 파일 존재 확인 → req-service에 링크 정보 저장 (BiFileLinkSaveCommand)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/samples/{id}/services/{code}/files/{file:.+}</span><span class="opname">downloadBiFile</span></div>
+    <p class="desc">BI 결과 파일 다운로드 (byte stream)</p>
+    <p class="sub">Path Parameters — POST와 동일</p>
+    <p class="sub">Response — 200 OK (바이너리) + Content-Disposition 헤더. 파일 미존재 시 404</p>
+  </div>
+
+</div>
+</body>
+</html>

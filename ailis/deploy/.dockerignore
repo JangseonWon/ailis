@@ -1,0 +1,15 @@
+# 1. 문서 및 엑셀 관련 파일 전체 제외
+docs/
+*.md
+*.xlsx
+*.xls
+~$*.xlsx
+
+# 2. Git 버저닝 관련 내역 제외 (이미지 용량 절감)
+.git/
+.gitignore
+
+# 3. 로컬 개발/IDE 및 로그 파일 제외
+.idea/
+.vscode/
+*.log

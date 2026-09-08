@@ -1,0 +1,54 @@
+server:
+  port: 8201
+
+spring:
+  threads:
+    virtual:
+      enabled: true
+
+  # R2DBC Configuration for Master/Slave setup
+  r2dbc:
+    master:
+      url: r2dbc:postgresql://${MASTER_DB_ENDPOINT:localhost}/${DB_NAME:ailis}?currentSchema=base_scm
+      username: ${DB_USERNAME}
+      password: ${DB_PASSWORD}
+      pool:
+        initial-size: 5
+        max-size: 20
+        max-idle-time: 30m
+        validation-query: SELECT 1
+  # jOOQ Configuration
+  jooq:
+    sql-dialect: postgres
+
+# Custom Database Configuration
+database:
+  master:
+    enabled: true
+  slave:
+    enabled: false
+  read-only-routing: false
+
+claude:
+  api:
+    region: ap-northeast-2
+    model-id: global.anthropic.claude-haiku-4-5-20251001-v1:0
+    max-tokens: 1024
+
+comm-on:
+  reactive:
+    excel:
+      enabled: true
+    webflux-config:
+      enabled: true
+    exception-handler:
+      enabled: true
+    upload:
+      enabled: true
+      upload-root: /mnt/uploads
+      sub-paths:
+        TST_CONTENT: /tst/content
+        REQ_DOC: /LabRegInfoFile/{yyyy}/{mmdd}
+        REQ_EXCEL: /req/req_excel
+        RST_DOC: /LabRegFile/ReportPublish/{tst_cd}/{yyyy}/{mmdd}
+      uploader-type: file

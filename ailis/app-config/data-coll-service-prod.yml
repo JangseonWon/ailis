@@ -1,0 +1,31 @@
+spring:
+  kafka:
+    consumer:
+      bootstrap-servers: ${KAFKA_ENDPOINT}
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      group-id: "ailis-prod.datacoll"
+      properties:
+        enabled: true
+        topics: "ailis-prod.event"
+
+# ko-batch-lib 설정
+comm-on:
+  batch:
+    enabled: true  # 배치 프레임워크 활성화
+
+# # SAP RFC 설정
+# sap:
+#   enabled: true
+#   connection:
+#     ashost: ${SAP_ASHOST}           # SAP Application Server host
+#     sysnr: ${SAP_SYSNR}             # SAP System Number
+#     client: ${SAP_CLIENT}           # SAP Client
+#     user: ${SAP_USER}               # SAP User
+#     passwd: ${SAP_PASSWD}           # SAP Password
+#     lang: ${SAP_LANG:KO}            # SAP Language (default: KO)
+#     codepage: ${SAP_CODEPAGE:4103}  # SAP Codepage (default: 4103)
+#   rfc:
+#     functionNames:
+#       # RFC 함수명을 여기에 정의
+#       # example: "Z_EXAMPLE_FUNCTION"

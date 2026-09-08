@@ -1,0 +1,26 @@
+package com.idrsys.ailis.fosales.application.dto.request
+
+data class CustCommand(
+    val custNm: String,
+    val telNo: String? = null,
+    val zipcd: String? = null,
+    val addr1: String? = null,
+    val addr2: String? = null,
+    val custDivCd: String,
+    val custTypeCd: String,
+    val custStatCd: String,
+    val reqPossYn: Boolean,
+    val rprsCustYn: Boolean,
+    val studyProjCustYn: Boolean,
+    val reqDivCd: String,
+    val billPublYn: Boolean,
+    val addtaxInclYn: Boolean,
+    val rprsAcctBillCombPublYn: Boolean,
+    val gccStmtMethodCd: String,
+    val spcmPickupMethodCd: String? = null,
+    val outamtWritingYn: Boolean,
+    val frgnAcctYn: Boolean,
+    val natnCd: String,
+    val useLangCd: String,
+    val crcyCd: String,
+)

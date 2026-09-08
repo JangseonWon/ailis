@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>TestReferenceController · Backend API 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; --accent-soft:#e6f3f2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; --accent-soft:#16302d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 6px; font-size:1.5rem; }
+.route { font-family:ui-monospace,Consolas,monospace; font-size:0.95rem; color:var(--accent); margin-bottom:18px; }
+.badge { font-size:0.7rem; background:var(--accent-soft); color:var(--accent); padding:1px 6px; border-radius:4px; margin-left:8px; vertical-align:middle; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; margin:6px 0 0; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:4px; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+.m { display:inline-block; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:4px; color:#fff; margin-right:8px; vertical-align:middle; }
+.m-get{background:#2f855a} .m-post{background:#2b6cb0} .m-put{background:#b7791f} .m-delete{background:#c53030} .m-patch{background:#0f6e6e}
+.path{font-family:ui-monospace,Consolas,monospace; font-size:0.92rem; vertical-align:middle;}
+.opname{float:right; color:var(--muted); font-size:0.8rem;}
+.req{color:#c53030; font-weight:600;}
+.opt{color:var(--muted);}
+.sub{margin:14px 0 4px;font-weight:600;font-size:0.82rem;color:var(--muted);}
+.note{font-size:0.82rem; color:var(--muted); margin-top:6px;}
+.grp{margin:28px 0 8px;font-size:0.78rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">API 목록</a> <span class="sep">›</span> tst-service <span class="sep">›</span> <span>TestReferenceController</span></div>
+  <h1>TestReferenceController <span class="note" style="display:inline">(@Tag: "Test Reference — 검사 항목 관리 API")</span></h1>
+  <div class="route">클래스 레벨 @RequestMapping 없음, 메서드별 전체 경로 지정</div>
+
+  <p class="grp">검사 참조항목 (TestReference) — /api/bbs/tst-ref</p>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/bbs/tst-ref</span><span class="opname">registerReference</span></div>
+    <p class="desc">검사 기준정보 검사참조항목 등록 — 새로운 검사 항목을 등록합니다</p>
+    <p class="sub">Request Body — TestReferenceRegisterRequest</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>refCd / refCateCd</td><td>String</td><td class="req">필수</td><td>참조코드/참조분류코드</td></tr>
+      <tr><td>useYn</td><td>Boolean</td><td class="req">필수</td><td>사용 여부</td></tr>
+      <tr><td>refNm, refAbbrNm, refEngNm, refEngAbbrNm</td><td>String</td><td class="req">필수</td><td>참조명(국/약어/영/영약어)</td></tr>
+      <tr><td>sortOrder</td><td>Int</td><td class="req">필수</td><td>정렬 순서</td></tr>
+      <tr><td>refType</td><td>String</td><td class="req">필수</td><td>참조 타입</td></tr>
+      <tr><td>refSize</td><td>Int</td><td class="req">필수</td><td>참조 크기</td></tr>
+      <tr><td>rangeChkYn</td><td>Boolean</td><td class="req">필수</td><td>범위 검증 여부</td></tr>
+      <tr><td>refMinVal / refMaxVal</td><td>Int</td><td class="req">필수</td><td>최소/최대값</td></tr>
+      <tr><td>dataFormat, dftData, dftEngData</td><td>String</td><td class="req">필수</td><td>데이터 형식/기본값(국/영)</td></tr>
+    </table>
+    <p class="sub">Response — TestReferenceResponse (등록필드 + creator, createDtime, updater, updateDtime)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bbs/tst-ref/{refCd}</span><span class="opname">getReference</span></div>
+    <p class="desc">검사 기준정보 검사참조항목 조회 — ID로 검사 항목을 조회합니다</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>refCd</td><td>String</td><td class="req">필수</td><td>참조 코드</td></tr></table>
+    <p class="sub">Response — TestReferenceResponse</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-put">PUT</span><span class="path">/api/bbs/tst-ref/{refCd}</span><span class="opname">updateReference</span></div>
+    <p class="desc">검사 기준정보 검사참조항목 수정 — 검사 항목 정보를 수정합니다</p>
+    <p class="sub">Path Parameters / Request Body — TestReferenceUpdateRequest (refCd 제외 등록과 동일 필드)</p>
+    <p class="sub">Response — TestReferenceResponse</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-delete">DELETE</span><span class="path">/api/bbs/tst-ref/{refCd}</span><span class="opname">deleteReference</span></div>
+    <p class="desc">검사 기준정보 검사참조항목 삭제 — 검사 항목을 삭제합니다</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>refCd</td><td>String</td><td class="req">필수</td><td>참조 코드</td></tr></table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bbs/tst-ref</span><span class="opname">getAllReferences</span></div>
+    <p class="desc">검사 기준정보 검사참조항목 목록 — 모든 검사 항목을 조회합니다</p>
+    <p class="sub">Query Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>refCateCd</td><td>String?</td><td class="opt">선택</td><td>참조분류 코드</td></tr></table>
+    <p class="sub">Response — Flow&lt;TestReferenceResponse&gt;</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bbs/tst-ref/autoComplete</span><span class="opname">autoCompleteReference</span></div>
+    <p class="desc">참조항목 코드 자동완성</p>
+    <p class="sub">Query Parameters — TestReferenceAutoCompleteParam</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>refCdNm</td><td>String</td><td class="req">필수</td><td>참조코드/명 검색어</td></tr></table>
+    <p class="sub">Response — Flow&lt;TestReferenceAutoCompleteResponse&gt; (refCd, refNm, refType, refSize)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bbs/tst-ref/group-by</span><span class="opname">getReferenceByRefGroupCd</span></div>
+    <p class="desc">검사 기준정보 검사참조그룹 검사 참조항목 목록 조회</p>
+    <p class="sub">Query Parameters — TestReferenceByGroupParam</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>refGroupCd / refCateCd</td><td>String</td><td class="req">필수</td><td>참조그룹코드/참조분류코드</td></tr></table>
+    <p class="sub">Response — Flow&lt;TestReferenceResponse&gt;</p>
+  </div>
+
+  <p class="grp">검사 참조그룹 (TestReferenceGroup) — /api/bbs/tst-ref-group</p>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/bbs/tst-ref-group</span><span class="opname">registerGroup</span></div>
+    <p class="desc">검사 기준정보 검사 참조그룹 등록 — 새로운 검사 항목 그룹을 등록합니다</p>
+    <p class="sub">Request Body — TestReferenceGroupRegisterRequest</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>refGroupCd</td><td>String</td><td class="req">필수</td><td>참조그룹 코드</td></tr>
+      <tr><td>refNm, refAbbrNm, refEngNm, refEngAbbrNm</td><td>String</td><td class="req">필수</td><td>참조명(국/약어/영/영약어)</td></tr>
+      <tr><td>sortOrder</td><td>Int</td><td class="req">필수</td><td>정렬 순서</td></tr>
+    </table>
+    <p class="sub">Response — TestReferenceGroupResponse (등록필드 + creator, createDtime, updater, updateDtime)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bbs/tst-ref-group/{refGroupCd}</span><span class="opname">getGroup</span></div>
+    <p class="desc">검사 기준정보 검사 참조그룹 조회</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>refGroupCd</td><td>String</td><td class="req">필수</td><td>참조그룹 코드</td></tr></table>
+    <p class="sub">Response — TestReferenceGroupResponse</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-put">PUT</span><span class="path">/api/bbs/tst-ref-group/{refGroupCd}</span><span class="opname">updateGroup</span></div>
+    <p class="desc">검사 기준정보 검사 참조그룹 수정</p>
+    <p class="sub">Path Parameters / Request Body — TestReferenceGroupUpdateRequest (refGroupCd 제외 등록과 동일 필드)</p>
+    <p class="sub">Response — TestReferenceGroupResponse</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-delete">DELETE</span><span class="path">/api/bbs/tst-ref-group/{refGroupCd}</span><span class="opname">deleteGroup</span></div>
+    <p class="desc">검사 기준정보 검사 참조그룹 삭제</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>refGroupCd</td><td>String</td><td class="req">필수</td><td>참조그룹 코드</td></tr></table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bbs/tst-ref-group</span><span class="opname">getAllGroups</span></div>
+    <p class="desc">검사 기준정보 검사 참조그룹 목록</p>
+    <p class="sub">Response — Flow&lt;TestReferenceGroupResponse&gt;</p>
+  </div>
+
+  <p class="grp">검사 참조그룹 항목 (TestReferenceGroupItem) — /api/bbs/tst-ref-group-item</p>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/bbs/tst-ref-group-item</span><span class="opname">registerGroupItem</span></div>
+    <p class="desc">검사 기준정보 검사 참조그룹 참조항목 추가</p>
+    <p class="sub">Request Body — TestReferenceGroupItemRegisterRequest</p>
+    <table><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>refGroupCd / refCd</td><td>String</td><td class="req">필수</td><td>참조그룹코드/참조코드</td></tr><tr><td>sortOrder</td><td>Int</td><td class="req">필수</td><td>정렬 순서</td></tr></table>
+    <p class="sub">Response — TestReferenceGroupItemResponse (tstRefGroupItemId, refGroupCd, refCd, refNm?, sortOrder, creator, createDtime, updater, updateDtime)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bbs/tst-ref-group-item/{tstRefGroupItemId}</span><span class="opname">getGroupItem</span></div>
+    <p class="desc">검사 항목 그룹 항목 조회</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>tstRefGroupItemId</td><td>String</td><td class="req">필수</td><td>참조그룹항목 ID</td></tr></table>
+    <p class="sub">Response — TestReferenceGroupItemResponse</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-put">PUT</span><span class="path">/api/bbs/tst-ref-group-item/{tstRefGroupItemId}</span><span class="opname">updateGroupItem</span></div>
+    <p class="desc">검사 항목 그룹 항목 수정</p>
+    <p class="sub">Path Parameters / Request Body — TestReferenceGroupItemUpdateRequest (refGroupCd, refCd, sortOrder)</p>
+    <p class="sub">Response — TestReferenceGroupItemResponse</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-delete">DELETE</span><span class="path">/api/bbs/tst-ref-group-item/{tstRefGroupItemId}</span><span class="opname">deleteGroupItem</span></div>
+    <p class="desc">검사 기준정보 검사 참조그룹 참조항목 삭제</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>tstRefGroupItemId</td><td>String</td><td class="req">필수</td><td>참조그룹항목 ID</td></tr></table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bbs/tst-ref-group-item</span><span class="opname">getGroupItemsByGroup</span></div>
+    <p class="desc">검사 항목 그룹 항목 목록 조회 (그룹코드별)</p>
+    <p class="sub">Query Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>refGroupCd</td><td>String</td><td class="req">필수</td><td>참조그룹 코드</td></tr></table>
+    <p class="sub">Response — Flow&lt;TestReferenceGroupItemResponse&gt;</p>
+  </div>
+</div>
+</body>
+</html>

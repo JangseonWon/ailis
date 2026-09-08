@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>당월현황 · AILIS 화면 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:900px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 18px; font-size:1.5rem; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; }
+.screenshot { max-width:100%; border:1px solid var(--border); border-radius:6px; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">화면 목록</a> <span class="sep">›</span> <span>당월현황</span></div>
+  <h1>당월현황</h1>
+  <div class="card"><h2>화면 설명</h2><p class="desc">카테고리별 당월 매출, 일별 현황을 국내/해외 데이터로 제공하는 Superset 기반 통계 대시보드. 로그인 후 최초 진입 화면.</p></div>
+  <div class="card"><h2>스크린샷</h2><img class="screenshot" src="../assets/bo-10.jpg" alt="당월현황 화면"></div>
+  <div class="card"><h2>탭 / 필터</h2><table><tr><th>당월매출 / 일별현황</th><td>상단 탭 전환</td></tr><tr><th>국내 / 해외</th><td>하위 탭 전환 (통화·지역 기준 데이터 분리)</td></tr><tr><th>Search</th><td>각 그리드 패널 내 검색창 (예: 고객별 매출현황 497 records)</td></tr></table></div>
+  
+  <div class="card"><h2>차트 / 그리드 패널</h2><p class="desc">패널: 영업소별 매출현황(막대차트+그리드), 검사항목별 매출현황(도넛차트+그리드), 고객별 매출현황(막대차트+검색그리드), 영업팀 매출목표와 실적×2, 고객 월 매출목표와 실적. 각 패널 우측 상단 "⋮" 메뉴로 Superset 표준 옵션(새로고침·다운로드 등) 제공.</p></div>
+</div>
+</body>
+</html>

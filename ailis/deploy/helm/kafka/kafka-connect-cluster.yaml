@@ -1,0 +1,45 @@
+# kafka-connect-cluster.yaml
+# Strimzi KafkaConnect CR - Debezium SQL Server Connector
+# 이미지 빌드: ailis/kafka-connect/Dockerfile 참고
+
+apiVersion: kafka.strimzi.io/v1beta2
+kind: KafkaConnect
+metadata:
+  name: debezium-connect
+  namespace: kafka-prod
+  annotations:
+    strimzi.io/use-connector-resources: "true"
+spec:
+  version: 4.0.0
+  replicas: 1
+  bootstrapServers: kafka-cluster-kafka-bootstrap:9092
+  image: REPLACE_IMAGE_TAG
+  config:
+    group.id: debezium-connect-cluster
+    offset.storage.topic: debezium-connect-offsets
+    config.storage.topic: debezium-connect-configs
+    status.storage.topic: debezium-connect-status
+    offset.storage.replication.factor: 3
+    config.storage.replication.factor: 3
+    status.storage.replication.factor: 3
+    # EnvVarConfigProvider: Secret을 환경변수로 connector config에 주입
+    config.providers: env
+    config.providers.env.class: org.apache.kafka.common.config.provider.EnvVarConfigProvider
+  externalConfiguration:
+    env:
+      - name: MSSQL_SA_PASSWORD
+        valueFrom:
+          secretKeyRef:
+            name: mssql-sa-secret
+            key: password
+  template:
+    pod:
+      imagePullSecrets:
+        - name: ecr-secret
+  resources:
+    requests:
+      cpu: "500m"
+      memory: "1Gi"
+    limits:
+      cpu: "1"
+      memory: "2Gi"

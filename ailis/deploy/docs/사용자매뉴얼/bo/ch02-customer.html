@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>고객(거래처) 관리 · BO 관리자 매뉴얼</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/manual.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">사용자 매뉴얼</a> <span class="sep">›</span> <a href="index.html">BO 관리자 매뉴얼</a> <span class="sep">›</span> <span>2장 고객(거래처) 관리</span></div>
+  <h1>2장. 고객(거래처) 관리</h1>
+  <p class="subtitle">왼쪽 메뉴 <b>고객</b> 하위 화면들을 다룹니다. 병원·거래처(고객) 정보 등록부터 수가(가격) 관리, 통계 조회까지 흐름 순서로 안내합니다.</p>
+
+  <div class="card">
+    <h2>고객관리</h2>
+    <p class="desc">거래하는 병원·거래처(고객) 목록을 조회하고, 각 고객의 상세 정보를 등록·수정합니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-customer-list.jpg" alt="고객관리 목록 화면">
+    <ol class="steps">
+      <li>목록에서 영업소, 고객코드/명, 대표거래처, 고객상태, 등록일자 등으로 검색합니다.</li>
+      <li>고객명을 클릭하면 상세 화면으로 이동합니다.</li>
+      <li>신규 고객은 우측 상단 <b>신규등록</b> 버튼으로 추가합니다.</li>
+    </ol>
+    <img class="screenshot" src="../assets/bo/bo-customer-detail.jpg" alt="고객관리 상세 화면">
+    <p class="desc">상세 화면은 <b>기본정보 / 계약정보 / 영업정보 / 심평원병원정보 / 추가정보 / 수가정보 / 일별의뢰(엑셀) / 변경이력</b> 탭으로 구성됩니다. 기본정보 탭에서는 고객코드·고객명·직접거래처 여부·영업소·사업자등록정보·수금/정산/계산서 정보·해외거래처 여부 등을 관리합니다.</p>
+
+    <p class="desc">기본정보 탭의 일부 항목은 서로 연동되어, 어떤 값을 선택하느냐에 따라 옆의 다른 항목이 활성화·비활성화되거나 필수 여부가 바뀝니다. 화면만 봐서는 알기 어려운 부분이라 아래에 정리합니다.</p>
+    <ol class="steps">
+      <li>
+        <b>직접거래처여부 (직접거래처 / 재수탁거래처)</b><br>
+        이 고객이 지놈과 직접 계약·정산하는 <b>직접거래처</b>인지, 아니면 다른 직접거래처를 통해 검체를 위탁받는 <b>재수탁거래처</b>(예: 검체를 접수만 하고 실제 정산은 위탁업체가 하는 병원)인지 구분합니다.
+        <b>재수탁거래처</b>를 선택하면 우측의 <b>직접거래처명/거래처코드</b> 입력란이 활성화되어, 이 고객의 정산을 대신 처리하는 직접거래처를 지정해야 합니다. 반대로 <b>직접거래처</b>를 선택하면 이 입력란은 비활성화(공란)됩니다 — 자기 자신이 정산 주체이므로 상위 거래처를 지정할 필요가 없기 때문입니다.
+      </li>
+      <li>
+        <b>계산서발행대상여부 (대상 / 대상아님)</b><br>
+        이 고객에게 세금계산서를 발행해야 하는지를 정합니다. <b>대상</b>을 선택하면 <b>고객계산서담당자명·계산서담당자연락처</b>가 필수 입력 항목으로 바뀌고, <b>계산서발행일</b> 선택도 함께 활성화됩니다. <b>대상아님</b>이면 이 항목들은 입력할 필요가 없습니다.
+      </li>
+      <li>
+        <b>대표거래처여부 (대표거래처 / 부속거래처)</b> 와 <b>계산서통합발행여부(부속거래처)</b><br>
+        계산서 발행 대상인 고객이 여러 지점(부속거래처)을 둔 병원 그룹의 하나라면, 이 고객이 <b>대표거래처</b>(본원)인지 <b>부속거래처</b>(지점)인지 표시합니다. <b>부속거래처</b>를 선택하면 옆의 <b>대표거래처코드/거래처명</b>에 소속된 본원을 지정하고, <b>계산서통합발행여부</b>에서 이 지점 몫의 계산서를 <b>개별발행</b>(지점별로 따로 발행)할지 <b>통합발행</b>(본원 계산서에 합쳐서 발행)할지 선택합니다.
+      </li>
+      <li>
+        <b>해외거래처 여부 (국내거래처 / 해외거래처)</b><br>
+        <b>해외거래처</b>를 선택하면 국내 사업자등록번호 체계를 쓰지 않는 해외 병원임을 반영해 <b>사업자등록번호</b>가 더미 값으로 자동 대체되고, 하단의 <b>국가·언어·통화</b> 항목이 필수로 바뀝니다. 이 통화 설정은 6장에서 다루는 해외청구 화면의 금액 계산 기준이 되므로, 통화를 잘못 지정하면 해외청구 화면에서 금액이 어긋날 수 있습니다.
+      </li>
+    </ol>
+    <div class="callout warn"><span class="callout-label">주의</span>위 항목들은 값을 바꾸는 즉시 화면에 반영되지만, 우측 하단 <b>저장</b> 버튼을 누르기 전까지는 실제로 저장되지 않습니다. 값을 실험해보다가 실수로 저장하지 않도록 주의하세요.</div>
+  </div>
+
+  <div class="card">
+    <h2>고객수가관리</h2>
+    <p class="desc">고객별로 검사항목마다 다르게 적용되는 특별수가(공급가액·부가세·특별수가)를 등록·관리합니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-charge-empty.jpg" alt="고객수가관리 화면 (검색 결과 없음)">
+    <ol class="steps">
+      <li>영업소·고객코드/명·검사코드/명·승인상태·일자로 조회합니다.</li>
+      <li><b>신규등록</b>으로 개별 등록하거나, <b>엑셀일괄등록</b>으로 여러 건을 한 번에 올릴 수 있습니다.</li>
+      <li>목록에서 항목을 선택한 뒤 <b>수정</b>으로 값을 변경합니다.</li>
+    </ol>
+    <div class="callout warn"><span class="callout-label">주의</span>여기서 등록·수정한 수가는 바로 반영되지 않고, 다음 화면(고객수가 승인관리)에서 <b>승인</b>을 받아야 최종 적용됩니다.</div>
+  </div>
+
+  <div class="card">
+    <h2>고객수가 승인관리</h2>
+    <p class="desc">고객수가관리에서 등록·수정 요청된 수가 건을 검토하고 승인/반려 처리합니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-charge-approve-empty.jpg" alt="고객수가 승인관리 화면 (검색 결과 없음)">
+    <ol class="steps">
+      <li>승인상태(전체/이력제외/이력포함) 조건으로 대기 중인 건을 조회합니다.</li>
+      <li>대상 건을 선택하고 <b>승인</b> 또는 <b>승인이력</b>에서 이전 처리 내역을 확인합니다.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>고객검사코드맵핑</h2>
+    <p class="desc">고객(병원)이 사용하는 검사코드와 자사(지놈) 검사코드를 서로 연결합니다. 병원에서 다른 코드체계로 의뢰를 보내와도 이 매핑을 통해 올바른 검사로 인식됩니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-testcode-mapping-empty.jpg" alt="고객검사코드 맵핑 화면 (검색 결과 없음)">
+    <ol class="steps">
+      <li>고객코드/명, 고객검사코드, 지놈검사코드, 지놈검사항목명 조건으로 조회합니다.</li>
+      <li><b>신규등록</b> 또는 <b>엑셀일괄등록</b>으로 매핑을 추가하고, 필요 시 <b>수정 / 삭제</b>합니다.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>고객등록현황</h2>
+    <p class="desc">전체 직접거래처·재수탁거래처 수와 연도별 신규 고객 등록 추이를 한눈에 보는 통계 화면입니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-customer-status.jpg" alt="고객등록현황 통계 화면">
+    <p class="desc"><b>국내 / 해외</b> 탭으로 구분되며, 상단에 전체·최근 1년 거래 기준 거래처 수가 요약되고 아래에 연도별 신규고객등록현황·거래 고객수 추이 그래프가 표시됩니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>M/S조회</h2>
+    <p class="desc">종별코드(병원 등급)·진료과목·장비 기준으로 시장 내 병원 수와 거래처 수를 지역(시도/시군구)별로 비교하는 시장점유율(M/S) 조회 화면입니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-ms-search.jpg" alt="M/S조회 화면">
+    <p class="desc">각 표 우측 상단의 <b>Search</b>로 원하는 지역·과목·장비를 빠르게 찾을 수 있습니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>고객수가분석</h2>
+    <p class="desc">고객별로 적용 중인 특별수가와 실제 매출·거래 현황을 분석하고, 기준수가보다 낮게 책정된 특별수가 건을 점검합니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-customer-charge-analysis.jpg" alt="고객수가분석 화면 (데이터 로딩 중 화면)">
+    <ol class="steps">
+      <li>상단 탭에서 <b>고객수가 / 기준수가</b> 기준을 전환합니다.</li>
+      <li><b>고객 특별수가 & 매출 분석</b> 차트로 특별수가 대비 매출·의뢰건수 분포를 확인합니다.</li>
+      <li>하단 <b>특별수가 &lt; 최저수가</b> 표에서 기준수가 대비 낮게 설정된 특별수가 건을 찾아 점검합니다.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>고객연도별매출</h2>
+    <p class="desc">고객(거래처)별 연도별 매출 추이를 국내/해외로 구분해서 조회합니다.</p>
+    <img class="screenshot" src="../assets/bo/bo-customer-yearly-sales.jpg" alt="고객연도별매출 화면 (데이터 로딩 중 화면)">
+  </div>
+
+  <div class="chapter-nav"><a href="ch01-start.html">← 이전: 1장 시작하기</a><a href="ch03-testmaster.html">다음: 3장 검사 기준정보 관리 →</a></div>
+</div>
+</body>
+</html>

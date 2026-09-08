@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>ProgMoneyAccount → sbl_colbill + sbl_colbill_detail · 데이터 전환 매핑 정의서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f8fafc; --panel:#fff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0; --accent:#2563eb; --accent-soft:#eff6ff; }
+* { box-sizing: border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font-family:'Pretendard Variable',-apple-system,'Segoe UI','Malgun Gothic',sans-serif; line-height:1.6; font-size:14px; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 18px; font-size:1.4rem; font-weight:800; letter-spacing:-0.3px; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 12px; font-size:0.95rem; font-weight:700; display:flex; align-items:center; gap:6px; }
+.card h2::before { content:''; width:3px; height:13px; background:var(--accent); border-radius:2px; }
+.desc { color:var(--muted); font-size:0.88rem; line-height:1.7; }
+table { width:100%; border-collapse:separate; border-spacing:0; font-size:0.85rem; border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+th, td { text-align:left; padding:8px 12px; border-bottom:1px solid var(--border); }
+th { background:#f1f5f9; color:var(--muted); font-weight:700; font-size:0.8rem; white-space:nowrap; }
+tbody tr:last-child td { border-bottom:none; }
+tbody tr:nth-child(even) td { background:#f8fafc; }
+td:not(:last-child), th:not(:last-child) { border-right:1px solid var(--border); }
+code { font-family:'JetBrains Mono',Consolas,monospace; font-size:0.8rem; background:#f1f5f9; padding:1px 5px; border-radius:3px; border:1px solid var(--border); }
+.info-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px; margin-bottom:16px; }
+.info-item { padding:12px 14px; background:var(--bg); border-radius:6px; border-left:3px solid var(--accent); }
+.info-item .label { font-size:10px; color:var(--muted); text-transform:uppercase; font-weight:700; letter-spacing:0.8px; margin-bottom:2px; }
+.info-item .value { font-size:13px; font-weight:500; }
+.warn-list { list-style:none; padding:0; }
+.warn-list li { padding:7px 12px; border-left:3px solid #d97706; background:#fffbeb; margin-bottom:4px; border-radius:0 6px 6px 0; font-size:0.84rem; }
+.warn-list li strong { color:#d97706; }
+@media print { body { background:white; } .card { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">전환 매핑 목록</a> › <span>코드성 마스터</span> › <span>ProgMoneyAccount → sbl_colbill + sbl_colbill_detail</span></div>
+  <h1>ProgMoneyAccount → sbl_colbill + sbl_colbill_detail</h1>
+
+  <div class="card">
+    <h2>개요</h2>
+    <div class="info-grid">
+      <div class="info-item"><div class="label">Sync Group</div><div class="value">PRE_LAUNCH</div></div>
+      <div class="info-item"><div class="label">Baseline 전략</div><div class="value">TRUNCATE both tables</div></div>
+      <div class="info-item"><div class="label">MSSQL PK</div><div class="value">MoneyAccountID (UUID)</div></div>
+      <div class="info-item"><div class="label">PG PK (master)</div><div class="value">colbill_id</div></div>
+      <div class="info-item"><div class="label">PG PK (detail)</div><div class="value">colbill_detail_id</div></div>
+    </div>
+    <p class="desc">입금 내역 테이블. 하나의 MSSQL 레코드가 <code>sbl_colbill</code>(마스터) + <code>sbl_colbill_detail</code>(1:1 상세) 두 테이블에 분리 삽입된다. 카드사 코드명은 <code>base_scm.cco_bz_val</code>에서 조회한다.</p>
+  </div>
+
+  <div class="card">
+    <h2>sbl_colbill (마스터) 컬럼 매핑</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Source (MSSQL)</th>
+          <th>Target (PG)</th>
+          <th>변환 규칙</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>MoneyAccountID</code></td><td><code>colbill_id</code></td><td>String (UUID)</td></tr>
+        <tr><td><code>MoneyAccountDate</code></td><td><code>colbill_dt</code></td><td>LocalDate</td></tr>
+        <tr><td><code>CompCode</code></td><td><code>cust_cd</code></td><td>String</td></tr>
+        <tr><td><code>MoneyAccountKind</code></td><td><code>pay_method_cd</code></td><td>은행 → PMMT_DP, 카드 → PMMT_CD, 현금 → PMMT_CS</td></tr>
+        <tr><td><code>MoneyAccountKindSub</code></td><td><code>card_comp_cd</code></td><td>String</td></tr>
+        <tr><td>(lookup CARDINFO)</td><td><code>card_comp_nm</code></td><td>card_comp_cd로 cco_bz_val 조회</td></tr>
+        <tr><td><code>MoneyAccountInMoney</code></td><td><code>pay_amt</code></td><td>Double, null → 0.0</td></tr>
+        <tr><td><code>CardApprovalNumber</code></td><td><code>card_appr_no</code></td><td>String</td></tr>
+        <tr><td><code>CardNumber</code></td><td><code>card_no</code></td><td>String</td></tr>
+        <tr><td><code>CardTradeID</code></td><td><code>card_pay_id</code></td><td>String</td></tr>
+        <tr><td><code>CardBillNumber</code></td><td><code>card_bill_no</code></td><td>String</td></tr>
+        <tr><td><code>CardMonthPayPlan</code></td><td><code>instl_month</code></td><td>String</td></tr>
+        <tr><td><code>BankTradeID</code></td><td><code>bank_deposit_id</code></td><td>String</td></tr>
+        <tr><td><code>BankFiscalYear</code></td><td><code>account_year</code></td><td>String</td></tr>
+        <tr><td><code>BankStatementNumber</code></td><td><code>surecp_slstmt_no</code></td><td>String</td></tr>
+        <tr><td><code>SystemAccountDocNumber</code></td><td><code>sales_slstmt_no</code></td><td>String</td></tr>
+        <tr><td><code>IsSystemSend</code></td><td><code>send_yn</code></td><td>Boolean</td></tr>
+        <tr><td><code>MoneyAccountComment</code></td><td><code>remark</code></td><td>String</td></tr>
+        <tr><td>(fixed)</td><td><code>advrece_yn</code></td><td>false</td></tr>
+        <tr><td>(fixed)</td><td><code>closing_cd</code></td><td><code>'CLCD_Y'</code></td></tr>
+        <tr><td>(fixed)</td><td><code>colledger_id</code></td><td>= colbill_id</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>sbl_colbill_detail (1:1 상세) 컬럼 매핑</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Source (MSSQL)</th>
+          <th>Target (PG)</th>
+          <th>변환 규칙</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>(UUID)</td><td><code>colbill_detail_id</code></td><td>자동 생성</td></tr>
+        <tr><td><code>MoneyAccountID</code></td><td><code>colbill_id</code></td><td>FK → sbl_colbill</td></tr>
+        <tr><td><code>CompCode</code></td><td><code>cust_cd</code></td><td>String</td></tr>
+        <tr><td><code>MoneyAccountInMoney</code></td><td><code>pay_amt</code></td><td>마스터와 동일</td></tr>
+        <tr><td>(fixed)</td><td><code>remark</code></td><td>null</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>카드사 Lookup 쿼리</h2>
+    <p class="desc" style="margin-bottom:10px;"><code>card_comp_nm</code>은 아래 쿼리로 조회한다.</p>
+    <ul class="warn-list">
+      <li><code>SELECT item_val01 FROM base_scm.cco_bz_val WHERE cate_cd = 'CARDINFO' AND item_val02 = :cardCompCd</code></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Upsert 전략 &amp; 삭제 순서</h2>
+    <ul class="warn-list">
+      <li><strong>Delete 순서:</strong> sbl_colbill_detail 먼저 삭제 (FK 제약) → 그 다음 sbl_colbill 삭제</li>
+      <li><strong>마스터 Upsert:</strong> <code>ON CONFLICT (colbill_id)</code> — creator, create_dtime 제외</li>
+      <li><strong>상세 Upsert:</strong> <code>ON CONFLICT (colbill_id, cust_cd)</code> — colbill_detail_id, creator, create_dtime 제외</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

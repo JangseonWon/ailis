@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>BiFileController · Backend API 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; --accent-soft:#e6f3f2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; --accent-soft:#16302d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 6px; font-size:1.5rem; }
+.route { font-family:ui-monospace,Consolas,monospace; font-size:0.95rem; color:var(--accent); margin-bottom:18px; }
+.badge { font-size:0.7rem; background:var(--accent-soft); color:var(--accent); padding:1px 6px; border-radius:4px; margin-left:8px; vertical-align:middle; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; margin:6px 0 0; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:4px; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+.m { display:inline-block; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:4px; color:#fff; margin-right:8px; vertical-align:middle; }
+.m-get{background:#2f855a} .m-post{background:#2b6cb0} .m-put{background:#b7791f} .m-delete{background:#c53030} .m-patch{background:#0f6e6e}
+.path{font-family:ui-monospace,Consolas,monospace; font-size:0.92rem; vertical-align:middle;}
+.opname{float:right; color:var(--muted); font-size:0.8rem;}
+.req{color:#c53030; font-weight:600;}
+.opt{color:var(--muted);}
+.sub{margin:14px 0 4px;font-weight:600;font-size:0.82rem;color:var(--muted);}
+.note{font-size:0.82rem; color:var(--muted); margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">API 목록</a> <span class="sep">›</span> ex-gateway <span class="sep">›</span> <span>BiFileController</span></div>
+  <h1>BiFileController <span class="note" style="display:inline">(@Tag: "BI 파일 등록 API")</span></h1>
+  <div class="route">/samples</div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/samples/{id}/services/{code}/files/{file}</span><span class="opname">register</span></div>
+    <p class="desc">BI 파일 등록 (SFTP 업로드 후 호출) — 별도 요청 바디 없이 SFTP 경로 조회 후 파일 존재 시 링크 저장. 파일 미존재 시 404 Not Found</p>
+    <p class="sub">Path Parameters</p>
+    <table>
+      <tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>id</td><td>String</td><td class="req">필수</td><td>의뢰일자+번호 형식 식별자 (파싱하여 tstReqDt/tstReqNo 추출)</td></tr>
+      <tr><td>code</td><td>String</td><td class="req">필수</td><td>검사 코드</td></tr>
+      <tr><td>file</td><td>String (와일드카드, 확장자 포함)</td><td class="req">필수</td><td>SFTP에 업로드된 파일명</td></tr>
+    </table>
+    <p class="sub">Response — ResponseEntity&lt;Any&gt; (성공 시 200 OK 빈 본문; 파일 미존재 시 404 + {"message": "..."})</p>
+    <p class="note">SFTP 경로: <code>{basePath}/{id 앞 8자}/{id}{code}/{file}</code>. 저장되는 다운로드 URL은 <code>{downloadDomain}/samples/{id}/services/{code}/files/{file}</code> (내부적으로 req-service의 saveTstLinkRst 호출, TstLinkRstInnerResponse 구조로 저장됨).</p>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>사용자 설정 · AILIS 화면 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:1000px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 4px; font-size:1.5rem; }
+.route { font-size:0.8rem; color:var(--muted); font-family:monospace; margin-bottom:18px; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; }
+.screenshot { max-width:100%; border:1px solid var(--border); border-radius:6px; }
+.shots { display:flex; flex-wrap:wrap; gap:16px; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">화면 목록</a> <span class="sep">›</span> FO-UI <span class="sep">›</span> <span>사용자 설정</span></div>
+  <h1>사용자 설정</h1>
+  <div class="route">/Settings</div>
+  <div class="card"><h2>화면 설명</h2><p class="desc">병원(고객) 소속 사용자 계정을 관리하는 화면. 좌측 상단 메뉴에는 노출되지 않고 직접 URL로만 접근 가능(숨김 메뉴).</p></div>
+  <div class="card"><h2>스크린샷 (국내 / 해외 비교)</h2><div class="shots"><div style="flex:1 1 320px;"><div class="desc" style="margin-bottom:6px;">국내 계정</div><img class="screenshot" src="../assets/fo-settings.jpg" alt="사용자 설정 - 국내 계정"></div><div style="flex:1 1 320px;"><div class="desc" style="margin-bottom:6px;">해외 계정</div><img class="screenshot" src="../assets/fo-settings-overseas.jpg" alt="사용자 설정 - 해외 계정"></div></div></div>
+  <div class="card"><h2>검색 필터</h2><table><tr><th>사용자ID / User ID</th><td>텍스트 검색</td></tr><tr><th>사용자명 / User Name</th><td>텍스트 검색</td></tr><tr><th>로그인가능여부 / Login Status</th><td>가능/불가 라디오</td></tr></table></div>
+  <div class="card"><h2>버튼</h2><table><tr><th>버튼명</th><th>설명</th></tr><tr><th>조회 / Search</th><td>조건으로 검색</td></tr><tr><th>등록 / Register</th><td>신규 사용자 등록</td></tr><tr><th>취소 / Cancel, 저장 / Save (상세)</th><td>선택 사용자 정보 수정</td></tr></table></div>
+  <div class="card"><h2>그리드 / 목록</h2><p class="desc">그리드: 사용자ID/고객구분/사용자명/연락처/사용여부/등록자/등록일시. 행 선택 시 우측에 상세 폼(사용자명, 사용자ID, 고객구분, 연락처, 사용여부, 비밀번호, 비밀번호 확인).</p></div>
+  <div class="card"><h2>하위 화면 — "등록" 버튼</h2><p class="desc">별도 페이지 없이 동일 화면 우측 패널이 빈 입력 폼으로 전환된다(행 선택 시의 수정 폼과 필드 구성 동일: 사용자명, 사용자ID, 고객구분, 연락처, 사용여부, 비밀번호, 비밀번호 확인). 버튼: 취소, 저장.</p><img class="screenshot" src="../assets/fo-settings-new.jpg" alt="사용자 설정 - 신규 등록"></div>
+</div>
+</body>
+</html>

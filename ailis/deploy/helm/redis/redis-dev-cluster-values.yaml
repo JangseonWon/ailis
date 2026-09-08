@@ -1,0 +1,45 @@
+# redis-dev-cluster-values.yaml
+# 개발용 Redis Cluster (운영 대비 축소 스펙)
+# 운영: Leader 3 + Follower 3 = 6노드
+# 개발: Leader 3 + Follower 0 = 3노드 (Follower 비활성화)
+# 참고: https://github.com/OT-CONTAINER-KIT/redis-operator/blob/main/charts/redis-cluster/values.yaml
+
+redisCluster:
+  clusterSize: 3              # Leader(Master) 노드 개수 (Redis Cluster 최소 3)
+  follower:
+    replicas: 0               # Follower 비활성화 → 총 3노드로 축소
+  clusterVersion: v7          # Redis 버전
+  persistenceEnabled: false   # 인메모리 전용
+
+  # 이미지 설정
+  image: quay.io/opstree/redis
+  tag: v7.0.15
+  imagePullPolicy: IfNotPresent
+
+  # 비밀번호 설정
+  redisSecret:
+    secretName: "redis-password-secret"
+    secretKey: "password"
+
+  # 리소스 설정 (운영 대비 축소)
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "128Mi"
+    limits:
+      cpu: "500m"
+      memory: "512Mi"
+
+# Redis 추가 설정
+externalConfig:
+  enabled: true
+  data: |
+    cluster-preferred-endpoint-type hostname
+    cluster-node-timeout 15000
+
+# 모니터링 비활성화
+redisExporter:
+  enabled: false
+
+serviceMonitor:
+  enabled: false

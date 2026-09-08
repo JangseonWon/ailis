@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>AmtChgController · Backend API 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; --accent-soft:#e6f3f2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; --accent-soft:#16302d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 6px; font-size:1.5rem; }
+.route { font-family:ui-monospace,Consolas,monospace; font-size:0.95rem; color:var(--accent); margin-bottom:18px; }
+.badge { font-size:0.7rem; background:var(--accent-soft); color:var(--accent); padding:1px 6px; border-radius:4px; margin-left:8px; vertical-align:middle; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; margin:6px 0 0; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:4px; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+.m { display:inline-block; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:4px; color:#fff; margin-right:8px; vertical-align:middle; }
+.m-get{background:#2f855a} .m-post{background:#2b6cb0} .m-put{background:#b7791f} .m-delete{background:#c53030} .m-patch{background:#0f6e6e}
+.path{font-family:ui-monospace,Consolas,monospace; font-size:0.92rem; vertical-align:middle;}
+.opname{float:right; color:var(--muted); font-size:0.8rem;}
+.req{color:#c53030; font-weight:600;}
+.opt{color:var(--muted);}
+.sub{margin:14px 0 4px;font-weight:600;font-size:0.82rem;color:var(--muted);}
+.note{font-size:0.82rem; color:var(--muted); margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">API 목록</a> <span class="sep">›</span> req-service <span class="sep">›</span> <span>AmtChgController</span></div>
+  <h1>AmtChgController</h1>
+  <div class="route">/api/rbs/amt-change — 금액변경 Controller</div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/rbs/amt-change</span><span class="opname">getAmtChgList (getAmtChgPage)</span></div>
+    <p class="desc">시검/취소 관리 목록</p>
+    <p class="sub">Query Parameters — AmtChgSearchParam (hidden) + Pageable (기본 page=0, size=15, + JWT 인증정보)</p>
+    <table>
+      <tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>startReqDt / endReqDt / startCreateDt / endCreateDt</td><td>String?</td><td class="opt">선택</td><td>의뢰일자/등록일자 범위</td></tr>
+      <tr><td>startReqNo / endReqNo</td><td>Long?</td><td class="opt">선택</td><td>의뢰번호 범위</td></tr>
+      <tr><td>directAcctCd, directCdNm, custCd, custCdNm</td><td>String?</td><td class="opt">선택</td><td>거래처/고객 검색조건</td></tr>
+      <tr><td>custCds / directCds</td><td>List&lt;String&gt;</td><td class="opt">선택</td><td>고객/거래처 코드 목록</td></tr>
+      <tr><td>creator, creatorNm, creatorIdNm</td><td>String?</td><td class="opt">선택</td><td>등록자 검색조건</td></tr>
+      <tr><td>creators</td><td>List&lt;String&gt;</td><td class="opt">선택</td><td>등록자 목록</td></tr>
+      <tr><td>patientNm / patientId / tstCd</td><td>String?</td><td class="opt">선택</td><td>수진자명/ID/검사코드</td></tr>
+      <tr><td>lastApprStatCd / priceChangeCd</td><td>String?</td><td class="opt">선택</td><td>승인상태/가격변경 코드</td></tr>
+      <tr><td>myApproval</td><td>Boolean</td><td class="opt">선택 (기본 false)</td><td>내 결재 필터</td></tr>
+      <tr><td>tstLargeCateCd / tstMediumCateCd / deptCd</td><td>String?</td><td class="opt">선택</td><td>검사분류/부서 코드</td></tr>
+    </table>
+    <p class="sub">Response — Page&lt;AmtChgListResponse&gt;</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>amtChgId</td><td>String</td><td>금액변경 ID</td></tr>
+      <tr><td>tstReqDt / tstReqNo / tstCd</td><td>LocalDate / Long / String</td><td>의뢰일자/번호/검사코드</td></tr>
+      <tr><td>tstNm, custCd, custNm, directCustNm, patientNm</td><td>String?</td><td>검사명/고객코드·명/거래처명/수진자명</td></tr>
+      <tr><td>stndPrice, demandCharge, supval, addtax</td><td>BigDecimal?</td><td>기준가/청구수가/공급가액/부가세</td></tr>
+      <tr><td>beforeChangePrice / afterChangePrice</td><td>BigDecimal?</td><td>변경 전/후 금액</td></tr>
+      <tr><td>priceChangeCd / priceChangeNm / remark</td><td>String?</td><td>변경사유 코드/명/비고</td></tr>
+      <tr><td>oldTstReqDt / oldTstReqNo</td><td>LocalDate? / Long?</td><td>이전 의뢰일자/번호</td></tr>
+      <tr><td>apprLvlCd / apprLvlNm / currApprSeq / apprInfoNo / apprSubmsDtime</td><td>-</td><td>결재 관련 정보</td></tr>
+      <tr><td>lastApprStatCd / lastApprStatNm / currApproverNm</td><td>String?</td><td>최종 승인상태/현재 승인자</td></tr>
+      <tr><td>creator / creatorNm / createDtime</td><td>String? / String? / LocalDateTime?</td><td>등록 정보</td></tr>
+      <tr><td>canApproveThisItem / canDeleteThisItem</td><td>Boolean</td><td>승인/삭제 가능 여부 (권한 플래그)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/rbs/amt-change/{amtChgId}</span><span class="opname">getAmtChgDetail</span></div>
+    <p class="desc">시검/취소 상세 조회</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>amtChgId</td><td>String</td><td class="req">필수</td><td>금액변경 ID</td></tr></table>
+    <p class="sub">Response — AmtChgDetailResponse</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>amtChgId / tstReqDt / tstReqNo / tstCd</td><td>String / LocalDate / Long / String</td><td>금액변경 ID/의뢰일자/번호/검사코드</td></tr>
+      <tr><td>tstNm</td><td>String?</td><td>검사명</td></tr>
+      <tr><td>beforeChangePrice, afterChangePrice, priceChangeCd</td><td>BigDecimal? / BigDecimal? / String?</td><td>변경 전/후 금액, 변경사유</td></tr>
+      <tr><td>oldTstReqDt / oldTstReqNo / remark</td><td>LocalDate? / Long? / String?</td><td>이전 의뢰정보/비고</td></tr>
+      <tr><td>beforeSupval, beforeAddtax, afterSupval, afterAddtax</td><td>BigDecimal?</td><td>변경 전/후 공급가액·부가세</td></tr>
+      <tr><td>lastApprStatCd / creator</td><td>String?</td><td>승인상태/등록자</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/rbs/amt-change</span><span class="opname">registerAmtChg</span></div>
+    <p class="desc">시검/취소 신규 등록</p>
+    <p class="sub">Request Body — AmtChgRegisterCommand</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>tstReqDt / tstReqNo / tstCd</td><td>LocalDate / Long / String</td><td class="req">필수</td><td>의뢰일자/번호/검사코드</td></tr>
+      <tr><td>beforeChangePrice, afterChangePrice, priceChangeCd, oldTstReqDt, oldTstReqNo, remark, beforeSupval, beforeAddtax, afterSupval, afterAddtax</td><td>-</td><td class="opt">선택</td><td>변경 전/후 금액·사유·이전의뢰정보</td></tr>
+    </table>
+    <p class="sub">Response — String (등록된 amtChgId)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-put">PUT</span><span class="path">/api/rbs/amt-change/{amtChgId}</span><span class="opname">updateAmtChg</span></div>
+    <p class="desc">시검/취소 수정 (LAST_T 상태에서만 가능)</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>amtChgId</td><td>String</td><td class="req">필수</td><td>금액변경 ID</td></tr></table>
+    <p class="sub">Request Body — AmtChgUpdateCommand (의뢰 정보 제외, 위 등록 필드와 동일한 나머지 항목)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-delete">DELETE</span><span class="path">/api/rbs/amt-change/{amtChgId}</span><span class="opname">deleteAmtChg</span></div>
+    <p class="desc">시검/취소 삭제</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>amtChgId</td><td>String</td><td class="req">필수</td><td>금액변경 ID</td></tr></table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/rbs/amt-change/request-approval</span><span class="opname">requestApproval</span></div>
+    <p class="desc">시검/취소 결재 요청</p>
+    <p class="sub">Query Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>amtChgId</td><td>String</td><td class="req">필수</td><td>금액변경 ID</td></tr></table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/rbs/amt-change/approve</span><span class="opname">approveAmtChg</span></div>
+    <p class="desc">승인</p>
+    <p class="sub">Request Body — AmtChgApproveRequest</p>
+    <table><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>amtChgId</td><td>String</td><td class="req">필수</td><td>금액변경 ID</td></tr><tr><td>apprMemo</td><td>String?</td><td class="opt">선택</td><td>승인 메모</td></tr></table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/rbs/amt-change/apprLine</span><span class="opname">getApprovalLine</span></div>
+    <p class="desc">승인라인 조회</p>
+    <p class="sub">Query Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>userId / apprDocTypeCd</td><td>String</td><td class="req">필수</td><td>사용자 ID/결재문서유형 코드</td></tr></table>
+    <p class="sub">Response — List&lt;ApprovalLineResponse&gt; (apprSeq, apprPersonEmpNo, deptNm?, userNm?, jbpoNm?)</p>
+  </div>
+</div>
+</body>
+</html>

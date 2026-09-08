@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form id="reportTemplate" style="width:100%;min-height:100%;" method="get">1</form>
+</body>
+<SCRIPT LANGUAGE="JavaScript">
+    window.onload = function () {
+        var dsHeader = {};
+        dsHeader.col_0 = "테스트 검사";
+        dsHeader.col_1 = "";
+        dsHeader.col_2 = "테스트 병원";
+        dsHeader.col_3 = "";
+        dsHeader.col_4 = "";
+        dsHeader.col_5 = "";
+        dsHeader.col_6 = "";
+        dsHeader.col_7 = "";
+        dsHeader.col_8 = "";
+        dsHeader.col_9 = "";
+        dsHeader.col_10 = "";
+        var keys = Object.keys(dsHeader);
+        var JSONOut = '{';
+        for (let i = 0; i < keys.length; i++) {
+            JSONOut = JSONOut + `"${keys[i]}":"${dsHeader[keys[i]]}",`;
+        }
+        JSONOut = JSONOut + '}';
+
+        var formPath = "http://localhost:8899/api/reportTemplate";
+        var _params = {dsHeader: JSONOut};
+        var form = document.getElementById("reportTemplate");
+        form.setAttribute("action", formPath);
+        form.setAttribute("target", "_blank");
+        form.setAttribute("dataType", "json");
+        for (var i in _params) {
+            if (_params.hasOwnProperty(i)) {
+                var input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = i;
+                input.value = encodeURI(_params[i]);
+                form.appendChild(input);
+            }
+        }
+
+        document.body.appendChild(form);
+        form.submit();
+        document.body.removeChild(form);
+    }
+</SCRIPT>
+</html>

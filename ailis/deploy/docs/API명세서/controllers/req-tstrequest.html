@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>TstRequestController · Backend API 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; --accent-soft:#e6f3f2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; --accent-soft:#16302d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 6px; font-size:1.5rem; }
+.route { font-family:ui-monospace,Consolas,monospace; font-size:0.95rem; color:var(--accent); margin-bottom:18px; }
+.badge { font-size:0.7rem; background:var(--accent-soft); color:var(--accent); padding:1px 6px; border-radius:4px; margin-left:8px; vertical-align:middle; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; margin:6px 0 0; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:4px; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+.m { display:inline-block; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:4px; color:#fff; margin-right:8px; vertical-align:middle; }
+.m-get{background:#2f855a} .m-post{background:#2b6cb0} .m-put{background:#b7791f} .m-delete{background:#c53030} .m-patch{background:#0f6e6e}
+.path{font-family:ui-monospace,Consolas,monospace; font-size:0.92rem; vertical-align:middle;}
+.opname{float:right; color:var(--muted); font-size:0.8rem;}
+.req{color:#c53030; font-weight:600;}
+.opt{color:var(--muted);}
+.sub{margin:14px 0 4px;font-weight:600;font-size:0.82rem;color:var(--muted);}
+.note{font-size:0.82rem; color:var(--muted); margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">API 목록</a> <span class="sep">›</span> req-service <span class="sep">›</span> <span>TstRequestController</span></div>
+  <h1>TstRequestController <span class="note" style="display:inline">(@Tag: "Request Controller")</span></h1>
+  <div class="route">/api/rbs/requests — 의뢰 Controller</div>
+
+  <div class="card">
+    <div><span class="m m-put">PUT</span><span class="path">/api/rbs/requests</span><span class="opname">saveTstRequest</span></div>
+    <p class="desc">접수 검사의뢰 저장 (수진자 + 검체 + 검사항목 + 참조항목 + 히스토리). tstReqStatCd·hstCd·hstMemo는 프론트에서 전달; 모든 저장 요청에서 히스토리 자동 생성 (RQST_W 제외). <code>@Valid</code> 적용</p>
+    <p class="sub">Request Body — TstRequestSaveCommand</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>custCd / directAcctCd</td><td>String</td><td class="req">필수 (@NotBlank)</td><td>고객코드/직접거래처코드</td></tr>
+      <tr><td>tstReqDt / tstReqNo</td><td>LocalDate / Long</td><td class="req">필수 (@NotNull)</td><td>의뢰일자/번호</td></tr>
+      <tr><td>tstReqPathCd</td><td>String?</td><td class="opt">선택</td><td>접수경로 코드</td></tr>
+      <tr><td>tstReqDivCd / tstReqStatCd</td><td>String</td><td class="req">필수 (@NotBlank)</td><td>의뢰구분/상태 코드</td></tr>
+      <tr><td>patNm</td><td>String</td><td class="req">필수 (@NotBlank)</td><td>수진자명</td></tr>
+      <tr><td>patRrn1, patRrn2, patGenderCd, patBday, patAge, patEmail, directAcctBar, hospChartNo, memo, remark, mediSbjtNm, drNm, sikRoom, spcmTakeDt, spcmCnt</td><td>-</td><td class="opt">선택</td><td>수진자 상세 정보</td></tr>
+      <tr><td>reportLanCd</td><td>String</td><td class="req">필수 (@NotBlank)</td><td>결과지 언어</td></tr>
+      <tr><td>reqRegYn / agmtRegYn</td><td>Boolean</td><td class="opt">선택 (기본 false)</td><td>의뢰서/동의서 등록 여부</td></tr>
+      <tr><td>spcmStatCd</td><td>String</td><td class="opt">선택 (기본 "SPCM_ST_S00")</td><td>검체 상태 코드</td></tr>
+      <tr><td>tstItems</td><td>List&lt;TstItemSaveCommand&gt;?</td><td class="opt">선택 (@Valid)</td><td>검사항목 (tstCd, spcmCd?)</td></tr>
+      <tr><td>specimens</td><td>List&lt;SpcmSaveCommand&gt;?</td><td class="opt">선택 (@Valid)</td><td>검체 (spcmNo, spcmCd, spcmStatCd, spcmMemo?, spcmTakeDt?, spcmStrgDtime?, removeYn)</td></tr>
+      <tr><td>refItems</td><td>List&lt;RefItemSaveCommand&gt;?</td><td class="opt">선택 (@Valid)</td><td>참조항목 (refCd, refCont)</td></tr>
+      <tr><td>hstCd</td><td>String</td><td class="req">필수 (@NotBlank, 프론트 값)</td><td>히스토리 코드</td></tr>
+      <tr><td>hstMemo</td><td>String?</td><td class="opt">선택</td><td>히스토리 메모</td></tr>
+    </table>
+    <p class="sub">Response — TstRequestSaveResponse (patientId, tstReqDt, tstReqNo)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/rbs/requests/validation/{tstReqDt}/{tstReqNo}</span><span class="opname">checkDuplicateRequestCd</span></div>
+    <p class="desc">의뢰 코드 중복 체크</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>tstReqDt / tstReqNo</td><td>LocalDate / Long</td><td class="req">필수</td><td>의뢰일자/번호</td></tr></table>
+    <p class="sub">Response — Boolean (존재 여부)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/rbs/requests/{tstReqDt}/{tstReqNo}</span><span class="opname">findTstRequestByTstReqDtAndTstReqNo (getRequestDetail)</span></div>
+    <p class="desc">접수 검사의뢰 조회</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>tstReqDt / tstReqNo</td><td>LocalDate / Long</td><td class="req">필수</td><td>의뢰일자/번호</td></tr></table>
+    <p class="sub">Response — TstRequestDetailResponse</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>patientId / tstReqDt / tstReqNo</td><td>String / LocalDate / Long</td><td>수진자 UUID/의뢰일자/번호</td></tr>
+      <tr><td>patNm, hospChartNo, patRrn1, patBday, patAge, patGenderCd, mediSbjtNm, sikRoom, drNm, spcmTakeDt, spcmCnt, memo</td><td>-</td><td>수진자 상세</td></tr>
+      <tr><td>tstReqDivCd, tstReqStatCd, reportLanCd</td><td>String? / String? / String</td><td>구분/상태/결과지언어</td></tr>
+      <tr><td>directAcctCd / custCd / atchFileGrupId</td><td>String / String / String?</td><td>직접거래처/고객코드/첨부그룹</td></tr>
+      <tr><td>telNo, custNm, branchCd, bzoffiCd</td><td>String?</td><td>고객사 조인 정보 (sales-service)</td></tr>
+      <tr><td>salsPics</td><td>List&lt;SalesPicResponse&gt;?</td><td>영업담당자 목록</td></tr>
+      <tr><td>tstItems</td><td>List&lt;TstItemResponse&gt;?</td><td>검사항목 목록 (tstCd, tstNm, spcmCd?, spcmNm?, awbNo?, awbCom?, creator, createDtime)</td></tr>
+      <tr><td>refItems</td><td>List&lt;RefItemResponse&gt;?</td><td>참조항목 목록 (refItemId, refCd, refNm, refCont, creator, createDtime, updater, updateDtime)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-delete">DELETE</span><span class="path">/api/rbs/requests</span><span class="opname">deleteTstRequests</span></div>
+    <p class="desc">접수 검사의뢰 삭제 (응답 상태 204 No Content)</p>
+    <p class="sub">Request Body — List&lt;TstRequestSearchParam&gt;</p>
+    <p class="note">⚠ 미확인 — TstRequestSearchParam 상세 필드 미확인 (본 삭제 API에서 검색조건으로 사용)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/rbs/requests/{tstReqDt}/{tstReqNo}/ref-items</span><span class="opname">findRefItemsByTstReqDtAndTstReqNo (getRefItems)</span></div>
+    <p class="desc">접수 검사의뢰 참조정보 조회</p>
+    <p class="sub">Path Parameters (위와 동일)</p>
+    <p class="sub">Response — List&lt;RefItemResponse&gt; (위 참조 참고)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/rbs/requests/{tstReqDt}/{tstReqNo}/ref-items</span><span class="opname">addRefItems</span></div>
+    <p class="desc">접수 검사의뢰 참조정보 추가/수정 (응답 상태 204 No Content, <code>@Valid</code> 적용)</p>
+    <p class="sub">Path Parameters (위와 동일)</p>
+    <p class="sub">Request Body — RefItemAddCommand</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>refItems</td><td>List&lt;RefItemSaveCommand&gt;</td><td class="req">필수</td><td>참조항목 (refCd, refCont)</td></tr>
+      <tr><td>hstCd</td><td>String</td><td class="req">필수 (@NotBlank)</td><td>히스토리 코드</td></tr>
+      <tr><td>hstMemo</td><td>String?</td><td class="opt">선택</td><td>히스토리 메모</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-delete">DELETE</span><span class="path">/api/rbs/requests/{tstReqDt}/{tstReqNo}/ref-items</span><span class="opname">deleteRefItems</span></div>
+    <p class="desc">접수 검사의뢰 참조정보 삭제 (응답 상태 204 No Content, <code>@Valid</code> 적용)</p>
+    <p class="sub">Path Parameters (위와 동일)</p>
+    <p class="sub">Request Body — RefItemDeleteCommand</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>refCds</td><td>List&lt;String&gt;</td><td class="req">필수</td><td>삭제할 참조코드 목록</td></tr>
+      <tr><td>hstCd</td><td>String</td><td class="req">필수 (@NotBlank)</td><td>히스토리 코드</td></tr>
+      <tr><td>hstMemo</td><td>String?</td><td class="opt">선택</td><td>히스토리 메모</td></tr>
+    </table>
+  </div>
+</div>
+</body>
+</html>

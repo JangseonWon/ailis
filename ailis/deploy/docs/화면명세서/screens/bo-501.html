@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>국내거래처청구관리 · AILIS 화면 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:900px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 18px; font-size:1.5rem; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; }
+.screenshot { max-width:100%; border:1px solid var(--border); border-radius:6px; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">화면 목록</a> <span class="sep">›</span> 청구수금 <span class="sep">›</span> <span>국내거래처청구관리</span></div>
+  <h1>국내거래처청구관리</h1>
+  <div class="card"><h2>화면 설명</h2><p class="desc">국내 거래처 대상 청구서를 생성·출력하는 화면. 기간·거래처 조건으로 의뢰내역을 집계해 청구리스트를 만들고, 청구서 미리보기/출력을 지원한다.</p></div>
+  <div class="card"><h2>스크린샷</h2><img class="screenshot" src="../assets/bo-501.jpg" alt="국내거래처청구관리 화면"></div>
+  <div class="card"><h2>검색 필터</h2><table><tr><th>청구구분</th><td>드롭다운 선택</td></tr><tr><th>청구기간</th><td>기간 검색</td></tr><tr><th>거래처코드/명</th><td>텍스트 검색</td></tr><tr><th>영업소</th><td>드롭다운 선택</td></tr></table></div>
+  <div class="card"><h2>버튼</h2><table><tr><th>버튼명</th><th>설명</th></tr><tr><th>초기화</th><td>조건 초기화</td></tr><tr><th>조회</th><td>조건으로 목록 검색</td></tr><tr><th>청구서생성</th><td>선택 거래처 청구서 생성</td></tr><tr><th>Excel 아이콘</th><td>청구리스트 엑셀 다운로드</td></tr><tr><th>청구서미리보기</th><td>생성된 청구서 미리보기</td></tr><tr><th>청구서출력</th><td>청구서 인쇄/출력</td></tr></table></div>
+  <div class="card"><h2>그리드 / 목록</h2><p class="desc">청구리스트(청구/고객코드/고객명/영업소/청구기준일/기준수가/공급가액/부가세액/청구수가/할인금액/할인율/생성자/생성일시 + 합계행) + 우측 출력옵션 패널(의뢰기간/의뢰코드/0원 표시/기준수가/소계합계/안내사항) + 하단 의뢰내역 그리드(의뢰일자/의뢰번호/의뢰구분/수진자명/차트번호/재수탁거래처/카테고리/검사코드/검사항목명/기준수가/공급가액/부가세액/청구수가/할인율/등록자ID/등록일시/메모).</p></div>
+  <div class="card"><h2>하위 화면 — "청구서미리보기" / "청구서출력"</h2><p class="desc">별도 페이지가 아니라 <code>window.open()</code>으로 청구서 리포트를 새 브라우저 탭에 여는 기능. 사전 조건: ① 청구리스트에서 최소 1건 선택, ② 우측 출력옵션에서 "항목별" 또는 "수진자별" 중 하나를 반드시 체크(둘 다 비어있으면 "항목 출력 또는 환자 출력 중 하나를 선택해주세요" 오류 발생). "청구서출력"은 동일 리포트를 인쇄 페이지로 여는 기능이다.</p></div>
+</div>
+</body>
+</html>

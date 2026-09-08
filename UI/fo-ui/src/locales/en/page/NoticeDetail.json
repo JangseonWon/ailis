@@ -1,0 +1,13 @@
+{
+  "title": "Notice Detail",
+  "form": {
+    "attachment": "Attachments"
+  },
+  "prev": "Previous",
+  "noPrev": "No previous post.",
+  "next": "Next",
+  "noNext": "No next post.",
+  "btn": {
+    "list": "List"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "menu": {
+    "testManual": "View Test Information",
+    "testRequest": "Test Registration",
+    "testRequestSub": "Registration",
+    "testExcelUpload": "Excel Upload",
+    "testResult": "View Genetic Test Results",
+    "resultRegister": "Result Registration",
+    "settings": "User Settings",
+    "hospital": "Hospital Registration"
+  },
+  "notice": "Notice",
+  "userManual": "User Guide",
+  "logout": "Logout",
+  "login": "Login",
+  "userSuffix": ""
+}

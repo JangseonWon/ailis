@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>메일/SMS템플릿관리 · AILIS 화면 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:900px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 18px; font-size:1.5rem; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; }
+.screenshot { max-width:100%; border:1px solid var(--border); border-radius:6px; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">화면 목록</a> <span class="sep">›</span> 시스템관리 <span class="sep">›</span> 커뮤니케이션관리 <span class="sep">›</span> <span>메일/SMS템플릿관리</span></div>
+  <h1>메일/SMS템플릿관리</h1>
+  <div class="card"><h2>화면 설명</h2><p class="desc">이메일/SMS 발송에 사용하는 템플릿을 관리하는 화면. 템플릿 본문에 #TRC_XX# 형태의 치환 변수(검사코드, 고객명, 수진자명 등)를 삽입할 수 있다.</p></div>
+  <div class="card"><h2>스크린샷</h2><img class="screenshot" src="../assets/bo-717.jpg" alt="메일/SMS템플릿관리 화면"></div>
+  <div class="card"><h2>검색 필터</h2><table><tr><th>템플릿 유형</th><td>드롭다운 선택</td></tr><tr><th>사용여부</th><td>드롭다운 선택</td></tr></table></div>
+  <div class="card"><h2>버튼</h2><table><tr><th>버튼명</th><th>설명</th></tr><tr><th>초기화</th><td>조건 초기화</td></tr><tr><th>조회</th><td>조건으로 목록 검색</td></tr><tr><th>신규등록</th><td>신규 템플릿 등록</td></tr><tr><th>삭제</th><td>선택 템플릿 삭제</td></tr><tr><th>저장</th><td>템플릿 내용 저장</td></tr></table></div>
+  <div class="card"><h2>그리드 / 목록</h2><p class="desc">좌측: 템플릿 목록(NO/템플릿유형/템플릿명). 우측: 템플릿 설정(유형, 사용여부, 템플릿명, 리치텍스트 내용) + 지원문자목록 참조 패널(검사코드/검사명/고객코드/고객명/수진자명/의뢰일자/의뢰번호 등 #TRC_*# 변수).</p></div>
+</div>
+</body>
+</html>

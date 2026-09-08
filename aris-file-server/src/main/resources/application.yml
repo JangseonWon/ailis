@@ -1,0 +1,16 @@
+server:
+  port: 61230
+  ssl:
+    key-store: file:C:/aris-file-server/aris-download.pfx
+    key-store-password: changeit
+    key-store-type: PKCS12
+
+app:
+  base-path: D:/TEST/ailis-storage/ailis-prod/ailis-upload-pvc/biresultfile
+  genome-auth-url: https://api-genome.nlis.gclabs.net/v1/GenomeAuth
+  labs-id: admin
+  labs-pwd: "${LABS_PWD:!1234}"
+
+logging:
+  level:
+    com.idrsys.ailis.fileserver: DEBUG

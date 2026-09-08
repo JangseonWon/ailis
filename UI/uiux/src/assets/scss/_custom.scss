@@ -1,0 +1,72 @@
+.cn-calendar {
+  .cn-date-input {
+    background-image: url('../images/icon_calendar.svg');
+    background-position: 10px center;
+    background-repeat: no-repeat;
+    background-size: 24px;
+    @apply pl-[38px]
+  }
+}
+
+.cn-datatable {
+  .cn-checkbox {
+    .p-icon {
+      color: white;
+    }
+  }
+}
+
+.cn-body-cell {
+  .cn-checkbox {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: auto;
+  }
+
+  .cn-radio {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: auto;
+  }
+}
+
+.cn-field-style {
+  &-default {
+    .cn-label-wrap {
+      .cn-label {
+        @apply text-gray-20 text-base
+      }
+
+      @apply before:bg-gray-20 before:absolute before:left-[3px] before:top-1/2 before:h-1 before:w-1 before:-translate-y-1/2 before:rounded-full
+    }
+  }
+
+  &-accent {
+    .cn-label-wrap {
+      .cn-label {
+        @apply text-blue-60 text-base
+      }
+
+      @apply before:bg-blue-60 before:absolute before:left-[3px] before:top-1/2 before:h-1 before:w-1 before:-translate-y-1/2 before:rounded-full
+    }
+  }
+
+  &-required {
+    .cn-label-wrap {
+      .cn-label {
+        @apply text-gray-20 text-base
+      }
+
+      background-image: url('../images/icon_asterisk.svg');
+      background-position: 0 center;
+      background-repeat: no-repeat;
+      background-size: 10px;
+    }
+  }
+
+  .cn-label-wrap {
+    @apply relative py-[3px] pl-3 min-w-[102px]
+  }
+}

@@ -1,0 +1,6 @@
+jwt:
+  secretkey: ${JWT_SECRET_KEY}
+  access-token:
+    timeout: 300
+  refresh-token:
+    timeout: 1800

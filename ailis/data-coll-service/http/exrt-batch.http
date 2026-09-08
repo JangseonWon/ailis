@@ -1,0 +1,68 @@
+@base-service =  http://localhost:8001
+### 관리자 Login (base-service)
+POST {{base-service}}/api/auth/adminLogin
+Content-Type: application/json
+Accept: application/json
+
+{
+  "adminId": "TEST003",
+  "passwd": "test1234"
+}
+
+> {%
+    client.global.set("accessToken", response.headers.valuesOf("Set-Cookie")
+        .find(function(cookie) { return (cookie.split(";")[0].split("=")[0] === "accessToken"); }).split(";")[0].split("=")[1]
+    );
+    client.global.set("refreshToken", response.headers.valuesOf("Set-Cookie")
+        .find(cookie => cookie.split(";")[0].split("=")[0] === "refreshToken").split(";")[0].split("=")[1]
+    );
+    client.log("global 쿠키: accessToken="+client.global.get("accessToken") + "\n          refreshToken="+ client.global.get("refreshToken"));
+%}
+
+### 환율 API 직접 테스트 (한국수출입은행)
+GET https://oapi.koreaexim.go.kr/site/program/financial/exchangeJSON?authkey={{EXIM_KEY}}&data=AP01&searchdate=20260202
+Accept: application/json
+
+### 배치 작업 목록 조회 (EXRT_DATA_SYNC_JOB 확인)
+GET {{base-service}}/api/base/batch-jobs
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+### 환율 배치 수동 실행 (오늘 날짜)
+POST {{base-service}}/api/batch/run
+Content-Type: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+{
+  "jobId": "EXRT_DATA_SYNC_JOB",
+  "params": {
+    "searchDate": "20251229"
+  }
+}
+
+### 환율 배치 수동 실행 (특정 날짜)
+POST {{base-service}}/api/batch/run
+Content-Type: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+{
+  "jobId": "EXRT_DATA_SYNC_JOB",
+  "params": {
+    "searchDate": "20251124"
+  }
+}
+
+### 배치 실행 결과 조회
+GET {{base-service}}/api/batch-jobs/result?page=0&size=10
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+### sales-service에서 환율 데이터 조회 (오늘)
+GET {{base-service}}/api/sals/custs/exrt?stndDtFrom=2025-12-29&stndDtTo=2025-12-29&page=0&size=15
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+### sales-service에서 환율 데이터 조회 (특정 날짜)
+GET {{base-service}}/api/sals/custs/exrt?stndDtFrom=2025-11-24&stndDtTo=2025-11-24&page=0&size=15
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+### sales-service에서 환율 데이터 조회 (전체)
+GET {{base-service}}/api/sals/custs/exrt?page=0&size=15
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}

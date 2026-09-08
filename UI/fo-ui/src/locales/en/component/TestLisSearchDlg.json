@@ -1,0 +1,13 @@
+{
+  "title": "Test Item Search",
+  "testName": "Test Name",
+  "testCode": "Test Code",
+  "col": {
+    "testCode": "Test Code",
+    "testName": "Test Name",
+    "specimenCode": "Specimen Code"
+  },
+  "search": "Search",
+  "cancel": "Cancel",
+  "confirm": "Confirm"
+}

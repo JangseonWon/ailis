@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>CustItemSalesController · Backend API 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; --accent-soft:#e6f3f2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; --accent-soft:#16302d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 6px; font-size:1.5rem; }
+.route { font-family:ui-monospace,Consolas,monospace; font-size:0.95rem; color:var(--accent); margin-bottom:18px; }
+.badge { font-size:0.7rem; background:var(--accent-soft); color:var(--accent); padding:1px 6px; border-radius:4px; margin-left:8px; vertical-align:middle; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; margin:6px 0 0; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:4px; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+.m { display:inline-block; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:4px; color:#fff; margin-right:8px; vertical-align:middle; }
+.m-get{background:#2f855a} .m-post{background:#2b6cb0} .m-put{background:#b7791f} .m-delete{background:#c53030} .m-patch{background:#0f6e6e}
+.path{font-family:ui-monospace,Consolas,monospace; font-size:0.92rem; vertical-align:middle;}
+.opname{float:right; color:var(--muted); font-size:0.8rem;}
+.req{color:#c53030; font-weight:600;}
+.opt{color:var(--muted);}
+.sub{margin:14px 0 4px;font-weight:600;font-size:0.82rem;color:var(--muted);}
+.note{font-size:0.82rem; color:var(--muted); margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">API 목록</a> <span class="sep">›</span> req-service <span class="sep">›</span> <span>CustItemSalesController</span></div>
+  <h1>CustItemSalesController</h1>
+  <div class="route">/api/cust-item-sales — 거래처별 품목별 매출 조회 Controller</div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/cust-item-sales/search</span><span class="opname">searchCustItemSales</span></div>
+    <p class="desc">거래처별 품목별 매출 페이징 조회</p>
+    <p class="sub">Request Body — CustItemSalesSearchParam / Query — Pageable (기본 page=0, size=20)</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>filters</td><td>List&lt;FilterCondition&gt;</td><td class="opt">선택 (기본 빈 리스트)</td><td>동적 필터 목록 (field, operator: EQ/NEQ/CONTAINS/GTE/LTE/GT/LT, value)</td></tr>
+    </table>
+    <p class="sub">Response — Page&lt;CustItemSalesResponse&gt;</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>genomeCustTstReqNo / tstReqNo / tstReqDt</td><td>String? / Long? / LocalDate?</td><td>지놈의뢰번호/의뢰번호/일자</td></tr>
+      <tr><td>tstCd, custTstCd, tstNm, tstLargeCateCd, tstMediumCateCd, insuApplyCd</td><td>String?</td><td>검사/종목 분류 정보</td></tr>
+      <tr><td>bzoffiCd, branchCd, branchNm, bzoffiNm, custCd, custNm</td><td>String?</td><td>영업소/지점/고객 정보</td></tr>
+      <tr><td>empUserNm, empUserTelNo, custTypeCd</td><td>String?</td><td>담당자/고객유형</td></tr>
+      <tr><td>demandCharge, supval, addtax, labsPrice</td><td>BigDecimal?</td><td>청구수가/공급가액/부가세/랩스매출</td></tr>
+      <tr><td>directAcctBar, patNm, reqCanYn, bizrno, tstReqDivCd</td><td>-</td><td>Labs의뢰번호/환자명/취소여부/사업자번호/구분</td></tr>
+      <tr><td>limsRcvDtime / rstShort / limsTatDt</td><td>LocalDateTime? / String? / LocalDate?</td><td>결과입력일/검사결과/결과예정일</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/cust-item-sales/excel</span><span class="opname">downloadExcel</span></div>
+    <p class="desc">거래처별 품목별 매출 엑셀 다운로드 — <strong>바이너리 스트림 응답</strong> (JSON 아님)</p>
+    <p class="sub">Request Body — CustItemSalesSearchParam (위와 동일)</p>
+  </div>
+</div>
+</body>
+</html>

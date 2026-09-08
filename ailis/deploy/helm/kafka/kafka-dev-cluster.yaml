@@ -1,0 +1,71 @@
+# kafka-dev-cluster.yaml
+# 개발용 Kafka Cluster (1 Broker, 축소 스펙)
+# Strimzi Kafka Operator 사용 (KRaft 모드)
+
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaNodePool
+metadata:
+  name: kafka
+  namespace: kafka-dev
+  labels:
+    strimzi.io/cluster: kafka-cluster
+spec:
+  replicas: 1
+  roles:
+    - controller
+    - broker
+  storage:
+    type: persistent-claim
+    size: 2Gi
+    class: nfs-kafka-sc
+    deleteClaim: true
+  resources:
+    requests:
+      cpu: "250m"
+      memory: "512Mi"
+    limits:
+      cpu: "500m"
+      memory: "512Mi"
+  jvmOptions:
+    -Xms: 256m
+    -Xmx: 256m
+
+---
+apiVersion: kafka.strimzi.io/v1
+kind: Kafka
+metadata:
+  name: kafka-cluster
+  namespace: kafka-dev
+  annotations:
+    strimzi.io/node-pools: enabled
+    strimzi.io/kraft: enabled
+spec:
+  kafka:
+    version: 4.0.0
+    metadataVersion: 4.0-IV0
+    listeners:
+      - name: plain
+        port: 9092
+        type: internal
+        tls: false
+    config:
+      # 1 broker이므로 replication factor를 1로 설정
+      offsets.topic.replication.factor: 1
+      transaction.state.log.replication.factor: 1
+      transaction.state.log.min.isr: 1
+      default.replication.factor: 1
+      min.insync.replicas: 1
+      # 성능 튜닝 (축소)
+      num.partitions: 1
+      num.network.threads: 2
+      num.io.threads: 4
+      socket.send.buffer.bytes: 102400
+      socket.receive.buffer.bytes: 102400
+      socket.request.max.bytes: 104857600
+      # 로그 설정 (개발용 - 짧은 보관)
+      log.retention.hours: 24
+      log.segment.bytes: 1073741824
+      log.retention.check.interval.ms: 300000
+  entityOperator:
+    topicOperator: {}
+    userOperator: {}

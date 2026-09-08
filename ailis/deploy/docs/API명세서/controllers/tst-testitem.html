@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>TestItemController · Backend API 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; --accent-soft:#e6f3f2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; --accent-soft:#16302d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 6px; font-size:1.5rem; }
+.route { font-family:ui-monospace,Consolas,monospace; font-size:0.95rem; color:var(--accent); margin-bottom:18px; }
+.badge { font-size:0.7rem; background:var(--accent-soft); color:var(--accent); padding:1px 6px; border-radius:4px; margin-left:8px; vertical-align:middle; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; margin:6px 0 0; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:4px; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+.m { display:inline-block; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:4px; color:#fff; margin-right:8px; vertical-align:middle; }
+.m-get{background:#2f855a} .m-post{background:#2b6cb0} .m-put{background:#b7791f} .m-delete{background:#c53030} .m-patch{background:#0f6e6e}
+.path{font-family:ui-monospace,Consolas,monospace; font-size:0.92rem; vertical-align:middle;}
+.opname{float:right; color:var(--muted); font-size:0.8rem;}
+.req{color:#c53030; font-weight:600;}
+.opt{color:var(--muted);}
+.sub{margin:14px 0 4px;font-weight:600;font-size:0.82rem;color:var(--muted);}
+.note{font-size:0.82rem; color:var(--muted); margin-top:6px;}
+.grp{margin:28px 0 8px;font-size:0.78rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">API 목록</a> <span class="sep">›</span> tst-service <span class="sep">›</span> <span>TestItemController</span></div>
+  <h1>TestItemController <span class="note" style="display:inline">(@Tag: "Test Item")</span></h1>
+  <div class="route">검사 아이템 관리 API — 클래스 레벨 @RequestMapping 없음, 메서드별 전체 경로 지정</div>
+
+  <p class="grp">검사종목 기본정보 (TestItem) — /api/bts/item*</p>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/bts/item/base</span><span class="opname">registerItem</span></div>
+    <p class="desc">검사 검사종목 기본정보 등록</p>
+    <p class="sub">Request Body — TestItemRegisterRequest</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>tstCd / tstLargeCateCd / tstMediumCateCd</td><td>String</td><td class="req">필수</td><td>검사코드/대분류/중분류</td></tr>
+      <tr><td>startDt / endDt</td><td>LocalDate</td><td class="req">필수</td><td>적용 시작/종료일</td></tr>
+      <tr><td>useYn, reqPossYn, webKorYn, webEngYn</td><td>Boolean</td><td class="req">필수</td><td>사용/의뢰가능/국문웹/영문웹 여부</td></tr>
+      <tr><td>tstNm, tstAbbrNm, tstEngNm, tstEngAbbrNm</td><td>String</td><td class="req">필수</td><td>검사명(국/약어/영/영약어)</td></tr>
+      <tr><td>tstIntNm</td><td>String?</td><td class="opt">선택</td><td>국제명</td></tr>
+      <tr><td>rstTypeShortYn, rstTypeLongYn, rstTypeFileYn, rstTypeUrlYn</td><td>Boolean</td><td class="req">필수</td><td>결과유형(단문/장문/파일/URL) 여부</td></tr>
+      <tr><td>diseaseCd, tstMethodCd, refVal, engRefVal, clncSgnf, engClncSgnf, tstDesc, tstEngDesc, tstDayweek</td><td>String?</td><td class="opt">선택</td><td>질병코드/검사방법/참고치/임상적의의/설명/요일</td></tr>
+      <tr><td>tstTatday</td><td>Int?</td><td class="opt">선택</td><td>검사소요일</td></tr>
+      <tr><td>insuApplyCd, insuCd, insuCateNo</td><td>String?</td><td class="opt">선택</td><td>보험적용/코드/분류번호</td></tr>
+      <tr><td>tstSubYn</td><td>Boolean</td><td class="opt">선택 (기본 false)</td><td>부속검사 여부</td></tr>
+    </table>
+    <p class="sub">Response — TestItemResponse (등록 필드 + creator, createDtime, updater, updateDtime)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bts/item/base/{tstCd}</span><span class="opname">getItem</span></div>
+    <p class="desc">검사 검사종목 기본정보 조회</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>tstCd</td><td>String</td><td class="req">필수</td><td>검사 코드</td></tr></table>
+    <p class="sub">Response — TestItemResponse</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-put">PUT</span><span class="path">/api/bts/item/base/{tstCd}</span><span class="opname">updateItem</span></div>
+    <p class="desc">검사 검사종목 기본정보 수정</p>
+    <p class="sub">Path Parameters / Request Body — TestItemUpdateRequest (tstCd 제외 등록과 동일 필드 + updateReason: String?)</p>
+    <p class="sub">Response — TestItemResponse</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bts/item</span><span class="opname">getItems</span></div>
+    <p class="desc">검사 검사종목 목록</p>
+    <p class="sub">Query Parameters — TestItemSearchParam</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>deptCd, tstLargeCateCd, tstMediumCateCd</td><td>String?</td><td class="opt">선택</td><td>부서/대분류/중분류</td></tr><tr><td>useYn</td><td>Boolean?</td><td class="opt">선택</td><td>사용 여부</td></tr></table>
+    <p class="sub">Response — Flow&lt;TestItemListResponse&gt; (tstCd, tstNm, tstLargeCateCd, tstLargeCateNm, useYn, tstSubYn, deptNm?)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bts/item/simple</span><span class="opname">getItemsSimple</span></div>
+    <p class="desc">검사 코드 간략 목록 조회 (SelectBox용)</p>
+    <p class="sub">Query Parameters — TestItemSearchParam (위와 동일)</p>
+    <p class="sub">Response — Flow&lt;TestItemSimpleResponse&gt; (tstCd, tstNm)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bts/item/auto-complete</span><span class="opname">autoCompleteItem</span></div>
+    <p class="desc">검사 코드 자동완성</p>
+    <p class="sub">Query Parameters — TestItemAutoCompleteParam</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>keyword</td><td>String</td><td class="req">필수</td><td>검색어</td></tr></table>
+    <p class="sub">Response — Flow&lt;TestItemSimpleResponse&gt; (tstCd, tstNm)</p>
+  </div>
+
+  <p class="grp">검사종목 기준수가 (StandardCharge) — /api/bts/item/stnd-charge</p>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/bts/item/stnd-charge</span><span class="opname">registerCharge</span></div>
+    <p class="desc">검사 검사종목 기준수가 등록</p>
+    <p class="sub">Request Body — StandardChargeRegisterRequest</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>tstCd</td><td>String</td><td class="req">필수</td><td>검사 코드</td></tr>
+      <tr><td>applyStartDt / applyEndDt</td><td>LocalDate</td><td class="req">필수</td><td>적용 시작/종료일</td></tr>
+      <tr><td>insuCd, insuCateNo, relatValuePoint, qladCd, outputInsuCd</td><td>-</td><td class="opt">선택</td><td>보험/상대가치점수/품질코드 등</td></tr>
+      <tr><td>insurePrice, qladCharge, stndPrice, lowestCharge, relatValueQladPoint, totalQladCharge, supval, addtax</td><td>BigDecimal</td><td class="req">필수</td><td>보험가/품질수가/기준가/최저수가/상대가치품질점수/총품질수가/공급가액/부가세</td></tr>
+    </table>
+    <p class="sub">Response — StandardChargeResponse (등록필드 + stndChargeId, creator, createDtime)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bts/item/stnd-charge/{stndChargeId}</span><span class="opname">getCharge</span></div>
+    <p class="desc">검사 검사종목 기준수가 조회</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>stndChargeId</td><td>String</td><td class="req">필수</td><td>기준수가 ID</td></tr></table>
+    <p class="sub">Response — StandardChargeResponse</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-delete">DELETE</span><span class="path">/api/bts/item/stnd-charge/{stndChargeId}</span><span class="opname">deleteCharge</span></div>
+    <p class="desc">표준 수가 삭제</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>stndChargeId</td><td>String</td><td class="req">필수</td><td>기준수가 ID</td></tr></table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-put">PUT</span><span class="path">/api/bts/item/stnd-charge/{stndChargeId}</span><span class="opname">updateCharge</span></div>
+    <p class="desc">검사 검사종목 기준수가 수정</p>
+    <p class="sub">Path Parameters / Request Body — StandardChargeUpdateRequest (등록과 동일 필드, tstCd 포함)</p>
+    <p class="sub">Response — StandardChargeResponse</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bts/item/stnd-charge</span><span class="opname">getChargesByTest</span></div>
+    <p class="desc">검사 검사종목 기준수가 목록</p>
+    <p class="sub">Query Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>tstCd</td><td>String</td><td class="req">필수</td><td>검사 코드</td></tr><tr><td>sort</td><td>String?</td><td class="opt">선택</td><td>정렬 기준</td></tr></table>
+    <p class="sub">Response — Flow&lt;StandardChargeResponse&gt;</p>
+  </div>
+
+  <p class="grp">검사종목 검체 (TestItemSpecimen) — /api/bts/spcm</p>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/bts/spcm</span><span class="opname">registerSpecimen</span></div>
+    <p class="desc">검사 검사종목 검체 등록</p>
+    <p class="sub">Request Body — TestItemSpecimenRegisterRequest</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>tstCd / spcmCd</td><td>String</td><td class="req">필수</td><td>검사코드/검체코드</td></tr>
+      <tr><td>sortOrder</td><td>Int</td><td class="req">필수</td><td>정렬 순서</td></tr>
+      <tr><td>estlYn</td><td>Boolean</td><td class="req">필수</td><td>필수 여부</td></tr>
+      <tr><td>takeQnty, engTakeQnty, useQnty, engUseQnty, strgMethod, engStrgMethod, spcmDesc, caution, engCaution</td><td>String</td><td class="req">필수</td><td>채취량/사용량/보관방법(국/영)/설명/주의사항(국/영)</td></tr>
+      <tr><td>spcmStbl, engSpcmStbl, takeMethod, engTakeMethod, engDesc</td><td>String?</td><td class="opt">선택</td><td>안정성/채취방법(국/영)/영문설명</td></tr>
+      <tr><td>spcmCntnCd</td><td>String</td><td class="req">필수</td><td>검체용기 코드</td></tr>
+    </table>
+    <p class="sub">Response — TestItemSpecimenDetailResponse (등록필드 + spcmId, spcmNm?, spcmCateCd?, creator, createDtime, updater?, updateDtime?)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bts/spcm/{spcmId}</span><span class="opname">getSpecimen</span></div>
+    <p class="desc">검사 검사종목 검체 조회</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>spcmId</td><td>String</td><td class="req">필수</td><td>검사종목 검체 ID</td></tr></table>
+    <p class="sub">Response — TestItemSpecimenDetailResponse</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-put">PUT</span><span class="path">/api/bts/spcm/{spcmId}</span><span class="opname">updateSpecimen</span></div>
+    <p class="desc">검사 검사종목 검체 수정</p>
+    <p class="sub">Path Parameters / Request Body — TestItemSpecimenUpdateRequest (tstCd·spcmCd 제외 등록과 동일 필드 + updateReason: String?)</p>
+    <p class="sub">Response — TestItemSpecimenDetailResponse</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-delete">DELETE</span><span class="path">/api/bts/spcm/{spcmId}</span><span class="opname">deleteSpecimen</span></div>
+    <p class="desc">검사 항목별 검체 삭제</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>spcmId</td><td>String</td><td class="req">필수</td><td>검사종목 검체 ID</td></tr></table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bts/spcm</span><span class="opname">getSpecimensByTest</span></div>
+    <p class="desc">검사 검사종목 검체 목록</p>
+    <p class="sub">Query Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>tstCd</td><td>String</td><td class="req">필수</td><td>검사 코드</td></tr></table>
+    <p class="sub">Response — Flow&lt;TestItemSpecimenListResponse&gt; (spcmId, tstCd, spcmCd, spcmNm?, sortOrder, estlYn, creator, createDtime, updater?, updateDtime?)</p>
+  </div>
+
+  <p class="grp">검사종목 참조항목 (TestItemRefItem) — /api/bts/ref-item</p>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/bts/ref-item</span><span class="opname">registerRefItem</span></div>
+    <p class="desc">검사 검사종목 참조항목 등록</p>
+    <p class="sub">Request Body — TestItemRefItemRegisterRequest</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>tstCd / refCd</td><td>String</td><td class="req">필수</td><td>검사코드/참조코드</td></tr>
+      <tr><td>estlYn</td><td>Boolean</td><td class="req">필수</td><td>필수 여부</td></tr>
+      <tr><td>sortOrder</td><td>Int</td><td class="req">필수</td><td>정렬 순서</td></tr>
+    </table>
+    <p class="sub">Response — TestItemRefItemResponse (등록필드 + refItemId, creator, createDtime, updater?, updateDtime?)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bts/ref-item/{refItemId}</span><span class="opname">getRefItem</span></div>
+    <p class="desc">검사 검사종목 참조항목 조회</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>refItemId</td><td>String</td><td class="req">필수</td><td>참조항목 ID</td></tr></table>
+    <p class="sub">Response — TestItemRefDetailResponse (refItemId, refCateCd, tstCd, refCd, refNm, refType, refSize?, sortOrder?, estlYn, dataFormat?, refMinVal?, refMaxVal?)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-put">PUT</span><span class="path">/api/bts/ref-item/{refItemId}</span><span class="opname">updateRefItem</span></div>
+    <p class="desc">검사 검사종목 참조항목 수정</p>
+    <p class="sub">Path Parameters / Request Body — TestItemRefItemUpdateRequest (estlYn, sortOrder)</p>
+    <p class="sub">Response — TestItemRefItemResponse</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-delete">DELETE</span><span class="path">/api/bts/ref-item/{refItemId}</span><span class="opname">deleteRefItem</span></div>
+    <p class="desc">검사 검사종목 참조항목 삭제</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>refItemId</td><td>String</td><td class="req">필수</td><td>참조항목 ID</td></tr></table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bts/ref-item</span><span class="opname">getRefItemsByTstCd</span></div>
+    <p class="desc">검사 검사종목 참조항목 목록</p>
+    <p class="sub">Query Parameters — TestItemRefRequest</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>refCateCd</td><td>String?</td><td class="opt">선택</td><td>참조분류 코드</td></tr><tr><td>tstCd</td><td>String</td><td class="req">필수</td><td>검사 코드</td></tr></table>
+    <p class="sub">Response — Flow&lt;TestItemRefResponse&gt; (refItemId, tstCd, refCd, refCateCd?, sortOrder?, refNm, refEngNm?, estlYn, refType?, dataFormat?, refMinVal?, refMaxVal?)</p>
+  </div>
+
+  <p class="grp">유전자 (Gene / TestItemGene) — /api/bbs/gene, /api/bts/item-gene</p>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bbs/gene</span><span class="opname">getGene</span></div>
+    <p class="desc">검사 검사종목 미지정 유전자 목록</p>
+    <p class="sub">Query Parameters — TestGeneRequest + Pageable (기본 size=20)</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>keyword</td><td>String?</td><td class="opt">선택</td><td>검색어</td></tr><tr><td>tstCd</td><td>String</td><td class="req">필수</td><td>검사 코드</td></tr></table>
+    <p class="sub">Response — Page&lt;TestGeneResponse&gt; (geneCd, geneNm, sortOrder, creator, createDtime, updater?, updateDtime?)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/bts/item-gene</span><span class="opname">registerGene</span></div>
+    <p class="desc">검사 검사종목 유전자 등록</p>
+    <p class="sub">Request Body — TestItemGeneRegisterRequest</p>
+    <table><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>tstCd / geneCd</td><td>String</td><td class="req">필수</td><td>검사코드/유전자코드</td></tr></table>
+    <p class="sub">Response — TestItemGeneResponse (itemGeneId, tstCd, geneCd, creator, createDtime, geneNm?)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-delete">DELETE</span><span class="path">/api/bts/item-gene/{itemGeneId}</span><span class="opname">deleteGene</span></div>
+    <p class="desc">검사 검사종목 유전자 삭제</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>itemGeneId</td><td>String</td><td class="req">필수</td><td>검사종목 유전자 ID</td></tr></table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bts/item-gene</span><span class="opname">getGenesByTest</span></div>
+    <p class="desc">검사 검사종목 유전자 목록</p>
+    <p class="sub">Query Parameters — TestItemGeneListRequest (tstCd, keyword?) + Pageable (기본 size=20)</p>
+    <p class="sub">Response — Page&lt;TestItemGeneResponse&gt;</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/bts/item-gene/excel-valid</span><span class="opname">validateExcelGenes</span></div>
+    <p class="desc">검사 검사종목 유전자 엑셀 일괄등록 사전 검증 (<code>@Valid</code> 적용)</p>
+    <p class="sub">Request Body — ExcelGeneRegisterBulkRequest</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>tstCd</td><td>String</td><td class="req">필수 (@NotBlank)</td><td>검사 코드</td></tr>
+      <tr><td>commands</td><td>List&lt;ExcelGeneRegisterCommand&gt;</td><td class="req">필수 (@NotEmpty)</td><td>유전자코드 목록 (geneCd: @NotBlank)</td></tr>
+    </table>
+    <p class="sub">Response — ExcelGeneValidationResponse (isValid, totalCount, validCount, invalidCount, errors: List&lt;ExcelGeneValidationError&gt;{rowNumber, geneCd, errorMessage})</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/bts/item-gene/excel-save</span><span class="opname">excelRegisterGenes</span></div>
+    <p class="desc">검사 검사종목 유전자 엑셀 일괄등록 (<code>@Valid</code> 적용)</p>
+    <p class="sub">Request Body — ExcelGeneRegisterBulkRequest (위와 동일)</p>
+    <p class="sub">Response — Int (등록된 건수)</p>
+  </div>
+
+  <p class="grp">검사종목 필수서류 (TestItemEssentialDoc) — /api/bts/item-estl-doc</p>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/bts/item-estl-doc</span><span class="opname">registerEssentialDoc</span></div>
+    <p class="desc">검사 검사종목 필수서류 등록</p>
+    <p class="sub">Request Body — TestItemEssentialDocRegisterRequest</p>
+    <table><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>tstCd / docCd</td><td>String</td><td class="req">필수</td><td>검사코드/문서코드</td></tr></table>
+    <p class="sub">Response — TestItemEssentialDocResponse (itemEstlDocId, tstCd, docCd, creator, createDtime)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bts/item-estl-doc/{itemEstlDocId}</span><span class="opname">getEssentialDoc</span></div>
+    <p class="desc">검사 검사종목 필수서류 조회</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>itemEstlDocId</td><td>String</td><td class="req">필수</td><td>필수서류 ID</td></tr></table>
+    <p class="sub">Response — TestItemEssentialDocDetailResponse? (itemEstlDocId, tstCd, docCd, docDivCd, docNm, docEngNm, docFileId, docEngFileId)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-put">PUT</span><span class="path">/api/bts/item-estl-doc/{itemEstlDocId}</span><span class="opname">updateEssentialDoc</span></div>
+    <p class="desc">검사 검사종목 필수서류 수정</p>
+    <p class="sub">Path Parameters / Request Body — TestItemEssentialDocUpdateRequest (docCd: String)</p>
+    <p class="sub">Response — TestItemEssentialDocResponse</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-delete">DELETE</span><span class="path">/api/bts/item-estl-doc/{itemEstlDocId}</span><span class="opname">deleteEssentialDoc</span></div>
+    <p class="desc">검사 검사종목 필수서류 삭제</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>itemEstlDocId</td><td>String</td><td class="req">필수</td><td>필수서류 ID</td></tr></table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bts/item-estl-doc</span><span class="opname">getEssentialDocsByTest</span></div>
+    <p class="desc">검사 검사종목 필수서류 목록</p>
+    <p class="sub">Query Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>tstCd</td><td>String</td><td class="req">필수</td><td>검사 코드</td></tr></table>
+    <p class="sub">Response — Flow&lt;TestItemEssentialDocListResponse&gt; (itemEstlDocId, tstCd, docCd, docDivCd, docNm)</p>
+  </div>
+
+  <p class="grp">검사종목 부속코드 (TestItemSub) — /api/bts/item-sub</p>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/bts/item-sub</span><span class="opname">getItemSubByTest</span></div>
+    <p class="desc">검사 검사종목 부속코드 조회</p>
+    <p class="sub">Query Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>tstCd</td><td>String</td><td class="req">필수</td><td>검사 코드</td></tr></table>
+    <p class="sub">Response — Flow&lt;TestItemSubResponse&gt;</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>itemSubId / tstCd / tstSubCd</td><td>String</td><td>부속ID/검사코드/부속코드</td></tr>
+      <tr><td>startDt / endDt</td><td>LocalDate</td><td>적용 시작/종료일</td></tr>
+      <tr><td>useYn</td><td>Boolean</td><td>사용 여부</td></tr>
+      <tr><td>tstSubNm, tstSubAbbrNm, tstSubEngNm, tstSubEngAbbrNm, tstSubIntNm?</td><td>String / String?</td><td>부속명(국/약어/영/영약어/국제)</td></tr>
+      <tr><td>rstTypeShortYn, rstTypeLongYn, rstTypeFileYn, rstTypeUrlYn</td><td>Boolean</td><td>결과유형 여부</td></tr>
+      <tr><td>refVal / engRefVal</td><td>String?</td><td>참고치(국/영)</td></tr>
+      <tr><td>creator / createDtime / updater / updateDtime</td><td>String / LocalDateTime</td><td>등록/수정 정보</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/bts/item-sub</span><span class="opname">registerItemSub</span></div>
+    <p class="desc">검사 검사종목 부속코드 등록</p>
+    <p class="sub">Request Body — TestItemSubRegisterRequest</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>tstCd / tstSubCd</td><td>String</td><td class="req">필수</td><td>검사코드/부속코드</td></tr>
+      <tr><td>startDt</td><td>LocalDate</td><td class="req">필수</td><td>적용 시작일</td></tr>
+      <tr><td>endDt</td><td>LocalDate</td><td class="opt">선택 (기본 9999-12-31)</td><td>적용 종료일</td></tr>
+      <tr><td>useYn</td><td>Boolean</td><td class="opt">선택 (기본 true)</td><td>사용 여부</td></tr>
+      <tr><td>tstSubNm, tstSubAbbrNm, tstSubEngNm, tstSubEngAbbrNm</td><td>String</td><td class="req">필수</td><td>부속명(국/약어/영/영약어)</td></tr>
+      <tr><td>tstSubIntNm</td><td>String?</td><td class="opt">선택</td><td>국제명</td></tr>
+      <tr><td>rstTypeShortYn, rstTypeLongYn, rstTypeFileYn, rstTypeUrlYn</td><td>Boolean</td><td class="req">필수</td><td>결과유형 여부</td></tr>
+      <tr><td>refVal / engRefVal</td><td>String?</td><td class="opt">선택</td><td>참고치(국/영)</td></tr>
+    </table>
+    <p class="sub">Response — TestItemSubResponse</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-put">PUT</span><span class="path">/api/bts/item-sub/{itemSubId}</span><span class="opname">updateItemSub</span></div>
+    <p class="desc">검사 검사종목 부속코드 수정</p>
+    <p class="sub">Path Parameters / Request Body — TestItemSubUpdateRequest (tstCd·tstSubCd 제외 등록과 동일 필드)</p>
+    <p class="sub">Response — TestItemSubResponse</p>
+  </div>
+</div>
+</body>
+</html>

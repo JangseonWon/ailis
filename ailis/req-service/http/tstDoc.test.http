@@ -1,0 +1,414 @@
+### =====================================================================================
+### 검사의뢰 제출서류(의뢰서/동의서) S3 매핑 테스트
+###
+### 사전 준비
+###   [1] dev DB 에 tst_scm.rbs_tst_doc 적용 (db-ddl/rbs_tst_doc-DDL.sql)
+###   [2] config-service 기동 (native 프로필, CONFIG_LOCAL_PATH = 로컬 ailis-app-config)
+###   [3] req-service 기동 (local 프로필, 아래 env 필요)
+###         MASTER_DB_ENDPOINT=172.19.207.212:30432
+###         DB_NAME=ailis  DB_USERNAME=ailis_user  DB_PASSWORD=...
+###         DOC_S3_ACCESS_KEY=...  DOC_S3_SECRET_KEY=...
+###         JWT_SECRET_KEY=<dev 와 동일한 값>   <- BO API 테스트에 필요
+###         CONFIG_SERVER=127.0.0.1
+###
+### BO API(7~10번)는 JWT 쿠키가 필요하다.
+### 로컬 bo-gateway 를 띄우지 않고 dev 로 로그인해 토큰만 받아 쓴다.
+### 그러려면 로컬 JWT_SECRET_KEY 가 dev 값과 같아야 서명 검증을 통과한다.
+### =====================================================================================
+
+### 의뢰번호와 S3 키는 일치하지 않아도 된다.
+###
+### Create API 는 objectKey 와 tstReqDtNo 의 일치를 검증하지 않는다.
+### (키 규칙을 파싱에 의존하지 않는다는 설계 결정. LIMS 가 규칙을 바꿔도 안 깨지게)
+### 그래서 "dev DB 에 있는 아무 의뢰" + "S3 에 있는 아무 객체" 조합으로 테스트된다.
+### S3 의 document/ 객체들은 prod/LIMS 쪽 의뢰라 dev DB 에는 없다 - 정상이다.
+###
+### tstReqDtNo 채우는 방법 (둘 중 하나)
+###   [A] 검사의뢰등록 화면에서 의뢰를 새로 등록하고 받은 번호를 쓴다 (의뢰등록 회귀까지 확인됨)
+###   [B] dev DB 에 이미 있는 의뢰를 하나 뽑아 쓴다 (API 만 빠르게 확인)
+###       SELECT to_char(tst_req_dt,'YYYYMMDD') || tst_req_no AS tst_req_dt_no,
+###              tst_req_dt, tst_req_no, pat_nm, cust_cd
+###         FROM tst_scm.rbs_patient
+###        WHERE use_yn = true
+###        ORDER BY tst_req_dt DESC, tst_req_no DESC
+###        LIMIT 10;
+###
+### objectKey 는 아래 값을 그대로 쓰면 된다 (2026-08-19 실물 존재 확인).
+###   의뢰서   517,820 byte
+###   동의서   631,258 byte
+###   통합문서 607,779 byte  (아래 [3-1] 에 하드코딩)
+
+@tstReqDtNo = 202608037200006
+@bucket = lims-bucket-7a3dffac-7dbe-4532-b594-a852887378f3
+## @reqKey = document/202607141715041/202607141715041_의뢰서_1.pdf
+## @agrKey = document/202607141715041/202607141715041_동의서_1.pdf
+
+### 조회에 쓰는 분해값 (위 tstReqDtNo 와 일치시킬 것)
+@tstReqDt = 2026-08-19
+@tstReqNo = 9710001
+
+
+### =====================================================================================
+### [0] dev 로그인 - accessToken 확보 (BO API 테스트용)
+###     환경을 dev 로 선택하고 실행한다. api-service = dev-aris-boapi
+### =====================================================================================
+POST {{api-service}}/api/auth/adminLogin
+Content-Type: application/json
+Accept: application/json
+
+{
+  "adminId": "TEST001",
+  "passwd": "test1234"
+}
+
+> {%
+    client.global.set("accessToken", response.headers.valuesOf("Set-Cookie")
+        .find(function(cookie) { return (cookie.split(";")[0].split("=")[0] === "accessToken"); }).split(";")[0].split("=")[1]
+    );
+    client.log("accessToken 확보 완료");
+%}
+
+
+### =====================================================================================
+### LIMS 경로 (Inner API) - JWT 불필요
+### =====================================================================================
+
+### [1] 매핑 등록 - 의뢰서 + 동의서 한 번에
+### 기대: 200, results 2건 모두 status=REGISTERED, tstDocId 발급
+### fileSize / mimeType 을 안 보내면 S3 HeadObject 결과로 채워진다.
+POST http://localhost:8340/api/inner/tst-docs/{{tstReqDtNo}}?creator=LOCALTEST
+Content-Type: application/json
+
+{
+  "mappedBy": "LOCALTEST",
+  "documents": [
+    {
+      "docDivCd": "TST_REQ_DOC_20",
+      "bucket": "{{bucket}}",
+      "objectKey": "{{reqKey}}"
+    },
+    {
+      "docDivCd": "TST_REQ_DOC_10",
+      "bucket": "{{bucket}}",
+      "objectKey": "{{agrKey}}"
+    }
+  ]
+}
+
+> {%
+    client.test("200 응답", function() { client.assert(response.status === 200); });
+    client.test("2건 등록", function() { client.assert(response.body.results.length === 2); });
+    client.global.set("tstDocId", response.body.results[0].tstDocId);
+    client.log("tstDocId = " + client.global.get("tstDocId"));
+%}
+
+
+### [2] 등록 현황 조회
+### 기대: documents 2건, docDivNm 이 '의뢰서'/'동의서' 로 치환됨, fileSize 가 S3 실물값
+GET http://localhost:8340/api/inner/tst-docs/{{tstReqDtNo}}
+
+
+### [3] 멱등 확인 - [1] 을 그대로 다시 보낸다
+### 기대: 200, status=ALREADY_REGISTERED, tstDocId 는 [1] 과 동일 (중복 행 안 생김)
+POST http://localhost:8340/api/inner/tst-docs/{{tstReqDtNo}}?creator=LOCALTEST
+Content-Type: application/json
+
+{
+  "mappedBy": "LOCALTEST",
+  "documents": [
+    {
+      "docDivCd": "TST_REQ_DOC_20",
+      "bucket": "{{bucket}}",
+      "objectKey": "{{reqKey}}"
+    }
+  ]
+}
+
+> {%
+    client.test("멱등 응답", function() {
+        client.assert(response.body.results[0].status === "ALREADY_REGISTERED");
+    });
+%}
+
+
+### [3-1] 통합문서 등록 - 가장 놓치기 쉬운 케이스
+###
+### 통합문서(TST_REQ_DOC_12)는 의뢰서와 동의서 합본이라
+### **의뢰서 Y 와 동의서 Y 양쪽에 모두 포함**되어야 한다.
+### 한쪽만 켜지면 통합문서만 있는 의뢰가 N/N 으로 보이는 버그다.
+###
+### 확인 방법: 이 요청 후 [13]/[14] 를 agmtRegYn 로도 각각 돌려서
+###           도착=true 검색에 이 의뢰가 양쪽 다 잡히는지 본다.
+POST http://localhost:8340/api/inner/tst-docs/{{tstReqDtNo}}?creator=LOCALTEST
+Content-Type: application/json
+
+{
+  "mappedBy": "LOCALTEST",
+  "documents": [
+    {
+      "docDivCd": "TST_REQ_DOC_12",
+      "bucket": "{{bucket}}",
+      "objectKey": "document/202608037200006/202608037200006_통합문서_1.pdf"
+    }
+  ]
+}
+
+> {%
+    client.test("통합문서 등록", function() {
+        client.assert(response.status === 200);
+        client.assert(response.body.results[0].docDivCd === "TST_REQ_DOC_12");
+    });
+    client.global.set("combinedDocId", response.body.results[0].tstDocId);
+%}
+
+
+### [3-2] 통합문서가 동의서 검색에도 잡히는지
+### 기대: 목록에 {{tstReqNo}} 가 포함된다 (통합문서만 있어도 동의서 = 도착)
+GET http://localhost:8340/api/rbs/patients/document-status?startTstReqDt={{tstReqDt}}&endTstReqDt={{tstReqDt}}&agmtRegYn=true
+Cookie: accessToken={{accessToken}}
+
+
+### =====================================================================================
+### 오류 케이스 - "막혀야 하는 것이 실제로 막히는지" 확인
+### 통과만 보면 검증 로직이 죽어 있어도 모른다. 일부러 깨뜨려 본다.
+### =====================================================================================
+
+### [4] 없는 S3 키 -> 404 DOC103
+### 기대: status 404, body.code = "DOC103"
+### 이게 200 이면 HeadObject 검증이 동작하지 않는다는 뜻이다.
+POST http://localhost:8340/api/inner/tst-docs/{{tstReqDtNo}}
+Content-Type: application/json
+
+{
+  "documents": [
+    {
+      "docDivCd": "TST_REQ_DOC_20",
+      "bucket": "{{bucket}}",
+      "objectKey": "document/NOT_EXIST/NOT_EXIST_의뢰서_1.pdf"
+    }
+  ]
+}
+
+> {%
+    client.test("404 DOC103", function() {
+        client.assert(response.status === 404, "status=" + response.status);
+        client.assert(response.body.code === "DOC103", "code=" + response.body.code);
+    });
+%}
+
+
+### [5] 미등록 서류구분코드 -> 400 DOC002
+POST http://localhost:8340/api/inner/tst-docs/{{tstReqDtNo}}
+Content-Type: application/json
+
+{
+  "documents": [
+    { "docDivCd": "TST_REQ_DOC_99", "bucket": "{{bucket}}", "objectKey": "{{reqKey}}" }
+  ]
+}
+
+> {%
+    client.test("400 DOC002", function() {
+        client.assert(response.status === 400 && response.body.code === "DOC002");
+    });
+%}
+
+
+### [6] 허용되지 않은 버킷 -> 400 DOC003
+### 화이트리스트가 동작하는지 확인한다. 이게 통과하면 우리 서비스가 임의 버킷의 프록시가 된다.
+POST http://localhost:8340/api/inner/tst-docs/{{tstReqDtNo}}
+Content-Type: application/json
+
+{
+  "documents": [
+    { "docDivCd": "TST_REQ_DOC_20", "bucket": "someone-elses-bucket", "objectKey": "{{reqKey}}" }
+  ]
+}
+
+> {%
+    client.test("400 DOC003", function() {
+        client.assert(response.status === 400 && response.body.code === "DOC003");
+    });
+%}
+
+
+### [7] fileSize 불일치 -> 409 DOC201
+POST http://localhost:8340/api/inner/tst-docs/{{tstReqDtNo}}
+Content-Type: application/json
+
+{
+  "documents": [
+    {
+      "docDivCd": "TST_REQ_DOC_20",
+      "bucket": "{{bucket}}",
+      "objectKey": "{{reqKey}}",
+      "fileSize": 1
+    }
+  ]
+}
+
+> {%
+    client.test("409 DOC201", function() {
+        client.assert(response.status === 409 && response.body.code === "DOC201");
+    });
+%}
+
+
+### [8] 없는 의뢰번호 -> 404 DOC101
+POST http://localhost:8340/api/inner/tst-docs/199001010000001
+Content-Type: application/json
+
+{
+  "documents": [
+    { "docDivCd": "TST_REQ_DOC_20", "bucket": "{{bucket}}", "objectKey": "{{reqKey}}" }
+  ]
+}
+
+> {%
+    client.test("404 DOC101", function() {
+        client.assert(response.status === 404 && response.body.code === "DOC101");
+    });
+%}
+
+
+### [9] 의뢰번호 형식 오류 -> 400 DOC001
+POST http://localhost:8340/api/inner/tst-docs/2026
+Content-Type: application/json
+
+{ "documents": [] }
+
+> {%
+    client.test("400 DOC001", function() {
+        client.assert(response.status === 400 && response.body.code === "DOC001");
+    });
+%}
+
+
+### =====================================================================================
+### BO 조회 경로 - JWT 쿠키 필요 ([0] 먼저 실행)
+### =====================================================================================
+
+### [10] 의뢰별 서류 목록
+### 기대: documents 2건. 화면(검사의뢰등록)의 의뢰지/동의서 목록이 이걸 쓴다.
+GET http://localhost:8340/api/rbs/tst-documents?tstReqDt={{tstReqDt}}&tstReqNo={{tstReqNo}}
+Cookie: accessToken={{accessToken}}
+
+
+### [11] 뷰어용 이미지
+### 기대: 200, Content-Type: image/jpeg
+### PDF 안의 스캔 JPEG 을 추출한 결과다. 이게 application/pdf 로 오면 추출이 안 된 것이다.
+GET http://localhost:8340/api/rbs/tst-documents/{{tstDocId}}/image
+Cookie: accessToken={{accessToken}}
+
+> {%
+    client.test("이미지로 변환됨", function() {
+        client.assert(response.status === 200, "status=" + response.status);
+        client.assert(response.contentType.mimeType.startsWith("image/"),
+                      "contentType=" + response.contentType.mimeType);
+    });
+%}
+
+
+### [12] 원본 다운로드
+### 기대: 200, Content-Type: application/pdf, Content-Disposition 에 원본 파일명
+GET http://localhost:8340/api/rbs/tst-documents/{{tstDocId}}/download
+Cookie: accessToken={{accessToken}}
+
+
+### [13] 의뢰서조회 화면 목록 - "도착" 검색
+### 기대: [1] 에서 등록한 의뢰가 포함되고, files 에 tstDocId/docDivCd 가 채워짐
+### 이 값이 rbs_patient 플래그가 아니라 매핑 테이블 기준으로 계산되는지 확인하는 게 핵심이다.
+GET http://localhost:8340/api/rbs/patients/document-status?startTstReqDt={{tstReqDt}}&endTstReqDt={{tstReqDt}}&reqRegYn=true
+Cookie: accessToken={{accessToken}}
+
+
+### [14] "미도착" 검색 - 위 의뢰가 빠져야 한다
+GET http://localhost:8340/api/rbs/patients/document-status?startTstReqDt={{tstReqDt}}&endTstReqDt={{tstReqDt}}&reqRegYn=false
+Cookie: accessToken={{accessToken}}
+
+
+### =====================================================================================
+### 해제 (Delete)
+### =====================================================================================
+
+### [15] 특정 S3 키만 해제
+### 기대: 200, deletedCount=1
+DELETE http://localhost:8340/api/inner/tst-docs/{{tstReqDtNo}}?updater=LOCALTEST
+Content-Type: application/json
+
+{
+  "unmappedBy": "LOCALTEST",
+  "objectKeys": ["{{reqKey}}"]
+}
+
+> {%
+    client.test("1건 해제", function() {
+        client.assert(response.status === 200 && response.body.deletedCount === 1);
+    });
+%}
+
+
+### [16] 해제 멱등 - [15] 를 그대로 다시 보낸다
+### 기대: 200, deletedCount=0 (에러가 아니어야 한다)
+### 404 가 나오면 LIMS 재시도 로직이 불필요하게 복잡해진다.
+DELETE http://localhost:8340/api/inner/tst-docs/{{tstReqDtNo}}?updater=LOCALTEST
+Content-Type: application/json
+
+{
+  "objectKeys": ["{{reqKey}}"]
+}
+
+> {%
+    client.test("멱등 - 0건 정상응답", function() {
+        client.assert(response.status === 200 && response.body.deletedCount === 0);
+    });
+%}
+
+
+### [17] 해제 후 재등록
+### 기대: 200, status=REGISTERED (ALREADY_REGISTERED 가 아니어야 한다)
+### 유니크 인덱스에 use_yn = true 조건이 걸려 있어야 통과한다.
+### 여기서 유니크 위반이 나면 취소 -> 재컨펌 사이클이 막힌다.
+POST http://localhost:8340/api/inner/tst-docs/{{tstReqDtNo}}?creator=LOCALTEST
+Content-Type: application/json
+
+{
+  "documents": [
+    { "docDivCd": "TST_REQ_DOC_20", "bucket": "{{bucket}}", "objectKey": "{{reqKey}}" }
+  ]
+}
+
+> {%
+    client.test("재등록 성공", function() {
+        client.assert(response.body.results[0].status === "REGISTERED",
+                      "status=" + response.body.results[0].status);
+    });
+%}
+
+
+### [18] 의뢰 전체 해제 (objectKeys 생략)
+### 기대: 200, 남아 있던 문서 전부 deletedCount 에 반영
+DELETE http://localhost:8340/api/inner/tst-docs/{{tstReqDtNo}}?updater=LOCALTEST
+Content-Type: application/json
+
+{ "unmappedBy": "LOCALTEST" }
+
+
+### [19] 정리 확인 - 목록이 비어야 한다
+GET http://localhost:8340/api/inner/tst-docs/{{tstReqDtNo}}
+
+> {%
+    client.test("전체 해제됨", function() {
+        client.assert(response.body.documents.length === 0);
+    });
+%}
+
+
+### =====================================================================================
+### 테스트 데이터 정리 (DB 에서 직접)
+###
+### 소프트 삭제라 행은 남는다. 로컬 테스트 흔적을 지우려면:
+###   DELETE FROM tst_scm.rbs_tst_doc WHERE creator = 'LOCALTEST' OR map_user = 'LOCALTEST';
+###
+### 남겨둬도 use_yn = false 라 화면에는 안 나온다.
+### =====================================================================================

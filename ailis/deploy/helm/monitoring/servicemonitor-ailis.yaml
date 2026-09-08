@@ -1,0 +1,85 @@
+# AILIS 애플리케이션 스크랩 대상 등록
+#
+# 결정 근거: monitoring/scrape-decision.md
+#
+# ServiceMonitor 1개가 14개 서비스를 커버한다.
+# Service 템플릿의 포트 이름이 모두 'http'로 통일되어 있고
+# actuator 경로도 동일하기 때문이다.
+#
+# 제외 대상 (근거는 scrape-decision.md 4절):
+#   bo-ui / fo-ui        Node·Next.js 라 actuator 없음
+#   mssql-ct-sync        컨텍스트 패스가 /ct-sync 라 경로가 다름 → 별도 CR 필요
+#   mssql-cdc-sync       Service 템플릿 자체가 없음 → PodMonitor로만 가능
+#
+# ⚠️ 트랙 A가 Service 템플릿에 `monitoring: ailis` 라벨을 추가하기 전까지는
+#    대상이 0개다. 그건 정상이며 오류가 아니다.
+#    1단계는 actionlog 하나만 적용하고 검증 후 확산하기로 했다(2026-08-06).
+#    라벨 기반이므로 부분 적용에 문제가 없고, 확산 시 이 파일은 수정하지 않는다.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: ailis-services
+  namespace: monitoring
+  labels:
+    app.kubernetes.io/part-of: ailis
+spec:
+  # dev와 prod를 한 Prometheus가 함께 본다.
+  # 환경 구분은 아래 relabeling에서 namespace 라벨로 남는다.
+  namespaceSelector:
+    matchNames:
+      - ailis-dev
+      - ailis-prod
+
+  selector:
+    matchLabels:
+      # 트랙 A가 Service 템플릿 metadata.labels 에 추가할 라벨.
+      # UI 서비스(bo-ui, fo-ui)에는 붙이지 않는다 — actuator가 없어
+      # 영구 DOWN 타겟이 되기 때문이다.
+      monitoring: ailis
+
+  endpoints:
+    # Service 포트 이름. 컨테이너 포트 번호가 아니다.
+    - port: http
+      path: /actuator/prometheus
+
+      # 전역 스크랩 주기는 30초이지만 애플리케이션 지표만 15초로 좁힌다.
+      # 장애 구간을 되짚을 때 해상도가 중요하고, 대상이 30개 남짓이라
+      # 저장 용량에 미치는 영향이 크지 않다.
+      interval: 15s
+
+      # 스크랩이 오래 걸리면 다음 주기와 겹친다. 주기보다 짧게 유지한다.
+      scrapeTimeout: 10s
+
+      relabelings:
+        # 파드 이름을 라벨로 남긴다.
+        # 이게 없으면 어느 파드에서 나온 지표인지 IP로만 구분해야 하는데,
+        # 파드가 재생성되면 IP가 바뀌어 장애 후 추적이 어렵다.
+        - sourceLabels: [__meta_kubernetes_pod_name]
+          targetLabel: pod
+
+        # blue/green 배포 색상.
+        # 배포 직후 문제가 생겼을 때 "어느 색상에서 발생했는가"를 구분하는 근거가 된다.
+        - sourceLabels: [__meta_kubernetes_pod_label_deploy]
+          targetLabel: deploy
+
+        # 파드가 떠 있는 노드.
+        # 특정 노드에서만 발생하는 문제(디스크 부족, 커널 이슈)를 식별할 때 쓴다.
+        - sourceLabels: [__meta_kubernetes_pod_node_name]
+          targetLabel: node
+
+        # Service 이름에서 '-svc' 를 떼어 서비스 식별자로 쓴다.
+        # 예) actionlog-svc -> actionlog
+        # micrometer의 application 태그와 별개로, Service 기준 식별자가 필요할 때 쓴다.
+        - sourceLabels: [__meta_kubernetes_service_name]
+          regex: '(.+)-svc'
+          targetLabel: service
+          replacement: '$1'
+
+        # 파드의 app 라벨(예: bo-gateway-app)을 지표에 남긴다 (2026-09-01).
+        # 로그(Loki)의 app 라벨과 같은 값이라, 서비스 대시보드의 드롭다운 하나로
+        # 지표·로그 패널을 함께 필터할 수 있다 — 지표↔로그 이름 체계 정렬.
+        # ⚠️ 적용 시점부터 붙는다. 이전 샘플에는 이 라벨이 없어 app 필터 패널에서
+        #    이력이 그 시점부터만 보인다. 라벨 추가로 시계열 정체성이 바뀌어
+        #    적용 직후 카운터 기반 그래프(increase)가 한 번 끊겼다 이어진다(무해).
+        - sourceLabels: [__meta_kubernetes_pod_label_app]
+          targetLabel: app

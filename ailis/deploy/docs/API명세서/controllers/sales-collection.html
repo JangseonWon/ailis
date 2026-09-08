@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>CollectionController · Backend API 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; --accent-soft:#e6f3f2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; --accent-soft:#16302d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 6px; font-size:1.5rem; }
+.route { font-family:ui-monospace,Consolas,monospace; font-size:0.95rem; color:var(--accent); margin-bottom:18px; }
+.badge { font-size:0.7rem; background:var(--accent-soft); color:var(--accent); padding:1px 6px; border-radius:4px; margin-left:8px; vertical-align:middle; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; margin:6px 0 0; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:4px; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+.m { display:inline-block; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:4px; color:#fff; margin-right:8px; vertical-align:middle; }
+.m-get{background:#2f855a} .m-post{background:#2b6cb0} .m-put{background:#b7791f} .m-delete{background:#c53030} .m-patch{background:#0f6e6e}
+.path{font-family:ui-monospace,Consolas,monospace; font-size:0.92rem; vertical-align:middle;}
+.opname{float:right; color:var(--muted); font-size:0.8rem;}
+.req{color:#c53030; font-weight:600;}
+.opt{color:var(--muted);}
+.sub{margin:14px 0 4px;font-weight:600;font-size:0.82rem;color:var(--muted);}
+.note{font-size:0.82rem; color:var(--muted); margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">API 목록</a> <span class="sep">›</span> sales-service <span class="sep">›</span> <span>CollectionController</span></div>
+  <h1>CollectionController</h1>
+  <div class="route">/api/collections — 수금 관리 API (Collection)</div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/collections</span><span class="opname">registerPayment</span></div>
+    <p class="desc">입금 등록 — bankDepositId/cardPayId 조합에 따라 은행입금/카드결제/현금·어음 등록으로 분기 (응답 상태 201 Created)</p>
+    <p class="sub">Request Body — RegisterCollectionCommand</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>custCd</td><td>String</td><td class="req">필수</td><td>고객코드</td></tr>
+      <tr><td>colbillDt</td><td>LocalDate</td><td class="req">필수</td><td>수금일자</td></tr>
+      <tr><td>payMethodCd</td><td>String</td><td class="req">필수</td><td>결제방법 코드</td></tr>
+      <tr><td>payAmt</td><td>BigDecimal</td><td class="req">필수</td><td>결제금액</td></tr>
+      <tr><td>cardPayId / cardApprNo / cardNo / cardBillNo / instlMonth / cardCompNm / cardCompCd</td><td>String?</td><td class="opt">선택</td><td>카드결제 관련 정보</td></tr>
+      <tr><td>bankDepositId / accountYear / surecpSlstmtNo</td><td>String?</td><td class="opt">선택</td><td>은행입금 관련 정보</td></tr>
+      <tr><td>closingCd</td><td>String</td><td class="req">필수</td><td>마감 코드</td></tr>
+      <tr><td>advreceYn</td><td>Boolean</td><td class="opt">선택 (기본 false)</td><td>선수금 여부</td></tr>
+      <tr><td>remark</td><td>String?</td><td class="opt">선택</td><td>비고</td></tr>
+      <tr><td>details</td><td>List&lt;CollectionDetailInfo&gt;?</td><td class="opt">선택 (null/빈 리스트 = 단일거래처 전액)</td><td>고객별 분배 상세 (custCd, payAmt, remark)</td></tr>
+    </table>
+    <p class="sub">Response — CollectionBillResponse (colbillId, custCd, custNm?, branchNm?, colbillDt, payMethodCd, payAmt, sendYn, cardPayId?, bankDepositId?, colledgerId?, registered)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-put">PUT</span><span class="path">/api/collections/{colBillId}</span><span class="opname">updatePayment</span></div>
+    <p class="desc">입금 수정 — 입금 내용 수정 (응답 상태 204 No Content, 실제로는 CollectionBillResponse 반환)</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>colBillId</td><td>String</td><td class="req">필수</td><td>수금 ID</td></tr></table>
+    <p class="sub">Request Body — UpdateCollectionCommand (RegisterCollectionCommand와 대부분 동일 필드, 전부 기본값 있음)</p>
+    <p class="sub">Response — CollectionBillResponse</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/collections</span><span class="opname">getCollectionBills</span></div>
+    <p class="desc">입금 목록 조회 (Find all collections)</p>
+    <p class="sub">Query Parameters</p>
+    <table>
+      <tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>startDt / endDt</td><td>LocalDate</td><td class="req">필수</td><td>조회 기간</td></tr>
+      <tr><td>custCd / closingCd / bzoffiCd</td><td>String?</td><td class="opt">선택</td><td>고객코드/마감코드/영업소코드</td></tr>
+    </table>
+    <p class="sub">Response — Flow&lt;CollectionBillListResponse&gt;</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>colbillId</td><td>String?</td><td>수금 ID</td></tr>
+      <tr><td>custCd / frgnAcctYn / colbillDt</td><td>String / Boolean / LocalDate</td><td>고객코드/해외거래처여부/수금일자</td></tr>
+      <tr><td>payMethodCd / payMethodNm / payAmt</td><td>String / String? / BigDecimal</td><td>결제방법 코드/명/금액</td></tr>
+      <tr><td>cardPayId, bankDepositId, cardCompCd, cardCompNm, cardApprNo, cardNo, cardBillNo, instlMonth, accountYear, surecpSlstmtNo, salesSlstmtNo</td><td>String?</td><td class="opt"></td><td>결제수단별 상세 정보</td></tr>
+      <tr><td>advreceYn / sendYn</td><td>Boolean</td><td>선수금 여부/ERP전송 여부</td></tr>
+      <tr><td>closingCd, colledgerId, sapCustCd, bzoffiCd, custNm, bizrno, accountNo, remark, tradeNo, payDivCd, crcyCd</td><td>String?</td><td class="opt"></td><td>마감/원장/고객/거래 정보</td></tr>
+      <tr><td>detailCnt</td><td>Int</td><td>상세 분배 건수</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-put">PUT</span><span class="path">/api/collections/closing/{colbillId}</span><span class="opname">setColbillClosing</span></div>
+    <p class="desc">입금내역 마감처리 — 입금내역 마감/마감해제</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>colbillId</td><td>String</td><td class="req">필수</td><td>수금 ID</td></tr></table>
+    <p class="sub">Request Body — UpdateClosingRequest</p>
+    <table><tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>closingCd</td><td>String</td><td class="req">필수</td><td>마감 코드</td></tr></table>
+    <p class="sub">Response — CollectionBillResponse</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-delete">DELETE</span><span class="path">/api/collections/{colbillId}</span><span class="opname">deleteCollectionBill</span></div>
+    <p class="desc">입금 삭제 — 입금 내역 삭제</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>colbillId</td><td>String</td><td class="req">필수</td><td>수금 ID</td></tr></table>
+    <p class="sub">Response — DeleteCollectionBillResponse (colbillId, deleted)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/collections/card-payments/split</span><span class="opname">registerSplitCardPayment</span></div>
+    <p class="desc">카드 분할 등록 — 하나의 카드 입금을 여러 고객에게 분할 등록 (응답 상태 201 Created)</p>
+    <p class="sub">Request Body — RegisterSplitPaymentCommand</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>cardPayId / bankDepositId</td><td>String?</td><td class="opt">선택</td><td>카드결제/은행입금 ID</td></tr>
+      <tr><td>splits</td><td>List&lt;SplitPaymentInfo&gt;</td><td class="req">필수</td><td>분할 내역 (custCd, payAmt, colbillDt)</td></tr>
+    </table>
+    <p class="sub">Response — SplitCollectionResponse (cardPayId?, bankDepositId?, totalPayAmt, splitCount, colbills: List&lt;CollectionBillResponse&gt;)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/collections/bank-deposits/split</span><span class="opname">registerSplitBankDeposit</span></div>
+    <p class="desc">은행 분할 등록 — 하나의 은행 입금을 여러 고객에게 분할 등록 (응답 상태 201 Created)</p>
+    <p class="sub">Request Body — RegisterSplitPaymentCommand (위와 동일)</p>
+    <p class="sub">Response — SplitCollectionResponse</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-post">POST</span><span class="path">/api/collections/send-to-erp</span><span class="opname">sendCollectionToErp</span></div>
+    <p class="desc">ERP 전송 — 선택한 입금 내역을 ERP로 전송</p>
+    <p class="sub">Request Body — SendCollectionToErpCommand</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>colbillIds</td><td>List&lt;String&gt;</td><td class="req">필수</td><td>수금 ID 목록</td></tr>
+      <tr><td>stcd2 / bankl / bankn</td><td>String?</td><td class="opt">선택</td><td>사업자등록번호/은행번호/계좌번호</td></tr>
+    </table>
+    <p class="sub">Response — SendCollectionResponse (sentCount, results: List&lt;SendCollectionResult&gt;{colbillId, sent, message})</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/collections/ledger/{custCd}</span><span class="opname">getCollectionLedger</span></div>
+    <p class="desc">거래내역 조회 — 고객별 청구수금원장 조회 (청구 및 수금 거래내역)</p>
+    <p class="sub">Path / Query Parameters</p>
+    <table>
+      <tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>custCd</td><td>String (path)</td><td class="req">필수</td><td>고객코드</td></tr>
+      <tr><td>startDt / endDt</td><td>LocalDate (query)</td><td class="opt">선택</td><td>조회 기간</td></tr>
+    </table>
+    <p class="sub">Response — CollectionLedgerResponse</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>custCd / custNm / bizrno</td><td>String / String? / String?</td><td>고객코드/명/사업자번호</td></tr>
+      <tr><td>transactions</td><td>List&lt;CollectionLedgerTransaction&gt;</td><td>거래내역 (colledgerId, custCd, custNm?, isRprs, colbillDt, division, colbillItemNm?, colbillAmt, demandAmt, collectAmt, balance, advreceYn)</td></tr>
+      <tr><td>totalDemandAmt / totalCollectionAmt / arBalance</td><td>BigDecimal</td><td>총 청구액/총 수금액/미수 잔액</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/collections/ledger/{custCd}/excel</span><span class="opname">downloadCollectionLedgerExcel</span></div>
+    <p class="desc">거래내역 엑셀 다운로드 — <strong>바이너리 스트림 응답</strong> (JSON 아님)</p>
+    <p class="sub">Path / Query Parameters (위 거래내역 조회와 동일)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/collections/allocation/{custCd}</span><span class="opname">getCollectionAllocation</span></div>
+    <p class="desc">수금→청구 할당 조회 — 청구 demand에 대한 수금 FIFO 가상 할당 결과 조회 (colbill detail 없이 쿼리 시점 계산, 저장하지 않음)</p>
+    <p class="sub">Path / Query Parameters</p>
+    <table>
+      <tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>custCd</td><td>String (path)</td><td class="req">필수</td><td>거래처코드 (대표/부속 자동 해소)</td></tr>
+      <tr><td>startDt / endDt</td><td>LocalDate? (query)</td><td class="opt">선택</td><td>청구 기준일 범위</td></tr>
+    </table>
+    <p class="sub">Response — CollectionAllocationResponse</p>
+    <table>
+      <tr><th>필드</th><th>타입</th><th>설명</th></tr>
+      <tr><td>billingKey / custNm</td><td>String / String?</td><td>대표 거래처 코드/명</td></tr>
+      <tr><td>totalDemandCharge / totalCollected / arBalance / advanceAmt</td><td>BigDecimal</td><td>누적 청구수가/수금액/미수잔액/선수금</td></tr>
+      <tr><td>allocations</td><td>List&lt;AllocationLine&gt;</td><td>demand별 FIFO 할당 결과 (demandId, demandDt, demandStartDt, demandEndDt, demandCharge, allocatedAmt, remainingAmt, payments: List&lt;PaymentAllocation&gt;)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/collections/{colbillId}/details</span><span class="opname">getCollectionBillDetails</span></div>
+    <p class="desc">수금상세 조회 — 수금 건의 거래처별 분배 내역 조회</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>colbillId</td><td>String</td><td class="req">필수</td><td>수금 ID</td></tr></table>
+    <p class="sub">Response — List&lt;CollectionBillDetailResponse&gt; (colbillDetailId, colbillId, custCd, custNm?, payAmt, remark?, isRprs)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/collections/card-payments</span><span class="opname">getCardPaymentList</span></div>
+    <p class="desc">카드 입금내역 조회 — 신용카드 입금내역 조회 (VAN사로부터 수신한 데이터)</p>
+    <p class="sub">Query Parameters</p>
+    <table>
+      <tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>startDt / endDt</td><td>String</td><td class="req">필수</td><td>조회 기간</td></tr>
+      <tr><td>payDivCd</td><td>String? ("10": 승인/"20": 취소)</td><td class="opt">선택</td><td>결제구분 코드</td></tr>
+      <tr><td>regYn</td><td>Boolean?</td><td class="opt">선택</td><td>등록 여부</td></tr>
+    </table>
+    <p class="sub">Response — Flow&lt;CardPaymentResponse&gt; (cardPayId, regYn, payDivCd, shopId, tradeNo, cardBillNo?, cardCompCd?, cardCompNm?, cardNo?, instlMonth?, payAmt, payDt, payTime?, cardApprNo?, outamt)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/collections/bank-deposits</span><span class="opname">getBankDepositList</span></div>
+    <p class="desc">은행 입금내역 조회 — 은행계좌 입금내역 조회 (ERP로부터 수신한 가수금 데이터)</p>
+    <p class="sub">Query Parameters</p>
+    <table>
+      <tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr>
+      <tr><td>startDt / endDt</td><td>LocalDate</td><td class="req">필수</td><td>조회 기간</td></tr>
+      <tr><td>regYn</td><td>Boolean?</td><td class="opt">선택</td><td>등록 여부</td></tr>
+    </table>
+    <p class="sub">Response — Flow&lt;BankDepositResponse&gt; (bankDepositId, regYn, accountNo?, accountYear?, surecpSlstmtNo?, depositDt, depositAmt, outamt?, crcyCd?, crcyNm?, remark?)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/collections/card-payments/{cardPayId}/colbills</span><span class="opname">getColbillsByCardPay</span></div>
+    <p class="desc">카드결제 수금 목록 조회 — 카드결제 ID로 생성된 수금(colbill) 목록 조회</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>cardPayId</td><td>String</td><td class="req">필수</td><td>카드결제 ID</td></tr></table>
+    <p class="sub">Response — Flow&lt;CollectionBillListResponse&gt; (필드는 위 입금 목록 조회 참고)</p>
+  </div>
+
+  <div class="card">
+    <div><span class="m m-get">GET</span><span class="path">/api/collections/bank-deposits/{bankDepositId}/colbills</span><span class="opname">getColbillsByBankDeposit</span></div>
+    <p class="desc">은행입금 수금 목록 조회 — 은행입금 ID로 생성된 수금(colbill) 목록 조회</p>
+    <p class="sub">Path Parameters</p>
+    <table><tr><th>이름</th><th>타입</th><th>필수</th><th>설명</th></tr><tr><td>bankDepositId</td><td>String</td><td class="req">필수</td><td>은행입금 ID</td></tr></table>
+    <p class="sub">Response — Flow&lt;CollectionBillListResponse&gt;</p>
+  </div>
+</div>
+</body>
+</html>

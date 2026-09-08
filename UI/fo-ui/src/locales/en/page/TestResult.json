@@ -1,0 +1,106 @@
+{
+  "title": "Test Results",
+  "search": {
+    "requestStatus": "Request No.",
+    "requestNoPlaceholder": "Enter Request No.",
+    "sendDate": "Date",
+    "requestDate": "Request Date",
+    "resultDate": "Result Date",
+    "testItem": "Test Item",
+    "allItems": "All Items",
+    "expandFilter": "Advanced Filters",
+    "section": {
+      "period": "Date Range",
+      "condition": "Search Conditions",
+      "settings": "Search Settings"
+    },
+    "quickDate": {
+      "today": "Today",
+      "3days": "3 Days",
+      "1week": "1 Week",
+      "1month": "1 Month",
+      "3months": "3 Months"
+    },
+    "patNm": "Patient Name",
+    "hospChartNo": "Chart No.",
+    "patBday": "Date of Birth",
+    "drNm": "Doctor",
+    "insuCd": "Insurance Code",
+    "mediSbjtNm": "Department",
+    "pageSize": "Rows per Page",
+    "pageSizeUnit": ""
+  },
+  "col": {
+    "regDate": "Reg. Date",
+    "patientName": "Patient Name",
+    "status": "Status",
+    "chartNo": "Chart No.",
+    "birthDate": "Date of Birth",
+    "gender": "Gender",
+    "department": "Department"
+  },
+  "col3": {
+    "tstSubCd": "Sub Test Code",
+    "tstRst": "Result",
+    "beforeTstYn": "Prior Test",
+    "beforeTstDt": "Prior Test Date",
+    "beforeTstRst": "Prior Result"
+  },
+  "col2": {
+    "insuranceCode": "Insurance Code",
+    "testName": "Test Item",
+    "status": "Status",
+    "result": "Result",
+    "reference": "Reference",
+    "unit": "Unit",
+    "specimenName": "Specimen",
+    "tstCd": "Test Code",
+    "tstNm": "Test Name",
+    "download": "Download",
+    "detailTitle": "Item",
+    "detailValue": "Result"
+  },
+  "detail": {
+    "title": "Test Results",
+    "customer": "Customer",
+    "department": "Department",
+    "doctor": "Doctor",
+    "chartNo": "Chart No.",
+    "patientName": "Patient Name",
+    "birthDate": "Date of Birth",
+    "regNo": "Reg. No.",
+    "midReport": "Interim Report",
+    "finalReport": "Final Report",
+    "printType": "Print Type",
+    "findings": "Findings",
+    "noData": "No data available.",
+    "noSelected": "Please select an item.",
+    "masterTitle": "Test Items",
+    "detailTitle": "Detail Results"
+  },
+  "printItems": {
+    "background": "Background Print",
+    "selective": "Selective Print",
+    "screen": "Screen Print"
+  },
+  "btn": {
+    "excelDownload": "Download Excel",
+    "batchDownload": "Batch Download",
+    "csvDownload": "CSV Download"
+  },
+  "csv": {
+    "headerReqDate": "Request Date",
+    "headerHospRegNo": "Hospital Reg. No.",
+    "headerSpecimenNo": "Specimen No.",
+    "headerPatNm": "Patient Name",
+    "headerTstCd": "Test Code",
+    "headerTstNm": "Test Name",
+    "headerSeqDiv": "Seq. Type",
+    "headerTstRst": "Test Result",
+    "fileNameWithCode": "{{code}}_O{{code}} Result Download({{start}}-{{end}}).csv",
+    "fileName": "Result Download({{start}}-{{end}}).csv"
+  },
+  "msg": {
+    "downloadFail": "File not found or download failed."
+  }
+}

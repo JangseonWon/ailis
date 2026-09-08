@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: report-template-service
+  config:
+    import:
+      - classpath:/yaml/application-prod.yml
+      - classpath:/yaml/application-dev.yml
+      - classpath:/yaml/application-local.yml
+  profiles:
+    active: local
+server:
+  port: 8889

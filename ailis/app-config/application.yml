@@ -1,0 +1,75 @@
+server:
+  max-http-request-header-size: 8192
+  shutdown: graceful
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 100MB # 파일 하나의 최대 크기
+      max-request-size: 100MB  # 한 번에 최대 업로드 가능 용량
+  threads:
+    virtual:
+      enabled: true
+
+uri:
+  services:
+    - name: base-service
+      end-point: http://base-svc.${NAMESPACE:ailis-dev}.svc.cluster.local:8200
+    - name: sales-service
+      end-point: http://sales-svc.${NAMESPACE:ailis-dev}.svc.cluster.local:8300
+    - name: tst-service
+      end-point: http://tst-svc.${NAMESPACE:ailis-dev}.svc.cluster.local:8500
+    - name: datacoll-service
+      end-point: http://data-coll-svc.${NAMESPACE:ailis-dev}.svc.cluster.local:8400
+    - name: req-service
+      end-point: http://req-svc.${NAMESPACE:ailis-dev}.svc.cluster.local:8340
+    - name: examresult-service
+      end-point: http://examresult-svc.${NAMESPACE:ailis-dev}.svc.cluster.local:8260
+    - name: partner-service
+      end-point: http://partner-svc.${NAMESPACE:ailis-dev}.svc.cluster.local:8160
+    - name: fo-base-service
+      end-point: http://fo-base-svc.${NAMESPACE:ailis-dev}.svc.cluster.local:8201
+    - name: fo-tst-service
+      end-point: http://fo-tst-svc.${NAMESPACE:ailis-dev}.svc.cluster.local:8501
+    - name: fo-sales-service
+      end-point: http://fo-sales-svc.${NAMESPACE:ailis-dev}.svc.cluster.local:8301
+    # 게이트웨이가 이 목록을 인덱스로 참조한다(uri.services[N]). 중간에 끼워넣으면 다른 서비스
+    # 라우팅이 통째로 밀리므로 반드시 맨 뒤에 추가할 것.
+    - name: actionlog-service
+      end-point: http://actionlog-svc.${NAMESPACE:ailis-dev}.svc.cluster.local:8410
+
+jwt:
+  secretkey: ${JWT_SECRET_KEY}
+  access-token:
+    timeout: 300
+  refresh-token:
+    timeout: 1800
+
+management:
+  endpoint:
+    health:
+      livenessstate:
+        enabled: true
+      readinessstate:
+        enabled: true
+      probes:
+        enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+logging:
+  level:
+    root: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"

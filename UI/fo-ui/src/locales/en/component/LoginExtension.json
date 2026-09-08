@@ -1,0 +1,14 @@
+{
+  "loading": "Loading..",
+  "extend": "Extend",
+  "close": "Close",
+  "confirm": "Confirm",
+  "autoLogoutHeader": "Auto Logout",
+  "autoLogoutMsg": "You have been automatically logged out due to inactivity.\nPlease log in again.",
+  "sessionExpiredHeader": "Session Expired",
+  "sessionExpiredMsg": "Your session has expired. Please log in again.",
+  "extendFailHeader": "Extension Failed",
+  "extendFailMsg": "Failed to extend login session.",
+  "warningHeader": "Session Expiry Warning",
+  "warningMsg": "For security, you will be logged out in 10 minutes.\nClick [Extend] to continue working."
+}

@@ -1,0 +1,119 @@
+version: '3'
+
+networks:
+  kafka_network:
+    driver: bridge
+
+volumes:
+  redpanda-0:
+  redpanda-1:
+  redpanda-2:
+
+services:
+  # Node 0 (Seed Node)
+  redpanda-0:
+    image: docker.redpanda.com/redpandadata/redpanda:latest
+    container_name: redpanda-0
+    command:
+      - redpanda start
+      - --smp 1 # CPU 코어 제한 (로컬용)
+      - --memory 1G
+      - --reserve-memory 0M
+      - --overprovisioned
+      - --node-id 0
+      # 네트워크 설정 (Internal: 9092, External: 9094)
+      - --kafka-addr internal://0.0.0.0:9092,external://0.0.0.0:9094
+      - --advertise-kafka-addr internal://redpanda-0:9092,external://127.0.0.1:10000
+      # 클러스터 통신 포트 (RPC)
+      - --rpc-addr 0.0.0.0:33145
+      - --advertise-rpc-addr redpanda-0:33145
+      # 클러스터 형성을 위한 Seed 지정 (자기 자신)
+      - --seeds redpanda-0:33145
+    ports:
+      - 10000:9094
+      - 9644:9644   # Admin API
+    volumes:
+      - redpanda-0:/var/lib/redpanda/data
+    networks:
+      - kafka_network
+    healthcheck:
+      test: ["CMD-SHELL", "rpk cluster health | grep -E 'Healthy|OK'"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Node 1
+  redpanda-1:
+    image: docker.redpanda.com/redpandadata/redpanda:latest
+    container_name: redpanda-1
+    command:
+      - redpanda start
+      - --smp 1
+      - --memory 1G
+      - --reserve-memory 0M
+      - --overprovisioned
+      - --node-id 1
+      - --kafka-addr internal://0.0.0.0:9092,external://0.0.0.0:9094
+      - --advertise-kafka-addr internal://redpanda-1:9092,external://127.0.0.1:10001
+      - --rpc-addr 0.0.0.0:33145
+      - --advertise-rpc-addr redpanda-1:33145
+      - --seeds redpanda-0:33145 # 0번 노드에 합류
+    ports:
+      - 10001:9094
+    volumes:
+      - redpanda-1:/var/lib/redpanda/data
+    networks:
+      - kafka_network
+    depends_on:
+      - redpanda-0
+
+  # Node 2
+  redpanda-2:
+    image: docker.redpanda.com/redpandadata/redpanda:latest
+    container_name: redpanda-2
+    command:
+      - redpanda start
+      - --smp 1
+      - --memory 1G
+      - --reserve-memory 0M
+      - --overprovisioned
+      - --node-id 2
+      - --kafka-addr internal://0.0.0.0:9092,external://0.0.0.0:9094
+      - --advertise-kafka-addr internal://redpanda-2:9092,external://127.0.0.1:10002
+      - --rpc-addr 0.0.0.0:33145
+      - --advertise-rpc-addr redpanda-2:33145
+      - --seeds redpanda-0:33145 # 0번 노드에 합류
+    ports:
+      - 10002:9094
+    volumes:
+      - redpanda-2:/var/lib/redpanda/data
+    networks:
+      - kafka_network
+    depends_on:
+      - redpanda-0
+
+  # Web Dashboard (Redpanda Console)
+  redpanda-console:
+    image: docker.redpanda.com/redpandadata/console:latest
+    container_name: redpanda-console
+    entrypoint: /bin/sh
+    command: -c 'echo "$$CONSOLE_CONFIG_FILE" > /tmp/config.yml; /app/console'
+    environment:
+      CONFIG_FILEPATH: /tmp/config.yml
+      CONSOLE_CONFIG_FILE: |
+        kafka:
+          brokers: ["redpanda-0:9092", "redpanda-1:9092", "redpanda-2:9092"]
+        # kafka 하위가 아닌 root 레벨로 이동
+        schemaRegistry:
+          enabled: false
+        redpanda:
+          adminApi:
+            enabled: true
+            urls: ["http://redpanda-0:9644"]
+    ports:
+      - 8085:8080
+    depends_on:
+      - redpanda-0
+    networks:
+      - kafka_network
+

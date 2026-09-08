@@ -1,0 +1,109 @@
+### 사용자 Login 요청
+POST {{api-service}}/api/auth/login
+Content-Type: application/json
+Accept: application/json
+
+{
+  "userId": "111999",
+  "passwd": "test1234"
+}
+
+> {%
+    client.global.set("accessToken", response.headers.valuesOf("Set-Cookie")
+        .find(function(cookie) { return (cookie.split(";")[0].split("=")[0] === "accessToken"); } ).split(";")[0].split("=")[1]
+    );
+    client.global.set("refreshToken", response.headers.valuesOf("Set-Cookie")
+        .find(cookie => cookie.split(";")[0].split("=")[0] === "refreshToken").split(";")[0].split("=")[1]
+    );
+    client.log("global 쿠키: accessToken="+client.global.get("accessToken") + "\n          refreshToken="+ client.global.get("refreshToken"));
+%}
+
+
+### 엑셀 접수 정보 목록 조회 (전체)
+GET {{api-service}}/api/tst/req/rbs/excel-req-info?page=0&size=15
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+
+### 엑셀 접수 정보 목록 조회 (키워드 검색)
+GET {{api-service}}/api/tst/req/rbs/excel-req-info?keyword=홍길동&page=0&size=15
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+
+### 고객코드로 파일 목록 조회
+GET {{api-service}}/api/tst/req/rbs/excel-req-info/files?custCd=CUST001
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+
+### 엑셀 파일 ID로 행 목록 조회
+GET {{api-service}}/api/tst/req/rbs/excel-req-info/file/EXCEL_INFO_ID_001
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+
+### 엑셀 의뢰 등록 (확정) - 최소 필드
+POST {{api-service}}/api/tst/req/rbs/excel-req-info/register
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+{
+  "excelInfoId": "EXCEL_INFO_ID_001",
+  "custCd": "CUST001",
+  "directAcctCd": "ACCT001",
+  "patNm": "홍길동",
+  "tstReqDivCd": "RQDV_NR",
+  "reportLanCd": "LG_KO",
+  "tstItems": [
+    {
+      "tstCd": "TST001"
+    }
+  ]
+}
+
+
+### 엑셀 의뢰 등록 (확정) - 전체 필드
+POST {{api-service}}/api/tst/req/rbs/excel-req-info/register
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+{
+  "excelInfoId": "EXCEL_INFO_ID_001",
+  "custCd": "CUST001",
+  "directAcctCd": "ACCT001",
+  "patNm": "홍길동",
+  "hospChartNo": "CHART001",
+  "patGenderCd": "M",
+  "patRrn1": "900101",
+  "patAge": 35,
+  "patBday": "1990-01-01",
+  "mediSbjtNm": "내과",
+  "drNm": "김의사",
+  "sikRoom": "101호",
+  "memo": "특이사항 없음",
+  "spcmTakeDt": "2026-02-26",
+  "tstReqDivCd": "RQDV_NR",
+  "reportLanCd": "LG_KO",
+  "tstItems": [
+    {
+      "tstCd": "TST001",
+      "spcmCd": "SPCM001"
+    },
+    {
+      "tstCd": "TST002"
+    }
+  ],
+  "refItems": [
+    {
+      "refCd": "REF001",
+      "refCont": "참고치 내용"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>LabRegInfo (hst) → rbs_patient_hst · 데이터 전환 매핑 정의서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f8fafc; --panel:#fff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0; --accent:#2563eb; --accent-soft:#eff6ff; }
+* { box-sizing: border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font-family:'Pretendard Variable',-apple-system,'Segoe UI','Malgun Gothic',sans-serif; line-height:1.6; font-size:14px; }
+.wrap { max-width:960px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 18px; font-size:1.4rem; font-weight:800; letter-spacing:-0.3px; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 12px; font-size:0.95rem; font-weight:700; display:flex; align-items:center; gap:6px; }
+.card h2::before { content:''; width:3px; height:13px; background:var(--accent); border-radius:2px; }
+.desc { color:var(--muted); font-size:0.88rem; line-height:1.7; }
+table { width:100%; border-collapse:separate; border-spacing:0; font-size:0.85rem; border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+th, td { text-align:left; padding:8px 12px; border-bottom:1px solid var(--border); }
+th { background:#f1f5f9; color:var(--muted); font-weight:700; font-size:0.8rem; white-space:nowrap; }
+tbody tr:last-child td { border-bottom:none; }
+tbody tr:nth-child(even) td { background:#f8fafc; }
+td:not(:last-child), th:not(:last-child) { border-right:1px solid var(--border); }
+code { font-family:'JetBrains Mono',Consolas,monospace; font-size:0.8rem; background:#f1f5f9; padding:1px 5px; border-radius:3px; border:1px solid var(--border); }
+.info-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px; margin-bottom:16px; }
+.info-item { padding:12px 14px; background:var(--bg); border-radius:6px; border-left:3px solid var(--accent); }
+.info-item .label { font-size:10px; color:var(--muted); text-transform:uppercase; font-weight:700; letter-spacing:0.8px; margin-bottom:2px; }
+.info-item .value { font-size:13px; font-weight:500; }
+.warn-list { list-style:none; padding:0; }
+.warn-list li { padding:7px 12px; border-left:3px solid #d97706; background:#fffbeb; margin-bottom:4px; border-radius:0 6px 6px 0; font-size:0.84rem; }
+.warn-list li strong { color:#d97706; }
+@media print { body { background:white; } .card { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">전환 매핑 목록</a> › <span>의뢰 관련</span> › <span>LabRegInfo (hst) → rbs_patient_hst</span></div>
+  <h1>LabRegInfo (hst) → rbs_patient_hst</h1>
+
+  <div class="card">
+    <h2>개요</h2>
+    <div class="info-grid">
+      <div class="info-item"><div class="label">Sync Group</div><div class="value">MED_FOUND / OVERSEAS / EXTERNAL / MANUAL</div></div>
+      <div class="info-item"><div class="label">Baseline 전략</div><div class="value">없음 (append-only 이력)</div></div>
+      <div class="info-item"><div class="label">PG PK</div><div class="value">patient_hst_id</div></div>
+    </div>
+    <p class="desc"><code>rbs_patient</code>의 변경 이력 테이블. MSSQL CT의 <code>SYS_CHANGE_OPERATION</code>을 기반으로 이력 코드를 결정하여 INSERT-only로 적재한다. 이력 레코드는 절대 UPDATE 또는 DELETE하지 않는다. rbs_patient 매핑 컬럼 전체를 동일하게 포함한다.</p>
+  </div>
+
+  <div class="card">
+    <h2>이력 전용 컬럼 매핑</h2>
+    <table>
+      <thead>
+        <tr><th>Source</th><th>Target (PG)</th><th>변환 규칙</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>(UUID)</td><td><code>patient_hst_id</code></td><td>자동 생성 (PK)</td></tr>
+        <tr><td><code>SYS_CHANGE_OPERATION</code></td><td><code>hst_cd</code></td><td>I → HST_CT_I, U → HST_CT_U, D → HST_CT_D</td></tr>
+        <tr><td>(fixed)</td><td><code>hst_memo</code></td><td><code>'MSSQL CT 동기화'</code> (D일 때 <code>'삭제'</code>)</td></tr>
+        <tr><td>(fixed)</td><td><code>worker</code></td><td><code>'CT_SYNC'</code></td></tr>
+        <tr><td>(now)</td><td><code>work_dtime</code></td><td>LocalDateTime.now()</td></tr>
+        <tr><td>(fixed)</td><td><code>use_yn</code></td><td>true (D일 때 false)</td></tr>
+        <tr><td>(fixed for D)</td><td><code>direct_acct_cd</code></td><td><code>''</code> (D 이벤트 시)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>rbs_patient 공통 컬럼 매핑</h2>
+    <p class="desc" style="margin-bottom:12px;">아래 컬럼은 <a href="lab-reg-info.html" style="color:var(--accent);">LabRegInfo → rbs_patient</a> 매핑 정의와 동일한 규칙을 적용한다.</p>
+    <table>
+      <thead>
+        <tr><th>Source (MSSQL)</th><th>Target (PG)</th><th>변환 규칙</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>LabRegPatientID</code></td><td><code>patient_id</code></td><td>String</td></tr>
+        <tr><td><code>LabRegDate</code></td><td><code>tst_req_dt</code></td><td>LocalDate</td></tr>
+        <tr><td><code>LabRegNo</code></td><td><code>tst_req_no</code></td><td>Long</td></tr>
+        <tr><td><code>CenterCode</code></td><td><code>tst_req_path_cd</code></td><td>rbs_patient 동일</td></tr>
+        <tr><td><code>CompCode</code> + <code>CompSubCode</code></td><td><code>tst_req_div_cd</code></td><td>rbs_patient 동일</td></tr>
+        <tr><td><code>PatientTestStateCode</code></td><td><code>tst_req_stat_cd</code></td><td>rbs_patient 동일</td></tr>
+        <tr><td><code>PatientName</code></td><td><code>pat_nm</code></td><td>String</td></tr>
+        <tr><td><code>PatientJuminNo01</code></td><td><code>pat_rrn1</code></td><td>String</td></tr>
+        <tr><td><code>PatientJuminNo02</code></td><td><code>pat_rrn2</code></td><td>String</td></tr>
+        <tr><td><code>PatientJuminNo01</code> (파싱)</td><td><code>pat_bday</code></td><td>YYMMDD → 19/20YY</td></tr>
+        <tr><td><code>PatientSex</code></td><td><code>pat_gender_cd</code></td><td>M → GD_M, F → GD_FM</td></tr>
+        <tr><td><code>PatientAge</code></td><td><code>pat_age</code></td><td>Integer</td></tr>
+        <tr><td><code>PatientEmail</code></td><td><code>pat_email</code></td><td>String</td></tr>
+        <tr><td><code>CompCode</code> / <code>CompSubCode</code></td><td><code>direct_acct_cd</code></td><td>String (D 이벤트 시 '')</td></tr>
+        <tr><td><code>PatientSystemID</code></td><td><code>direct_acct_bar</code></td><td>String</td></tr>
+        <tr><td><code>CompSubCode</code> or <code>CompCode</code></td><td><code>cust_cd</code></td><td>String</td></tr>
+        <tr><td><code>PatientChartNo</code></td><td><code>hosp_chart_no</code></td><td>String</td></tr>
+        <tr><td><code>PatientMemo</code></td><td><code>memo</code></td><td>String</td></tr>
+        <tr><td>(fixed)</td><td><code>report_lan_cd</code></td><td><code>'LG_KO'</code></td></tr>
+        <tr><td><code>PatientRemark</code></td><td><code>remark</code></td><td>String</td></tr>
+        <tr><td><code>IsCheckRequest</code></td><td><code>req_reg_yn</code></td><td>Boolean</td></tr>
+        <tr><td><code>IsCheckAgreement</code></td><td><code>agmt_reg_yn</code></td><td>Boolean</td></tr>
+        <tr><td><code>CompDeptName</code></td><td><code>medi_sbjt_nm</code></td><td>String</td></tr>
+        <tr><td><code>PatientDoctorName</code></td><td><code>dr_nm</code></td><td>String</td></tr>
+        <tr><td><code>PatientSickRoom</code></td><td><code>sik_room</code></td><td>String</td></tr>
+        <tr><td><code>PatientSampleGetTime</code></td><td><code>spcm_take_dt</code></td><td>epochMillis → LocalDate</td></tr>
+        <tr><td><code>PatientExamCount</code></td><td><code>spcm_cnt</code></td><td>Integer</td></tr>
+        <tr><td><code>RegistMemberID</code></td><td><code>creator</code></td><td>fallback <code>'SYSTEM'</code></td></tr>
+        <tr><td><code>RegistTime</code></td><td><code>create_dtime</code></td><td>epochMillis → LocalDateTime</td></tr>
+        <tr><td><code>EditorMemberID</code></td><td><code>updater</code></td><td>fallback <code>'SYSTEM'</code></td></tr>
+        <tr><td><code>EditTime</code></td><td><code>update_dtime</code></td><td>epochMillis → LocalDateTime</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>주의사항</h2>
+    <ul class="warn-list">
+      <li><strong>INSERT only:</strong> 이력 레코드는 절대 UPDATE · DELETE하지 않는다</li>
+      <li><strong>D 이벤트:</strong> use_yn = false, direct_acct_cd = '', hst_memo = '삭제'</li>
+      <li><strong>Baseline 없음:</strong> 운영 전환 시 기존 이력은 마이그 대상 아님 — CT 동기화 개시 이후 발생 건만 적재</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

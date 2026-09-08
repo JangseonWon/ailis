@@ -1,0 +1,18 @@
+# SAP RFC 설정
+sap:
+  enabled: true
+  connection:
+    ashost: ${SAP_ASHOST}           # SAP Application Server host
+    sysnr: ${SAP_SYSNR}             # SAP System Number
+    client: ${SAP_CLIENT}           # SAP Client
+    user: ${SAP_USER}               # SAP User
+    passwd: ${SAP_PASSWD}           # SAP Password
+    lang: ${SAP_LANG:KO}            # SAP Language (default: KO)
+    codepage: ${SAP_CODEPAGE:4103}  # SAP Codepage (default: 4103)
+  rfc:
+    functionNames:
+      # RFC 함수명을 여기에 정의
+      - ZFI_CUSTOMER_IF_LABS
+      - ZFI_IF_RE_010
+      - ZFI_IF_RE_020
+      - ZFI_INVC_POSTING_LABS

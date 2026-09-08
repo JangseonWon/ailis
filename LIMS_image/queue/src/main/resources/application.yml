@@ -1,0 +1,71 @@
+spring:
+  application:
+    name: alis-report-queue
+  kafka:
+    bootstrap-servers: gemini, pisces, aries, taurus, libra
+    value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    consumer:
+      auto-offset-reset: earliest
+  datasource:
+    hikari:
+      minimumIdle: 2
+      maximumPoolSize: 10
+  main:
+    web-application-type: reactive
+    allow-bean-definition-overriding: true
+  cloud:
+    zookeeper:
+      connect-string: gemini:2181,pisces:2181,aries:2181,taurus:2181
+    stream:
+      function:
+        definition: publishing-response; consuming-request;
+      bindings:
+        consuming-request-in-0:
+          destination: alis-pdf-publisher
+          group: alis-report-sender
+        publishing-response-out-0:
+          destination: alis-pdf-publisher-response
+      kafka:
+        binder:
+          brokers: gemini, pisces, libra, aries, taurus
+          auto-add-partitions: true
+  cassandra:
+    contact-points: gemini, pisces, taurus
+    local-datacenter: datacenter1
+    username: cassandra
+    password: snubi1004
+    port: 9042
+    keyspace-name: lims
+    schema-action: NONE
+
+aws:
+  s3:
+    accessKey: ENROCGFG6RH1CO0VALRO
+    secretKey: DhE1ijPo8UMKkgDH5LVDkRYrQfhu1rAKpRrHbXY1
+    url: https://s3.apps.lims.gcgenome.com
+
+alis:
+  api:
+    url: http://gcgenome.labcenter.kr/LabInterfaceService.asmx
+    content-type: application/soap+xml; charset=utf-8
+    username: interface32
+    password: gcpmc9347!$*
+    serialized-queue-dir : D:\temp
+  requests:
+    concurrency: 30
+
+
+webhook:
+  url:
+    genomehealth : https://wh.jandi.com/connect-api/webhook/17558388/07eaae3e5dc97580a8a7b3962033a387
+    riskscreen : https://wh.jandi.com/connect-api/webhook/17558388/cf54fa9c5a3f697b2fa33e0434ce03ba
+    genedoctor : https://wh.jandi.com/connect-api/webhook/17558388/ff4e25e0fe38decb684515f18c20d572
+    cyp2c9 : https://wh.jandi.com/connect-api/webhook/17558388/b24b692bf12f6b261228cb95462dbda5
+    dmpk : https://wh.jandi.com/connect-api/webhook/17558388/8ba946a2570fa5fd5408337c90811e01
+    fmr1 : https://wh.jandi.com/connect-api/webhook/17558388/d80a774a261c0d52a0cf088623f1ac98
+    nipt : https://wh.jandi.com/connect-api/webhook/17558388/b8611d9f0dc8349f3df0d4056bba1e04
+    gjb2 : https://wh.jandi.com/connect-api/webhook/17558388/14225b47a15acfa18b9fd60c3053ad0f
+    mlpa : https://wh.jandi.com/connect-api/webhook/17558388/ea03f3aa3cfedcf6fadc6adbc00088ac
+    cancerch: https://wh.jandi.com/connect-api/webhook/17558388/2fe95be8c2e6e5cb56db56ce653cb891
+

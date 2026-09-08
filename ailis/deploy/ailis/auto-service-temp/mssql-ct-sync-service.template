@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mssql-ct-sync-svc
+  namespace: ailis-prod
+
+spec:
+  selector:
+    app: mssql-ct-sync-app
+    deploy: REPLACE_TAG
+  ports:
+    - name: http
+      port: 8600
+      protocol: TCP
+      targetPort: 8600
+  type: ClusterIP

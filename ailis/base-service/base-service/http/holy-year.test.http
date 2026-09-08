@@ -1,0 +1,66 @@
+### 관리자 Login 요청
+POST {{api-service}}/api/auth/adminLogin
+Content-Type: application/json
+Accept: application/json
+
+{
+  "adminId": "TEST002",
+  "passwd": "test1234"
+}
+
+> {%
+    client.global.set("accessToken", response.headers.valuesOf("Set-Cookie")
+        .find(function(cookie) { return (cookie.split(";")[0].split("=")[0] === "accessToken"); } ).split(";")[0].split("=")[1]
+    );
+    client.global.set("refreshToken", response.headers.valuesOf("Set-Cookie")
+        .find(cookie => cookie.split(";")[0].split("=")[0] === "refreshToken").split(";")[0].split("=")[1]
+    );
+    client.log("global 쿠키: accessToken="+client.global.get("accessToken") + "\n          refreshToken="+ client.global.get("refreshToken"));
+%}
+
+
+###
+# Get all HolyYear (without applyYear and useYn)
+GET {{api-service}}/api/base/holy-year
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+###
+# Get all HolyYear (with applyYear = 2024)
+GET {{api-service}}/api/base/holy-year?applyYear=2024
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+###
+# Get all HolyYear (with useYn = true)
+GET {{api-service}}/api/base/holy-year?useYn=true
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+###
+# Get all HolyYear (with applyYear = 2024 and useYn = true)
+GET {{api-service}}/api/base/holy-year?applyYear=2024&useYn=true
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+###
+# Import HolyYear from 특일정보 API (공휴일 가져오기)
+POST {{api-service}}/api/base/holy-year/import
+Content-Type: application/json
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+
+{
+  "applyYear": "2027"
+}
+
+###
+# [외부 API 직접 호출] 한국천문연구원 특일정보 - getRestDeInfo (SPCDE_API_URL / SPCDE_SERVICE_KEY 값 자체를 검증)
+GET http://apis.data.go.kr/B090041/openapi/service/SpcdeInfoService/getRestDeInfo?ServiceKey=8a17f0d5652386d9bd7754049b22ec9e7301834f2894eb2d8cb6ee3434aa118f&solYear=2027&numOfRows=150&_type=json
+Accept: application/json
+
+###
+# [리소스 등록 확인] 기존 /api/holy-year 리소스가 어떻게 등록돼 있는지 확인 (와일드카드면 /import도 자동 커버됨)
+GET {{api-service}}/api/base/resources/search?path=holy-year
+Accept: application/json
+Cookie: accessToken={{accessToken}}; refreshToken={{refreshToken}}
+

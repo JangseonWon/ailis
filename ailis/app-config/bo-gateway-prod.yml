@@ -1,0 +1,40 @@
+spring:
+  kafka:
+    producer:
+      bootstrap-servers: ${KAFKA_ENDPOINT}
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      properties:
+        enabled: true
+        type: reactive
+        topic: ailis-prod.event
+    # 권한 변경 이벤트(resource.changed) 수신용 — 재기동 없는 권한 갱신의 유일한 트리거.
+    consumer:
+      bootstrap-servers: ${KAFKA_ENDPOINT}
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      # ⚠️ 파드마다 유니크 그룹이어야 전 파드가 이벤트를 각자 수신한다(${HOSTNAME}=파드명).
+      #    고정 그룹으로 바꾸면 파드 중 하나만 갱신되는 조용한 결함이 된다.
+      group-id: "ailis-prod.bo-gateway.authz.${HOSTNAME}"
+      # 새 파드는 과거 이벤트를 재생하지 않는다 — 기동 시 전체 로드가 어차피 최신화한다.
+      auto-offset-reset: latest
+      properties:
+        enabled: true
+        topics: "ailis-prod.event"
+
+# Logging Configuration
+#
+# ⚠️ prod 에서는 DEBUG 로 올리지 말 것.
+#
+# JwtCookieAuthenticationFilter 가 DEBUG 레벨에서 JWT Access/Refresh 토큰을
+# **서명 포함 전문으로** 기록한다. 로그를 볼 수 있으면 그대로 복사해 해당 사용자로
+# 행세할 수 있다(access 5분, refresh 30분 유효).
+# RedisTokenRepository 도 Redis 키에 토큰 전문이 들어간 상태로 로그를 남긴다.
+#
+# 지금은 파드 재시작 시 사라지는 휘발성 로그지만, 로그 수집(Loki)을 붙이면
+# 30일간 검색 가능한 아카이브가 된다.
+#
+# 상세: Obsidian `ARIS/Issues/bo-gateway 로그에 JWT 토큰 평문 노출 - 조치 보고`
+logging:
+  level:
+    com.idrsys.ailis.bogateway: INFO

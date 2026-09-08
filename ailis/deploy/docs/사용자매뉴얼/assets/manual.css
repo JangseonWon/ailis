@@ -1,0 +1,95 @@
+/* AILIS 사용자 매뉴얼 공통 스타일
+   화면명세서(docs/화면명세서)의 색상·카드 톤을 기반으로 하되,
+   절차(steps)/팁(callout) 등 매뉴얼 전용 컴포넌트를 추가함. */
+
+:root {
+  --bg: #f7f8fa; --panel: #ffffff; --text: #1c2331; --muted: #6b7280;
+  --border: #e3e6ea; --accent: #0f6e6e; --accent-soft: #e6f3f2;
+  --tip-bg: #eef7f2; --tip-border: #bfe3cd; --tip-text: #1e5b3a;
+  --warn-bg: #fdf3e7; --warn-border: #f0cf9c; --warn-text: #8a5a12;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171c; --panel: #1b1f27; --text: #e8eaed; --muted: #9aa3af;
+    --border: #2a2f3a; --accent: #4fd1c5; --accent-soft: #16302d;
+    --tip-bg: #142a20; --tip-border: #245c3c; --tip-text: #8fd6ab;
+    --warn-bg: #2b2210; --warn-border: #6b511f; --warn-text: #e8c477;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
+  line-height: 1.6;
+}
+.wrap { max-width: 900px; margin: 0 auto; padding: 24px 24px 72px; }
+
+/* 브레드크럼 */
+.crumb { font-size: 0.82rem; color: var(--muted); margin-bottom: 10px; }
+.crumb .sep { margin: 0 4px; }
+.crumb a { color: var(--muted); text-decoration: none; }
+.crumb a:hover { color: var(--accent); }
+
+h1 { margin: 0 0 6px; font-size: 1.6rem; }
+.subtitle { color: var(--muted); font-size: 0.95rem; margin: 0 0 20px; }
+
+/* 카드 */
+.card {
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 10px; padding: 20px 22px; margin-bottom: 18px;
+}
+.card h2 { margin: 0 0 12px; font-size: 1.1rem; }
+.card h2 .step-no {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.6em; height: 1.6em; border-radius: 50%;
+  background: var(--accent-soft); color: var(--accent);
+  font-size: 0.85em; margin-right: 8px; font-weight: 700;
+}
+.desc { color: var(--muted); font-size: 0.95rem; }
+.card h3 { margin: 18px 0 8px; font-size: 0.95rem; color: var(--accent); }
+.card h3:first-child { margin-top: 0; }
+
+/* 스크린샷 */
+.screenshot { max-width: 100%; border: 1px solid var(--border); border-radius: 6px; display: block; margin: 10px 0; }
+.shots { display: flex; flex-wrap: wrap; gap: 16px; }
+.shot-label { font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+
+/* 절차(steps) - 번호 매긴 단계별 방법 */
+ol.steps { margin: 0; padding-left: 1.4em; }
+ol.steps > li { margin-bottom: 10px; }
+ol.steps > li:last-child { margin-bottom: 0; }
+
+/* 콜아웃: 팁 / 주의 */
+.callout { border-radius: 8px; padding: 12px 16px; margin: 14px 0; font-size: 0.9rem; }
+.callout.tip { background: var(--tip-bg); border: 1px solid var(--tip-border); color: var(--tip-text); }
+.callout.warn { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text); }
+.callout .callout-label { font-weight: 700; margin-right: 6px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { text-align: left; border-bottom: 1px solid var(--border); padding: 6px 8px; }
+th { color: var(--muted); font-weight: 600; }
+
+/* 챕터 목차 (bo/index.html, fo/index.html) */
+.chapter-list { list-style: none; margin: 0; padding: 0; }
+.chapter-list li { margin-bottom: 8px; }
+.chapter-list a {
+  display: block; background: var(--panel); border: 1px solid var(--border);
+  border-radius: 8px; padding: 14px 18px; color: var(--text); text-decoration: none;
+}
+.chapter-list a:hover { border-color: var(--accent); color: var(--accent); }
+.chapter-list .ch-no { color: var(--muted); font-size: 0.85rem; margin-right: 8px; }
+
+/* 챕터 간 이전/다음 내비게이션 */
+.chapter-nav { display: flex; justify-content: space-between; margin-top: 28px; font-size: 0.9rem; }
+.chapter-nav a { color: var(--accent); text-decoration: none; }
+.chapter-nav a:hover { text-decoration: underline; }
+
+/* 랜딩 페이지 */
+.landing-choice { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 24px; }
+.landing-card {
+  flex: 1 1 260px; background: var(--panel); border: 1px solid var(--border);
+  border-radius: 12px; padding: 28px 24px; text-decoration: none; color: var(--text);
+}
+.landing-card:hover { border-color: var(--accent); }
+.landing-card h2 { margin: 0 0 8px; font-size: 1.2rem; color: var(--accent); }
+.landing-card p { margin: 0; color: var(--muted); font-size: 0.9rem; }

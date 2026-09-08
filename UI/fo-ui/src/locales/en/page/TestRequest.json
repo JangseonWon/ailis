@@ -1,0 +1,75 @@
+{
+  "title": "Register",
+  "search": {
+    "receiptNo": "Receipt No.",
+    "receiptDate": "Date of Receipt",
+    "patientName": "Patient Name",
+    "receiptStatus": "Status",
+    "transportNo": "Transport No."
+  },
+  "col": {
+    "requestDate": "Request Date",
+    "requestNo": "Request No.",
+    "patientName": "Patient Name",
+    "customerCode": "Customer Code",
+    "customerName": "Customer Name",
+    "birthDate": "Date of Birth",
+    "chartNo": "Chart No.",
+    "receiptStatus": "Status",
+    "testItem": "Test Item",
+    "testCode": "Test Code",
+    "testName": "Test Name",
+    "specimen": "Specimen",
+    "specimenCode": "Specimen Code",
+    "specimenName": "Specimen Name",
+    "carrier": "Carrier",
+    "awbNo": "AWB NO"
+  },
+  "summary": {
+    "total": "Total",
+    "pendingApproval": "Pending Approval",
+    "approval": "Approval",
+    "inProgress": "In progress",
+    "delivered": "Delivered",
+    "completed": "Completed"
+  },
+  "btn": {
+    "register": "Registration",
+    "delete": "Delete",
+    "confirm": "Confirm Request"
+  },
+  "msg": {
+    "deleteConfirm": "Are you sure you want to delete {{count}} selected item(s)?",
+    "deleteError": "Delete Error",
+    "deleteErrorDefault": "An error occurred while deleting.",
+    "confirmRequest": "Once confirmed, this request cannot be modified. Do you want to proceed?"
+  },
+  "barcode": {
+    "title": "Barcode Print",
+    "print": "Print",
+    "noData": "No data available.",
+    "col": {
+      "copies": "Copies"
+    }
+  },
+  "unit": {
+    "count": "items"
+  },
+  "awbPlaceholder": "Please enter AWB NO.",
+  "status": {
+    "RQST_LM": "LIMS Resend",
+    "RQST_S": "Request Confirmed",
+    "RQST_I": "Test Started",
+    "RQST_A": "Specimen Arrived",
+    "RQST_C": "Test Cancelled",
+    "RQST_M": "Interim Result",
+    "RQST_R": "Retest in Progress",
+    "RQST_F": "Test Completed",
+    "RQST_IC": "Reception Cancelled",
+    "RQST_T": "Test in Progress",
+    "RQST_E": "Test Error",
+    "RQST_H": "Additional Test",
+    "RQST_N": "Result Input",
+    "RQST_W": "Pending Reception"
+  }
+}

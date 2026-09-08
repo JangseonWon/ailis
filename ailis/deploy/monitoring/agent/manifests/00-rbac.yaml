@@ -1,0 +1,67 @@
+# =============================================================================
+# 관제 에이전트 권한 — 읽기 전용
+# =============================================================================
+#
+# 에이전트가 하는 일은 조회와 리포트 출력뿐이다. 쓰기 권한을 주지 않는다.
+#
+# ⚠️ 나중에 Layer 3(자동 조치)를 붙일 때가 되면 그때 별도 ServiceAccount 를
+#    새로 만든다. 이 SA 에 권한을 추가하는 방식으로 늘리지 않는다.
+#    한 번 넓어진 권한은 좁아지지 않고, "읽기 전용" 이라는 이 파일의 보장이
+#    조용히 깨진다.
+#
+# ⚠️ pods/portforward 를 넣지 않았다. 파드 안에서는 Service 이름으로 직접 붙으므로
+#    필요가 없다. port-forward 가 없다는 것이 in-cluster 로 옮긴 이유의 절반이다.
+#
+# 필요한 것만 나열한다 — 04-incident-report.sh 가 실제로 호출하는 것은
+#   kubectl get pods -A -o json
+#   kubectl get nodes -o json
+# 두 개다. events 는 현재 안 쓰지만 리포트에 이벤트 절을 다시 넣을 여지를 남겨
+# 함께 허용한다(읽기라 위험이 없다).
+# =============================================================================
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: ops-agent
+  namespace: monitoring
+  labels:
+    app.kubernetes.io/name: ops-agent
+    app.kubernetes.io/part-of: ailis
+---
+# 클러스터 전체를 봐야 하므로 ClusterRole 이다. 네임스페이스 단위 Role 로는
+# 다른 네임스페이스의 파드와 노드를 볼 수 없다.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: ops-agent-readonly
+  labels:
+    app.kubernetes.io/name: ops-agent
+    app.kubernetes.io/part-of: ailis
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "nodes", "events", "namespaces", "services", "endpoints"]
+    verbs: ["get", "list"]
+  # Deployment / StatefulSet / DaemonSet 상태. 리포트가 지금은 안 쓰지만
+  # "replicas 불일치" 같은 절을 넣을 때 필요하다. 읽기뿐이다.
+  - apiGroups: ["apps"]
+    resources: ["deployments", "statefulsets", "daemonsets", "replicasets"]
+    verbs: ["get", "list"]
+  # ⚠️ watch 를 주지 않았다. 이 에이전트는 CronJob 으로 주기 실행이고 상주
+  #    감시자가 아니다. 안 쓰는 권한은 주지 않는다.
+  # ⚠️ secrets 는 절대 넣지 않는다. 리포트에 자격증명이 섞일 경로를 만들지 않는다.
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: ops-agent-readonly
+  labels:
+    app.kubernetes.io/name: ops-agent
+    app.kubernetes.io/part-of: ailis
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: ops-agent-readonly
+subjects:
+  - kind: ServiceAccount
+    name: ops-agent
+    namespace: monitoring

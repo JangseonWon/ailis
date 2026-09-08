@@ -1,0 +1,23 @@
+### 의뢰내역 조회 api
+GET {{req-service}}/api/inner/rbs/tst-items/billing-requests?startDt=2025-12-01&endDt=2025-12-31&directAcctCd=A000000&closingCd=CLCD_Y
+Content-Type: application/json
+Accept: application/json
+
+
+### 의뢰내역 조회 api - G010000 디버그
+GET {{req-service}}/api/inner/rbs/tst-items/billing-requests?startDt=2026-01-01&endDt=2026-03-31&directAcctCd=G010000&closingCd=CLCD_N&tstReqDivCd=NON_PR&crcyCd=CRCY_KRW
+Content-Type: application/json
+Accept: application/json
+
+
+### 의뢰내역 마감 해제 api
+POST {{req-service}}/api/inner/rbs/tst-items/closing/release
+Content-Type: application/json
+Accept: application/json
+X-Updater: TEST001
+
+{
+  "directAcctCd": "A000000",
+  "startDt": "2025-12-01",
+  "endDt": "2025-12-31"
+}

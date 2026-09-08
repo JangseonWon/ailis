@@ -1,0 +1,107 @@
+### 변수 설정
+@request-serial = O100040
+@sample-serial = 545490
+@apiKey = MDMyRUYwQzEtOTg5MS00RjJELUFCNUYtQUI2QUYwMkNFRTkx
+
+@gunhyep-sample-serial = 996577998
+@gunhyep-request-serial = N155
+
+##연세대학교의료원 = NkExMUVGRTUtRTE1Ni00MzBELUFGM0ItRTNBOUIwOEU3MDU3
+##용인세브란스병원_가던트 = MURBNjhFNkMtRkJFNy00REMzLUE2RkQtQzEzRUU2NjMxQTk5
+##분당제일여성병원 = NEI0ODM3QzMtN0QwNi00QzlBLTg5ODgtMTBGNTMxNjBEMkNB
+##강남하트스캔의원 = MDMyRUYwQzEtOTg5MS00RjJELUFCNUYtQUI2QUYwMkNFRTkx
+##GCCL = NTdERDJDRjYtODY0MS00OUUwLTk1QzUtNzVENjZGNkU0QjI2
+##결과지검증 = MEEyQkVGNkQtQjA5Ni00QTFFLTk5Q0QtNzFEM0EwNEEwNkZD
+##건강관리협회_경기 = MzVGMjI2ODAtQ0EzQS00NTdCLTkwRkYtMUU5RDFGNTRBRTY3
+##건강관리협회_대구 = NTgyRTQ2RTctM0VBMy00QzEwLTkzMDMtQjY4NjFFRjg4ODUz
+##건강관리협회_서울서부 = MEQwRTYxMEQtNUZGQi00QTg2LTlBNjUtOEZGQkRCN0JEMzhG
+##건강관리협회_동부 = MTZCNDQzODUtOEU5Qi00NTRELTgyRDUtOENBRDMwODA0MUQx
+##건강관리협회_강원 = RTVCODM2QjktNjhGMy00MjIxLTlCQ0ItMUMyMkVFNzJCNTgy
+##건강관리협회_부산동부 = RjAwMjFERjUtOEM5MS00Q0Y3LTk2QjctREI2RkUyQUJBQkM5
+##건강관리협회_대전충남 = MTdENkJGQjItMjY0My00Njg5LUJBNzAtNTgxRDhEQkIyOTNG
+##건강관리협회_인천 = MUQ1MUE1NDctNEYxRS00N0FCLUEyNzYtRTAwNTRCQTQ3RjI5
+##건강관리협회_경북 = MTU2QjcxQTItODM5Ny00MUM0LTgzM0EtMTgwQzc0NjkxNDRE
+##건강관리협회_부산서부 = QURCODBCMEQtNUFEQy00RkNGLUI2QjYtMUYwQUI5QUUyNERC
+##건강관리협회_전북 = OTE5MTA2MUQtN0U0OS00NjlDLUFCRDgtNUNGNTY1QjREREVE
+##건강관리협회_강남 = QTcwMjFDRDItMkQyMS00REY2LThFODktQUI2MzU3RjNGNTA1
+##건강관리협회_제주 = QjFDOUZEMUEtNzg1NS00OUU1LUIzNkEtNkY2OTA4M0UxODA2
+##건강관리협회_울산 = MUJCQTg4RDYtNTgxRi00QzhBLUFCNTEtQ0M0MTdFRUZFMTFE
+##건강관리협회_세종충북 = M0QyQzVENkEtNThGNy00MDg1LUFDMzMtNUUyNkEwRDhCMEQ5
+##건강관리협회_경남 = MzU5QzlFQzQtMDM4My00QjQ5LUJEM0UtMEFGRUIwNjM0MTNE
+##건강관리협회_광주전남 = NDQ2RDg0QjMtNkE2NS00QTdDLTlCNUQtNEU2RTJBQkY1MURD
+#labs = MDQwMDA0MjktOTEzMy00MjMyLUFEQzAtQTE2MjM2M0IwQkE5
+#신촌세브란스병원(BRCA) = NTk4N0I5MkUtNjM4QS00QkQ0LTgxNzctRDA5MkE0REY2MkUx
+#강남세브란스병원(개인) = RUEzRDc4MUMtMTA0OS00M0JFLUFFMjctMUQwQzc2RTA4MDk3
+#"i-med 의뢰지/동의서"	"MzBCQ0NGMEUtNjk1MS00MjM1LTg4MTEtMEI4Q0QwODlFMUVC"
+#"LIMS 데이터 연동 거래처"	"QkVBQkFBNjUtNjFGRC00RUFDLTgxRTktODA2Qzc5MjAxMjM2"
+#"bi 결과 파일 "	"REVEMTBDNDktNTdGMS00MzUwLTkwNUUtRDc4REI5OEM5NkJF"
+
+###건협의뢰등록
+PUT {{baseUrl}}/api/samples/{{gunhyep-sample-serial}}/requests/{{gunhyep-request-serial}}
+Authorization: NDQ2RDg0QjMtNkE2NS00QTdDLTlCNUQtNEU2RTJBQkY1MURD
+Content-Type: application/vnd.request.v1+json
+
+{
+  "sample": {
+    "type": "구강 Swab",
+    "patient": {
+      "sex": "M",
+      "name": "TEST_JS",
+      "serial": "4600472399",
+      "birth_day": 3,
+      "birth_year": 1958,
+      "birth_month": 8
+    },
+    "sampling": "2026-03-26"
+  },
+  "service": "S106"
+}
+
+
+### GCCL,신촌세브란스 의뢰등록
+PUT {{baseUrl}}/api/samples/{{sample-serial}}/requests/{{request-serial}}
+Authorization: MDMyRUYwQzEtOTg5MS00RjJELUFCNUYtQUI2QUYwMkNFRTkx
+Content-Type: application/vnd.request.v2+json
+
+{
+  "sample": {
+    "patient": {
+      "serial": "303763",
+      "sex": "M",
+      "name": "양재영",
+      "birth_year": 1986,
+      "birth_month": 5,
+      "birth_day": 26,
+      "department": null,
+      "ward": null,
+      "physician": null
+    },
+    "type": "WB(EDTA)",
+    "age": 40,
+    "sampling": "2026-07-24"
+  }
+}
+### 의뢰 취소
+DELETE {{baseUrl}}/api/samples/{{sample-serial}}/requests/{{request-serial}}
+Authorization: RTIyRjA5NDAtRUFDNC00NUM5LTk3NDEtRTg3NTQ3Q0Y3QUQz
+Content-Type: application/vnd.request.v1
+
+### 건협 의뢰 취소
+DELETE {{baseUrl}}/api/samples/{{gunhyep-sample-serial}}/requests/{{gunhyep-request-serial}}
+Authorization: RTIyRjA5NDAtRUFDNC00NUM5LTk3NDEtRTg3NTQ3Q0Y3QUQz
+Content-Type: application/vnd.request.v1
+
+### 의뢰 검색
+GET {{baseUrl}}/api/requests?request-date-from=2026-04-01&request-date-to=2026-04-01
+Authorization: {{apiKey}}
+Content-Type: application/vnd.request.v1
+
+### 결과지 다운로드(확인 필요)
+GET {{baseUrl}}/samples/202603169110001/services/A001/files/20260210_1715050.pdf
+Authorization: {{apiKey}}
+Content-Type: application/vnd.report.v1
+
+### 검사 조회
+GET {{baseUrl}}/api/services
+Authorization: {{apiKey}}
+Content-Type: application/vnd.request.v1

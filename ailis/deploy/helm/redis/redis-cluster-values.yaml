@@ -1,0 +1,78 @@
+# redis-cluster-values.yaml
+# 참고: https://github.com/OT-CONTAINER-KIT/redis-operator/blob/main/charts/redis-cluster/values.yaml
+
+redisCluster:
+  clusterSize: 3              # Leader(Master) 노드 개수
+  clusterVersion: v7          # Redis 버전 (v6 또는 v7)
+  persistenceEnabled: false   # 인메모리 전용 (NFS 미사용)
+
+  # 이미지 설정
+  image: quay.io/opstree/redis
+  tag: v7.0.15
+  imagePullPolicy: IfNotPresent
+
+  # 비밀번호 설정
+  redisSecret:
+    secretName: "redis-password-secret"
+    secretKey: "password"
+
+  # 리소스 설정
+  resources:
+    requests:
+      cpu: "200m"
+      memory: "256Mi"
+    limits:
+      cpu: "1000m"
+      memory: "1Gi"
+
+  # Leader/Follower 반친화성 (서로 다른 노드에 배치)
+  leader:
+    affinity:
+      podAntiAffinity:
+        preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              labelSelector:
+                matchLabels:
+                  app: redis-cluster-leader
+              topologyKey: kubernetes.io/hostname
+
+  follower:
+    affinity:
+      podAntiAffinity:
+        preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              labelSelector:
+                matchLabels:
+                  app: redis-cluster-follower
+              topologyKey: kubernetes.io/hostname
+
+# Redis 추가 설정 (externalConfig 사용)
+externalConfig:
+  enabled: true
+  data: |
+    cluster-preferred-endpoint-type hostname
+    cluster-node-timeout 15000
+
+# InitContainer - 비활성화 (Operator의 featureGates로 FQDN 설정)
+# 참고: https://github.com/OT-CONTAINER-KIT/redis-operator/issues/1603
+# initContainer:
+#   enabled: false
+
+# Storage 설정 - 비활성화 (인메모리 전용, NFS 미사용)
+# Redis Cluster는 자체 replication으로 데이터 복제하므로 NFS 불필요
+# storageSpec: {}
+
+# 모니터링 (필요시 활성화)
+redisExporter:
+  enabled: false
+  image: quay.io/opstree/redis-exporter
+  tag: v1.44.0
+  # resources:
+  #   requests:
+  #     cpu: 50m
+  #     memory: 64Mi
+
+serviceMonitor:
+  enabled: false

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>검사 참조항목 · AILIS 화면 명세서</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#f7f8fa; --panel:#fff; --text:#1c2331; --muted:#6b7280; --border:#e3e6ea; --accent:#0f6e6e; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --panel:#1b1f27; --text:#e8eaed; --muted:#9aa3af; --border:#2a2f3a; --accent:#4fd1c5; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif; line-height:1.55; }
+.wrap { max-width:900px; margin:0 auto; padding:24px 24px 64px; }
+.crumb { font-size:0.82rem; color:var(--muted); margin-bottom:10px; }
+.crumb .sep { margin:0 4px; }
+.crumb a { color:var(--muted); text-decoration:none; }
+.crumb a:hover { color:var(--accent); }
+h1 { margin:0 0 18px; font-size:1.5rem; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+.card h2 { margin:0 0 10px; font-size:1rem; }
+.desc { color:var(--muted); font-size:0.92rem; }
+.screenshot { max-width:100%; border:1px solid var(--border); border-radius:6px; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:6px 8px; }
+th { color:var(--muted); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">화면 목록</a> <span class="sep">›</span> 검사기준정보 <span class="sep">›</span> <span>검사 참조항목</span></div>
+  <h1>검사 참조항목</h1>
+  <div class="card"><h2>화면 설명</h2><p class="desc">검사의뢰서 등에서 사용하는 환자 참조항목(예: 생년월/기저질환 여부 등) 입력 스펙을 정의하는 화면. 입력 타입(INPUT_BOX/RADIO_BUTTON 등)과 정규식 포맷, 범위를 관리한다.</p></div>
+  <div class="card"><h2>스크린샷</h2><img class="screenshot" src="../assets/bo-305.jpg" alt="검사 참조항목 화면"></div>
+  <div class="card"><h2>검색 필터</h2><table><tr><th>참조분류</th><td>드롭다운 선택</td></tr></table></div>
+  <div class="card"><h2>버튼</h2><table><tr><th>버튼명</th><th>설명</th></tr><tr><th>초기화</th><td>조건 초기화</td></tr><tr><th>조회</th><td>조건으로 목록 검색</td></tr><tr><th>신규등록</th><td>신규 참조항목 등록</td></tr><tr><th>삭제</th><td>선택 항목 삭제</td></tr><tr><th>저장</th><td>상세정보 저장</td></tr></table></div>
+  <div class="card"><h2>그리드 / 목록</h2><p class="desc">그리드: 코드/분류/순서/참조명/참조명약어/참조명(영문)/참조명약어(영문)/입력타입/크기/범위확인/최소값/최대값/포맷/기본값. 상세 입력폼도 동일 필드 구성.</p></div>
+</div>
+</body>
+</html>

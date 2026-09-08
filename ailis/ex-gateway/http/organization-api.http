@@ -1,0 +1,66 @@
+### ===================================================
+### 거래처 CRUD API (Organization)
+### ===================================================
+
+### 변수 설정
+@labsOrganizationSerial = 10436
+@apiKey = Bearer MDQwMDA0MjktOTEzMy00MjMyLUFEQzAtQTE2MjM2M0IwQkE5
+
+### 거래처 등록 및 수정
+### 2026.08.11
+PUT {{baseUrl}}/labs/organizations/{{labsOrganizationSerial}}
+Authorization: {{apiKey}}
+Accept: application/vnd.gcgenome.v1+json
+Content-Type: application/json; charset=utf-8
+
+{
+  "name": "하늘빛어린이병원",
+  "registration_number": "5819002167",
+  "nursing_number": null,
+  "branch_code": "171",
+  "branch_name": "Genome영업소",
+  "employee_id": "220022",
+  "employee_name": "이 *희",
+  "employee_phone": null,
+  "type": null
+}
+
+### 거래처 삭제
+DELETE {{baseUrl}}/labs/organizations/{{labsOrganizationSerial}}
+Authorization: {{apiKey}}
+Accept: application/vnd.gcgenome.v1+json
+
+### 거래처 단건 조회
+GET {{baseUrl}}/labs/organizations/{{labsOrganizationSerial}}
+Authorization: {{apiKey}}
+Accept: application/vnd.gcgenome.v1+json
+
+### 거래처 검색 - 전체 조회
+POST {{baseUrl}}/labs/organizations/search
+Authorization: {{apiKey}}
+Accept: application/vnd.gcgenome.v1+json
+Content-Type: application/json; charset=utf-8
+
+{}
+
+### 거래처 검색 - 기관명으로 검색
+POST {{baseUrl}}/labs/organizations/search
+Authorization: {{apiKey}}
+Accept: application/vnd.gcgenome.v1+json
+Content-Type: application/json; charset=utf-8
+
+{
+  "name": "계명대학교대구",
+  "employee_name": "정영헌"
+}
+
+### 거래처 검색 - 복합 조건
+POST {{baseUrl}}/labs/organizations/search
+Authorization: {{apiKey}}
+Accept: application/vnd.gcgenome.v1+json
+Content-Type: application/json; charset=utf-8
+
+{
+  "registration_number": "2538801348"
+}
+

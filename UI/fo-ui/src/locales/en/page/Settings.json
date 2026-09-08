@@ -1,0 +1,50 @@
+{
+  "title": "User Settings",
+  "search": {
+    "userName": "User Name",
+    "userId": "User ID",
+    "loginStatus": "Login Status",
+    "regDate": "Reg. Date"
+  },
+  "radio": {
+    "available": "Available",
+    "unavailable": "Unavailable"
+  },
+  "col": {
+    "loginId": "User ID",
+    "hpCustDiv": "Customer Type",
+    "loginNm": "User Name",
+    "loginPersonContact": "Contact",
+    "useYn": "Status",
+    "creator": "Creator",
+    "createDtime": "Created Date"
+  },
+  "form": {
+    "loginNm": "User Name",
+    "loginId": "User ID",
+    "hpCustDiv": "Customer Type",
+    "loginPersonContact": "Contact",
+    "useYn": "Status",
+    "loginPswd": "Password",
+    "loginPswdConfirm": "Confirm Password"
+  },
+  "btn": {
+    "register": "Register",
+    "cancel": "Cancel",
+    "save": "Save"
+  },
+  "useYn": {
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "error": {
+    "pswdRequired": "Please enter a password.",
+    "pswdMismatch": "Passwords do not match.",
+    "contactFormat": "Invalid contact format. (xxx-xxxx-xxxx)"
+  },
+  "msg": {
+    "selectRow": "Please select a row from the list.",
+    "duplicateId": "User ID already exists.",
+    "alert": "Notice"
+  }
+}

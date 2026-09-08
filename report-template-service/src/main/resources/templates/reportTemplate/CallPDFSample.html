@@ -1,0 +1,209 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Export PDF Sample</title>
+
+	<script src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+	<script type="text/javascript">
+
+		// UBIFORNM 다운로드 메소드를 호출하여 저장된 파일을 호출 하도록 하는 샘플
+		getDownLoadFile = function(_path)
+		{
+			var _params = {METHOD_NAME:"downloadFile2",CALL:"VIEWER5",FILE_TYPE:"exec"};
+			_params.URL = base64Encode(_path);										// 유비폼 파일 다운로드 URL전달시에는  BASE64인코딩된 문자로 전달해야 서버에서 Decode하여 파일을 로드하기 때문에 Base64Encode 처리 
+			
+			var _url = "http://172.19.208.203:8080/MYSUIT/UView5/index.jsp";			// 유비폼 URL
+			
+			OpenWindowWithPost(_url, _params);
+		};
+		
+		//  IFRAME에서 받아서 오픈할수 잇도록 서비스 호출  
+		function OpenWindowWithPost(url, params)
+		{
+			// 서버에 전송할 Parameter 처리 
+			var form = document.createElement("form");
+			form.setAttribute("method", "post");
+			form.setAttribute("action", url);
+		    
+			for (var i in params)
+			{
+				if (params.hasOwnProperty(i))
+				{
+					var input = document.createElement('input');
+					input.type = 'hidden';
+					input.name = i;
+					input.value = params[i];
+					form.appendChild(input);
+				}
+			}
+
+			document.body.appendChild(form);
+			
+			// PDF파일을 받을수 있도록 IFrame를 Form에 Target로 지정
+			form.setAttribute("target", "pdfIframe");					// 생성되어 있는 IFrame의 이름으로 지정
+			
+			var iframe;
+			// Target로 지정할 IFRAME가 없을경우 생성 있을경우에는 기존 IFRAME를 로드하여 진행
+			if(document.getElementById("pdfIframe") == null)
+			{
+				 iframe = document.createElement('iframe');
+				
+				 iframe.setAttribute('id', "pdfIframe");
+				 iframe.setAttribute('name', "pdfIframe");
+				 iframe.style.display = 'none';
+				 
+				 document.body.appendChild(iframe);
+			}
+			else
+			{
+				iframe = document.getElementById("pdfIframe");
+			}
+			
+			// IFRAME Focus
+			iframe.focus();
+			 
+			// FORM 전송
+			form.submit();
+			
+			// 전송 완료후 Form 제거 
+			document.body.removeChild(form);
+		}
+		
+		
+		// BASE64 인코딩 처리 
+		function initBase64() {
+		    enc64List = new Array();
+		    dec64List = new Array();
+		    var i;
+		    for (i = 0; i < 26; i++) {
+		        enc64List[enc64List.length] = String.fromCharCode(65 + i);
+		    }
+		    for (i = 0; i < 26; i++) {
+		        enc64List[enc64List.length] = String.fromCharCode(97 + i);
+		    }
+		    for (i = 0; i < 10; i++) {
+		        enc64List[enc64List.length] = String.fromCharCode(48 + i);
+		    }
+		    enc64List[enc64List.length] = "+";
+		    enc64List[enc64List.length] = "/";
+		    for (i = 0; i < 128; i++) {
+		        dec64List[dec64List.length] = -1;
+		    }
+		    for (i = 0; i < 64; i++) {
+		        dec64List[enc64List[i].charCodeAt(0)] = i;
+		    }
+		}
+		
+		function base64Encode(str) {
+		    initBase64();
+		    var c, d, e, end = 0;
+		    var u, v, w, x;
+		    var ptr = -1;
+		    var input = str.split("");
+		    var output = "";
+		    while(end == 0) {
+		        c = (typeof input[++ptr] != "undefined") ? input[ptr].charCodeAt(0) : 
+		            ((end = 1) ? 0 : 0);
+		        d = (typeof input[++ptr] != "undefined") ? input[ptr].charCodeAt(0) : 
+		            ((end += 1) ? 0 : 0);
+		        e = (typeof input[++ptr] != "undefined") ? input[ptr].charCodeAt(0) : 
+		            ((end += 1) ? 0 : 0);
+		        u = enc64List[c >> 2];
+		        v = enc64List[(0x00000003 & c) << 4 | d >> 4];
+		        w = enc64List[(0x0000000F & d) << 2 | e >> 6];
+		        x = enc64List[e & 0x0000003F];
+		        if (end >= 1) {x = "=";}
+		        if (end == 2) {w = "=";}
+		        if (end < 3) {output += u + v + w + x;}
+		    }
+		    var formattedOutput = "";
+		    var lineLength = 76;
+		    while (output.length > lineLength) {
+		     formattedOutput += output.substring(0, lineLength) + "\n";
+		     output = output.substring(lineLength);
+		    }
+		    formattedOutput += output;
+		    return formattedOutput;
+		}
+		
+		/**/
+		 exportFileSave_Multi = function()
+		 {	
+			 var _exportStartDate = new Date();
+			 
+				var _params = {METHOD_NAME:"exportServerSide",CALL:"VIEWER5",FILE_TYPE:"exec"}; 
+				
+				var _ubparams = {};
+				_params.UB_EXPORT_FILE_PATH = "\\data\\dist";			//저장할 파일 경로
+				_params.UB_EXPORT_FILE_NAME = "N037";			//파일명 TEST.xlsx, TEST.ppt, TEST,pdf
+				_params.PDF_EXPORT_TYPE = "PDF";			//WORD, EXCEL, PPT, PDF
+				_params.CIRCULATION = "1";					//부수
+				_params.FILE_NAME = "Mview.ubx";
+
+				// pdf 인쇄 팝업창 사용 여부 ( 신뢰할수 있는 사이트에 등록되어 있지 않을경우 출력 알림창이 뜨게됨 )
+				_ubparams.UBIPRINT_USE_UI = "true";
+				
+				// 여러건의 문서를 오픈하기 위해 각 문서별 오픈 정보를 생성 json문자로 생성 
+				// 아래와 같은 json문자열 형태로 전달되어야함. 
+//				_params.UB_FORMLIST_INFO="[{\"projectName\":\"TEST_JD\",\"formName\":\"testContinue\",\"parameter\":{}},{\"projectName\":\"TEST_JD\",\"formName\":\"testContinue\",\"parameter\":{}},{\"projectName\":\"TEST_JD\",\"formName\":\"testContinue\",\"parameter\":{}}]";
+
+				var jArray = new Array();
+				var jobj = new Object();
+				
+				for(var i=0; i < 3; i++ )
+				{
+					jobj = new Object();
+					jobj.projectName = "gcgenome%5Ereport";			// 출력할 문서 프로젝트명
+					jobj.formName = "N037";			// 출력할 문서 Form 명
+					var _rowcount = (i*10) + 1;				
+					jobj.parameter = {"rowcount": _rowcount.toString() };		// 출력할 문서의 파라미터 값 ( 문자로 지정해주어야 한다 )
+					
+					jArray.push(jobj);
+				}
+				_params.UB_FORMLIST_INFO = encodeURIComponent( JSON.stringify(jArray)  );	// URI Encode처리 
+				
+				var _jsonParams = JSON.stringify(_ubparams);
+				_params.UBPARAMS = _jsonParams;
+					
+				var _url = "http://172.19.208.203:8080/MYSUIT/UView5/index.jsp";
+				 $.ajax({
+			            url:_url,
+			            type:'post',
+			            data:_params,
+                        //headers:'Access-Control-Allow-Origin',
+			            success:function(data){
+			            	var _date = new Date();
+			            	
+			    			var diff = _date.getTime() - _exportStartDate.getTime();
+			    			var diffSec = Math.floor( diff / 1000% 60 );         
+			    			var diffMin = Math.floor( diff / (60 * 1000)% 60 );   
+			    			
+			            	var _time = diffMin + ":" + diffSec + "." + Math.floor(diff%1000);
+			                var _item = JSON.parse(  decodeURIComponent(data) );
+			                var _data = _item.Data;
+			                // data : jsonObject형태로 리턴 Result: 결과 코드 전달,  Data: 저장된 경로 및 파일명을 전달 
+			                //{"Result":{"Code":"0000"},"Data":{"filePath":"D:\/Web\/","fileName":"TEST.doc"}}
+			                $("#test").append( " :  Time : " + _time + "	FileName : " + _data.fileName );
+			               
+			                getDownLoadFile( _data.filePath + _data.fileName);
+			            }
+			     });
+		 };
+		 
+				 
+	</script>
+
+</head>
+<body>
+	<div>
+		<div style="width:400px;height:40px;'">
+			<input type="button" onclick="exportFileSave_Multi()" value=" export File Save Multi"> </input>
+		</div>
+		
+		<div id="test">
+		
+		</div>
+	</div>
+</body>
+</html>
